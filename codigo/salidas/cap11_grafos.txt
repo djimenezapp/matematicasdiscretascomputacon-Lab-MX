@@ -1,0 +1,6 @@
+Grados: {'a': 2, 'b': 2, 'c': 4, 'd': 2, 'e': 2}
+Distancias desde a: {'a': 0, 'b': 1, 'c': 1, 'd': 2, 'e': 2}
+Circuito euleriano: a-b-c-d-e-c-a
+K4 tiene circuito euleriano: False
+Grados iguales: True
+¿G1 y G2 isomorfos? False

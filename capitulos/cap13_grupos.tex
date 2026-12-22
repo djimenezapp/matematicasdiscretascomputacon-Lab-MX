@@ -1,0 +1,241 @@
+\chapter{Teoría de grupos}
+\label{cap:grupos}
+
+\begin{objetivos}
+Al terminar este capítulo podrás decidir si una operación forma un semigrupo, un monoide o un grupo; calcular en $\Z_n$ y en grupos de permutaciones; encontrar subgrupos y generadores; aplicar el teorema de Lagrange, y reconocer cuándo
+dos grupos son isomorfos.
+\end{objetivos}
+
+\section{Operaciones binarias}
+
+Sumar enteros, concatenar cadenas, componer funciones, combinar parches de un repositorio: en todos los casos dos objetos producen un tercero del mismo tipo. El álgebra estudia qué se puede deducir \emph{sólo} de las reglas que cumple la operación, sin importar
+de qué objetos se trate.
+
+\begin{definicion}{Operación binaria}{operacion}
+Una \textbf{operación binaria} (interna) en $A$ es una función $*:A\times A\to A$; se escribe $a*b$. Es \textbf{asociativa} si $(a*b)*c=a*(b*c)$ y \textbf{conmutativa} si $a*b=b*a$, para todos los elementos. Un \textbf{neutro} es un $e\in A$ con $e*a=a*e=a$ para
+todo $a$. Si hay neutro, $a'$ es \textbf{inverso} de $a$ si $a*a'=a'*a=e$. Un elemento es \textbf{idempotente} si $a*a=a$.
+\end{definicion}
+
+Que el resultado quede en $A$ es parte de la definición (\textbf{cerradura}): la resta no es una operación en $\N$, porque $2-5\notin\N$. En conjuntos finitos la operación se da con una \textbf{tabla de Cayley}; es conmutativa si la tabla es simétrica respecto de la diagonal.
+
+\begin{table}[ht]
+\caption{De semigrupo a grupo abeliano. Cada renglón agrega una exigencia.}\label{tab:estructuras}
+\centering\small\begin{tabularx}{\linewidth}{@{}llX@{}}\toprule
+Estructura & Se exige & Ejemplos\\\midrule
+Semigrupo & asociativa & $(\Zp,+)$; $(2\Z,\cdot)$; $\Sigma^+$ con concatenación\\
+Monoide & + neutro & $(\N,+)$; $(\Z,\cdot)$; $(\pot(A),\cup)$; $\Sigma^*$; funciones $A\to A$ con $\circ$\\
+Grupo & + inversos & biyecciones de $A$ con $\circ$; matrices invertibles con el producto\\
+Grupo abeliano & + conmutativa & $(\Z,+)$; $(\Q-\{0\},\cdot)$; $(\Z_n,+)$\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Semigrupos, monoides y cadenas}
+
+\begin{teorema}{}{neutro}
+Si una operación tiene neutro, es único.
+\end{teorema}
+\begin{proof}
+Si $e$ y $e'$ son neutros, $e=e*e'=e'$: la primera igualdad usa que $e'$ es neutro y la segunda, que $e$ lo es.
+\end{proof}
+
+El ejemplo más importante en computación son las cadenas. Un \textbf{alfabeto} $\Sigma$ es un conjunto finito no vacío de símbolos; $\Sigma^n$ son las cadenas de longitud $n$; $\Sigma^+=\bigcup_{n\ge1}\Sigma^n$, y $\Sigma^*=\Sigma^+\cup\{\varepsilon\}$, donde
+$\varepsilon$ es la cadena vacía. Con la concatenación, $\Sigma^*$ es el \textbf{monoide libre} sobre $\Sigma$. La longitud cumple $|xy|=|x|+|y|$. No es grupo: nada concatenado con \cad{a} da $\varepsilon$. Un \textbf{lenguaje} es un subconjunto de $\Sigma^*$, y con esa definición empieza la teoría de
+autómatas.
+
+\begin{nota}
+La asociatividad tiene valor práctico: permite calcular $x_1*x_2*\cdots*x_n$ por bloques y en paralelo, y combinar al final. Es lo que hace \texttt{reduce} en sistemas distribuidos. El neutro es la respuesta correcta para una lista vacía.
+\end{nota}
+
+\section{Grupos}
+
+\begin{definicion}{Grupo}{grupo}
+Un \textbf{grupo} $(G,*)$ es un conjunto con una operación binaria asociativa, con neutro $e$ y en la que todo elemento tiene inverso. Es \textbf{abeliano} si además es conmutativa. Su \textbf{orden} $|G|$ es el número de elementos.
+\end{definicion}
+
+En notación \emph{multiplicativa} se escriben $ab$, $e$, $a^{-1}$ y $a^n$; en la \emph{aditiva}, reservada a grupos abelianos, $a+b$, $0$, $-a$ y $na$. Se define $a^0=e$ y $a^{-n}=(a^{-1})^n$, y valen $a^{m+n}=a^ma^n$ y $(a^m)^n=a^{mn}$.
+
+\begin{teorema}{Propiedades básicas}{basicas}
+En un grupo $G$: (i) el inverso de cada elemento es único; (ii) $ab=ac\si b=c$ y $ba=ca\si b=c$; (iii) $(a^{-1})^{-1}=a$ y $(ab)^{-1}=b^{-1}a^{-1}$; (iv) $ax=b$ y $xa=b$ tienen solución única.
+\end{teorema}
+\begin{proof}
+(i) Si $a'$ y $a''$ son inversos de $a$, $a'=a'e=a'(aa'')=(a'a)a''=a''$. (ii) Multiplica por $a^{-1}$ del lado correspondiente. (iii) $(ab)(b^{-1}a^{-1})=a(bb^{-1})a^{-1}=e$, y en el otro orden es igual; por (i), ése es el inverso. (iv) $x=a^{-1}b$ es solución, y es única por (ii). Para $xa=b$, $x=ba^{-1}$.
+\end{proof}
+
+La propiedad (ii) dice que en la tabla de un grupo cada renglón y cada columna contiene a cada elemento exactamente una vez, como en un sudoku.
+
+\begin{cuidado}
+$(ab)^2=abab$, que sólo es $a^2b^2$ si $a$ y $b$ conmutan.
+\end{cuidado}
+
+\section{Enteros modulares}
+
+$(\Z_n,+)$ es un grupo abeliano de orden $n$: la suma está bien definida (teorema~\ref{teo:modbien}), el neutro es 0 y el inverso de $a$ es $n-a$. Desde aquí escribimos $a$ en lugar de $[a]$.
+
+Con el producto hay que tener cuidado. $0$ nunca tiene inverso, y quitarlo no siempre basta: en $\Z_6-\{0\}$, $2\cdot3=0$ y ni siquiera hay cerradura.
+
+\begin{teorema}{}{unidades}
+$a$ tiene inverso multiplicativo en $\Z_n$ ($n\geq2$) si y sólo si $\mcd(a,n)=1$. El conjunto $U(n)$ de esos elementos es un grupo abeliano con el producto. En particular, $\Z_p-\{0\}$ es grupo si $p$ es primo.
+\end{teorema}
+\begin{proof}
+Si $ab\equiv1$, entonces $ab-1=kn$, y todo divisor común de $a$ y $n$ divide a 1. Al revés, si $\mcd(a,n)=1$, por la identidad de Bézout (capítulo~\ref{cap:anillos}) existen $s,t$ con $sa+tn=1$, y $s$ es el inverso. $U(n)$ es cerrado porque $(ab)^{-1}=b^{-1}a^{-1}$, contiene al 1 y cada inverso está en
+$U(n)$.
+\end{proof}
+
+\begin{table}[ht]
+\caption{El producto en $\Z_5-\{0\}$ (grupo) y en $\Z_4-\{0\}$ (no lo es: $2\cdot2=0$).}
+\centering$\begin{array}{c|cccc}\cdot_5&1&2&3&4\\\hline1&1&2&3&4\\2&2&4&1&3\\3&3&1&4&2\\4&4&3&2&1\end{array}\qquad\qquad
+\begin{array}{c|ccc}\cdot_4&1&2&3\\\hline1&1&2&3\\2&2&\mathbf0&2\\3&3&2&1\end{array}$
+\end{table}
+
+\section{Grupos de permutaciones}
+
+Las biyecciones de $\{1,\dots,n\}$ en sí mismo forman, con la composición, el \textbf{grupo simétrico} $S_n$, de orden $n!$. Una permutación se escribe con dos renglones o como producto de \textbf{ciclos} ajenos:
+\[\sigma=\begin{pmatrix}1&2&3&4\\2&4&1&3\end{pmatrix}=(1\,2\,4\,3),\]
+que significa $1\to2\to4\to3\to1$. En este libro $\sigma\tau$ es $\sigma\circ\tau$: \emph{primero $\tau$}. Algunos textos usan el orden contrario.
+
+\begin{ejemplo}{Producto de permutaciones}{perm}
+Con $\sigma$ como arriba y $\tau=\begin{pmatrix}1&2&3&4\\4&2&1&3\end{pmatrix}$, calcula $\sigma\tau$ y $\tau\sigma$.
+
+\medskip\noindent\textbf{Solución.} $(\sigma\tau)(1)=\sigma(4)=3$, $(\sigma\tau)(2)=\sigma(2)=4$, $(\sigma\tau)(3)=\sigma(1)=2$ y $(\sigma\tau)(4)=\sigma(3)=1$. En cambio, $(\tau\sigma)(1)=\tau(2)=2$, $(\tau\sigma)(2)=\tau(4)=3$, $(\tau\sigma)(3)=\tau(1)=4$ y $(\tau\sigma)(4)=\tau(3)=1$. Son distintas: $S_4$ no es
+abeliano. $S_n$ no es abeliano para ningún $n\ge3$.
+\end{ejemplo}
+
+$S_3$ tiene seis elementos: $e$, los ciclos $\rho=(1\,2\,3)$ y $\rho^2=(1\,3\,2)$, y las transposiciones $(1\,2)$, $(1\,3)$ y $(2\,3)$. Es también el grupo de simetrías de un triángulo equilátero: tres rotaciones y tres reflexiones.
+
+\section{Subgrupos}
+
+\begin{definicion}{Subgrupo}{subgrupo}
+$H\subseteq G$ es \textbf{subgrupo} de $G$, $H\le G$, si es un grupo con la misma operación. $\{e\}$ y $G$ son los subgrupos \textbf{triviales}; aquí llamamos \textbf{propios} a los demás.
+\end{definicion}
+
+\begin{teorema}{Criterio de subgrupo}{critsub}
+Un subconjunto no vacío $H$ de $G$ es subgrupo si y sólo si $ab^{-1}\in H$ para todos $a,b\in H$. Si $H$ es finito, basta que sea cerrado: $ab\in H$ para todos $a,b\in H$.
+\end{teorema}
+\begin{proof}
+La ida es clara. Al revés, toma $a\in H$: $e=aa^{-1}\in H$; luego $b^{-1}=eb^{-1}\in H$, y $ab=a(b^{-1})^{-1}\in H$. Si $H$ es finito y cerrado, las potencias $a,a^2,a^3,\dots$ están en $H$ y deben repetirse: $a^i=a^j$ con $i<j$. Entonces $a^{j-i}=e$, y $a^{-1}=a^{j-i-1}$ está en $H$ (si $j-i=1$, $a=e$).
+\end{proof}
+
+\begin{ejemplo}{Los múltiplos de $k$}{multk}
+Demuestra que $k\Z=\{kz:z\in\Z\}$ es subgrupo de $(\Z,+)$. (Tarea del curso.)
+
+\medskip\noindent\textbf{Solución.} No es vacío: $0=k0$. En notación aditiva el criterio pide $a-b\in k\Z$: si $a=kx$ y $b=ky$, entonces $a-b=k(x-y)$. Además es \emph{cíclico}, generado por $k$. Todos los subgrupos de $\Z$ son de esta forma.
+\end{ejemplo}
+
+\begin{teorema}{}{intersub}
+Si $S$ y $T$ son subgrupos de $G$, $S\cap T$ también. $S\cup T$ es subgrupo si y sólo si $S\subseteq T$ o $T\subseteq S$.
+\end{teorema}
+\begin{proof}
+$e\in S\cap T$. Si $a,b\in S\cap T$, entonces $ab^{-1}$ está en $S$ y en $T$. Para la unión, si uno contiene al otro es inmediato. Si no, hay $s\in S-T$ y $t\in T-S$. Si $S\cup T$ fuera subgrupo, $st$ estaría en $S$, y entonces $t=s^{-1}(st)\in S$, o en $T$, y entonces $s=(st)t^{-1}\in T$. Ambas cosas contradicen la elección.
+\end{proof}
+
+\section{Grupos cíclicos y orden de un elemento}
+
+\begin{definicion}{Orden y generador}{ordenel}
+$\gen a=\{a^k:k\in\Z\}$ es el subgrupo \textbf{generado} por $a$. El \textbf{orden} de $a$, $\ord a$, es el menor $k\ge1$ con $a^k=e$, o infinito si no existe; coincide con el número de elementos de $\gen a$. $G$ es \textbf{cíclico} si $G=\gen a$ para algún $a$, que se llama \textbf{generador}.
+\end{definicion}
+
+$(\Z,+)$ es cíclico, con generadores $1$ y $-1$. $(\Z_n,+)$ es cíclico y $k$ lo genera si y sólo si $\mcd(k,n)=1$: por Bézout, sólo entonces algún múltiplo de $k$ es 1. Todo grupo cíclico es abeliano.
+
+\begin{teorema}{}{ordenk}
+En un grupo cíclico de orden $n$ generado por $a$, $\ord{a^k}=n/\mcd(k,n)$. Hay exactamente un subgrupo por cada divisor de $n$, y el número de generadores es $\phi(n)$, la cantidad de enteros de 1 a $n$ primos relativos con $n$.
+\end{teorema}
+\begin{proof}
+$(a^k)^m=e$ si y sólo si $n\mid km$. Con $d=\mcd(k,n)$, eso equivale a $\frac nd\mid\frac kdm$ y, como $\frac nd$ y $\frac kd$ son primos relativos, a $\frac nd\mid m$. El menor $m$ positivo es $n/d$. Los generadores son los $a^k$ con $d=1$. Si $H$ es un subgrupo no trivial y $m$ es el menor exponente positivo con $a^m\in H$, al dividir
+cualquier otro exponente de $H$ entre $m$ el residuo debe ser 0; así, $H=\gen{a^m}$ con $m\mid n$, y su orden $n/m$ lo determina.
+\end{proof}
+
+\section{Clases laterales y teorema de Lagrange}
+
+\begin{definicion}{Clase lateral}{lateral}
+Si $H\le G$ y $a\in G$, la \textbf{clase lateral izquierda} de $a$ es $aH=\{ah:h\in H\}$. El \textbf{índice} $[G:H]$ es el número de clases laterales izquierdas distintas.
+\end{definicion}
+
+\begin{teorema}{Lagrange}{lagrange}
+Si $G$ es finito y $H\le G$, entonces $|G|=[G:H]\,|H|$. En particular, el orden de cada subgrupo y el de cada elemento dividen a $|G|$.
+\end{teorema}
+\begin{proof}
+La relación $a\sim b\iff a^{-1}b\in H$ es de equivalencia: $a^{-1}a=e\in H$; $b^{-1}a=(a^{-1}b)^{-1}$; y $a^{-1}c=(a^{-1}b)(b^{-1}c)$. Es decir, las tres propiedades vienen del neutro, los inversos y la cerradura de $H$. La clase de $a$ es $aH$, así que las clases laterales forman una partición de $G$. Todas tienen $|H|$ elementos, porque
+$h\mapsto ah$ es una biyección de $H$ en $aH$. Entonces $|G|$ es el número de clases por $|H|$. Para el elemento, se usa $H=\gen a$.
+\end{proof}
+
+\begin{ejemplo}{Subgrupos de $\Z_9$ y de $S_3$}{subz9}
+(a) Los órdenes posibles en $\Z_9$ son 1, 3 y 9. El único subgrupo propio es $\gen3=\{0,3,6\}$; sus clases laterales son $\{0,3,6\}$, $\{1,4,7\}$ y $\{2,5,8\}$. (b) En $S_3$ los órdenes posibles son 1, 2, 3 y 6. Hay tres subgrupos de orden 2, uno por transposición, y uno de orden 3, $\{e,\rho,\rho^2\}$.
+\end{ejemplo}
+
+\begin{teorema}{Consecuencias}{conslagrange}
+(i) Todo grupo de orden primo es cíclico. (ii) Si $|G|=n$, $a^n=e$ para todo $a\in G$. (iii) (\emph{Euler}) Si $\mcd(a,n)=1$, $a^{\phi(n)}\equiv1\pmod n$. (iv) (\emph{Fermat}) Si $p$ es primo y $p\nmid a$, $a^{p-1}\equiv1\pmod p$.
+\end{teorema}
+\begin{proof}
+(i) Si $a\ne e$, $\ord a$ divide a un primo y no es 1. (ii) $n=\ord a\,m$, y $a^n=(a^{\ord a})^m=e$. (iii) Es (ii) en $U(n)$, que tiene orden $\phi(n)$. (iv) Es (iii) con $n=p$.
+\end{proof}
+
+El recíproco de Lagrange es falso: que $d$ divida a $|G|$ no garantiza un subgrupo de orden $d$. El menor ejemplo tiene orden 12, las permutaciones pares de $S_4$, que no tienen subgrupo de orden 6.
+
+\section{Homomorfismos}
+
+\begin{definicion}{Homomorfismo de grupos}{homo}
+$f:G\to G'$ es un \textbf{homomorfismo} si $f(ab)=f(a)f(b)$ para todos $a,b\in G$. Si es inyectivo se llama \textbf{monomorfismo}; si es sobreyectivo, \textbf{epimorfismo}, y si es biyectivo, \textbf{isomorfismo} ($G\cong G'$). Su \textbf{núcleo} es $\nuc f=\{a\in G:f(a)=e'\}$.
+\end{definicion}
+
+\begin{teorema}{}{homoprop}
+Si $f:G\to G'$ es homomorfismo: (i) $f(e)=e'$; (ii) $f(a^{-1})=f(a)^{-1}$; (iii) $\nuc f\le G$ e $\Ima(f)\le G'$; (iv) $f$ es inyectivo si y sólo si $\nuc f=\{e\}$.
+\end{teorema}
+\begin{proof}
+(i) $f(e)=f(ee)=f(e)f(e)$; se cancela. (ii) $f(a)f(a^{-1})=f(e)=e'$. (iii) Si $a,b\in\nuc f$, $f(ab^{-1})=e'e'^{-1}=e'$; y $f(a)f(b)^{-1}=f(ab^{-1})\in\Ima(f)$. (iv) $f(a)=f(b)\iff f(ab^{-1})=e'\iff ab^{-1}\in\nuc f$; si el núcleo es $\{e\}$, $a=b$. El recíproco se sigue de (i).
+\end{proof}
+
+Ejemplos: $x\mapsto x\bmod n$ de $\Z$ en $\Z_n$, con núcleo $n\Z$; la longitud, de $(\Sigma^*,\cdot)$ en $(\N,+)$, que es de monoides; y el logaritmo, isomorfismo de $(\R^+,\cdot)$ en $(\R,+)$: convierte productos en sumas, y por eso servían las reglas de cálculo.
+
+\section{Producto directo}
+
+$G_1\times G_2$ es un grupo con la operación coordenada a coordenada. Su orden es $|G_1||G_2|$, y el orden de $(a,b)$ es $\mcm(\ord a,\ord b)$, si ambos son finitos.
+
+\begin{teorema}{}{prodciclico}
+$\Z_m\times\Z_n\cong\Z_{mn}$ si y sólo si $\mcd(m,n)=1$.
+\end{teorema}
+\begin{proof}
+El orden de $(1,1)$ es $\mcm(m,n)$. Si $\mcd(m,n)=1$, es $mn$, y $(1,1)$ genera todo el grupo. Si no, para todo $(a,b)$ se cumple $\mcm(m,n)\,(a,b)=(0,0)$ con $\mcm(m,n)<mn$: ningún elemento tiene orden $mn$ y el grupo no es cíclico.
+\end{proof}
+
+Así, $\Z_2\times\Z_3\cong\Z_6$, pero $\Z_2\times\Z_2\not\cong\Z_4$. El primero es el \textbf{grupo de Klein}: sus tres elementos distintos del neutro tienen orden 2. Para distinguir grupos se comparan invariantes: orden, conmutatividad y lista de órdenes de los elementos.
+
+\begin{nota}
+Que $\Z_m\times\Z_n\cong\Z_{mn}$ cuando $\mcd(m,n)=1$ es una forma del \textbf{teorema chino del residuo}: un número entre 0 y $mn-1$ queda determinado por sus residuos módulo $m$ y $n$. Se usa para calcular con enteros enormes en partes pequeñas e independientes.
+\end{nota}
+
+\section{Grupos en Python}
+
+\programa{cap13_grupos.py}{Verificar axiomas y buscar subgrupos}
+\resultado{cap13_grupos.txt}
+
+\begin{enclase}
+\textbf{Las simetrías del cuadrado} (25 min.) Con un cuadrado de papel de esquinas numeradas, cada equipo encuentra las 8 simetrías (4 rotaciones y 4 reflexiones), llena la tabla de Cayley, y busca un par que no conmute, los órdenes de los elementos y un subgrupo de orden 4 que no sea cíclico.
+\end{enclase}
+
+\begin{resumen}
+\begin{itemize}
+\item Semigrupo $\to$ monoide $\to$ grupo: asociativa, neutro, inversos.
+\item $\Sigma^*$ con concatenación es el monoide libre.
+\item $H\le G$ si $H\ne\varnothing$ y $ab^{-1}\in H$ para todos $a,b\in H$; en el caso finito, basta la cerradura.
+\item Lagrange: $|H|$ divide a $|G|$; de ahí salen los teoremas de Euler y Fermat.
+\item $\Z_n$ tiene $\phi(n)$ generadores y un subgrupo por cada divisor de $n$.
+\end{itemize}
+\end{resumen}
+
+\secejercicios
+\begin{ejercicios}
+\item \nivel{M} Clasifica como semigrupo, monoide, grupo o ninguno: (a) $(\N,\max)$; (b) $(\Z,-)$; (c) $(\Zp,\ a*b=a^b)$; (d) $(\pot(A),\triangle)$; (e) $(\pot(A),\cap)$.
+\item \nivel{T} Demuestra o refuta: los enteros múltiplos de un entero fijo $k$ forman un grupo respecto de la suma. ¿Y respecto del producto?
+\item \nivel{T} Demuestra o refuta: $\Z_7$ con la multiplicación módulo 7 es un grupo. ¿Y $\Z_7-\{0\}$?
+\item \nivel{T} Demuestra o refuta: el grupo aditivo de los múltiplos de 5 es cíclico.
+\item \nivel{T} Sean $S$ y $T$ subgrupos de $G$. Demuestra o refuta: (a) $S\cap T$ es subgrupo; (b) $S\cup T$ es subgrupo. Da un ejemplo concreto en $\Z$.
+\item \nivel{T} Exhibe los subgrupos propios de $\Z_9$ con la suma módulo 9. Haz lo mismo con $\Z_{12}$.
+\item \nivel{T} ¿Cuántos elementos del grupo cíclico de orden 6 pueden ser generadores? ¿Y en el de orden 12?
+\item \nivel{M} En $S_5$, sean $\sigma=(1\,2\,3)$ y $\tau=(3\,4\,5)$. Calcula $\sigma\tau$, $\tau\sigma$, $\sigma^{-1}$ y el orden de $\sigma\tau$.
+\item \nivel{D} Demuestra que, si $a^2=e$ para todo $a\in G$, $G$ es abeliano.
+\item \nivel{D} Demuestra que $f:G\to G$, $f(a)=a^{-1}$, es homomorfismo si y sólo si $G$ es abeliano.
+\item \nivel{D} Demuestra que $U(8)\not\cong U(5)$, aunque ambos tienen orden 4.
+\item \nivel{M} Calcula el residuo de $2^{1000}$ al dividirlo entre 7, 11 y 77.
+\item \nivel{D} Demuestra que $\varepsilon$ es el único elemento con inverso en $\Sigma^*$.
+\item \nivel{P} Escribe una función que encuentre, por fuerza bruta, un isomorfismo entre dos grupos finitos dados por sus tablas. Pruébala con $\Z_2\times\Z_3$ y $\Z_6$, y con $U(8)$ y $\Z_4$.
+\end{ejercicios}

@@ -1,0 +1,189 @@
+\chapter{Equivalencia y orden}
+\label{cap:equivalencia}
+
+\begin{objetivos}
+Al terminar este capítulo podrás probar que una relación es de equivalencia y describir sus clases; pasar de una partición a una relación y
+viceversa; calcular con congruencias; dibujar diagramas de Hasse, y reconocer órdenes totales y retículos.
+\end{objetivos}
+
+\section{Relaciones de equivalencia}
+
+Clasificar es tratar como iguales a objetos que difieren en detalles que no importan. $\frac12$ y $\frac24$ son el mismo racional; dos archivos con el
+mismo contenido son el mismo para un respaldo; las 9 y las 21 horas se ven igual en un reloj de manecillas.
+
+\begin{definicion}{Relación de equivalencia}{equivrel}
+Una relación sobre $A$ es \textbf{de equivalencia} si es reflexiva, simétrica y transitiva. La \textbf{clase} de $a$ es
+$[a]=\{x\in A:x\mathrel Ra\}$; cualquier elemento de la clase es un \textbf{representante}. El \textbf{conjunto cociente} es
+$A/R=\{[a]:a\in A\}$, y su número de clases es el \textbf{índice} de $R$.
+\end{definicion}
+
+\begin{ejemplo}{Diferir por una potencia de dos}{pot2}
+Sobre $\Z$, $n\mathrel Rm$ si $n=2^km$ para algún $k\in\Z$. Demuestra que es de equivalencia y describe las clases.
+
+\medskip\noindent\textbf{Solución.} \emph{Reflexiva:} $n=2^0n$. \emph{Simétrica:} si $n=2^km$, entonces $m=2^{-k}n$. \emph{Transitiva:} si $n=2^km$ y
+$m=2^lp$, entonces $n=2^{k+l}p$. La clase de 3 es $\{3,6,12,24,\dots\}$. Cada clase distinta de $\{0\}$ tiene exactamente un número impar, que sirve como
+representante natural.
+\end{ejemplo}
+
+\begin{teorema}{}{clases}
+Sea $R$ de equivalencia sobre $A$. (i) $a\in[a]$, así que ninguna clase es vacía. (ii) $[a]=[b]\iff a\mathrel Rb$. (iii) Dos clases son iguales o ajenas.
+\end{teorema}
+\begin{proof}
+(i) Por reflexividad. (ii) Si $[a]=[b]$, entonces $a\in[b]$ y $a\mathrel Rb$. Recíprocamente, si $a\mathrel Rb$ y $x\in[a]$, entonces $x\mathrel Ra$ y
+$a\mathrel Rb$ dan $x\in[b]$; por simetría, también $[b]\subseteq[a]$. (iii) Si $x\in[a]\cap[b]$, entonces $a\mathrel Rx$ y $x\mathrel Rb$; luego $a\mathrel Rb$ y, por
+(ii), $[a]=[b]$.
+\end{proof}
+
+\begin{teorema}{Equivalencias y particiones}{equivpart}
+Si $R$ es de equivalencia sobre $A\neq\varnothing$, $A/R$ es una partición de $A$. Recíprocamente, si $\{S_i\}_{i\in I}$ es una partición de $A$, la relación
+``$x$ y $y$ están en el mismo $S_i$'' es de equivalencia y sus clases son los $S_i$.
+\end{teorema}
+\begin{proof}
+La primera parte es el teorema~\ref{teo:clases}: las clases son no vacías, ajenas y, como $a\in[a]$, cubren $A$. Para la segunda, cada $x$ está en algún
+bloque (reflexiva); la simetría es inmediata, y si $x,y\in S_i$ y $y,z\in S_j$, entonces $y\in S_i\cap S_j$, lo que obliga a $i=j$ (transitiva). La clase de
+$x\in S_i$ es $S_i$.
+\end{proof}
+
+\section{Congruencia módulo \texorpdfstring{$n$}{n}}
+
+\begin{definicion}{Congruencia}{cong}
+Sea $n\in\Zp$. $a\equiv b\pmod n$ si $n\mid a-b$; equivale a que $a$ y $b$ dejen el mismo residuo al dividirse entre $n$. El conjunto cociente es
+$\Z_n=\{[0],[1],\dots,[n-1]\}$.
+\end{definicion}
+
+Es de equivalencia: $a-a=0$; si $a-b=kn$, entonces $b-a=(-k)n$, y si además $b-c=ln$, entonces $a-c=(k+l)n$. Módulo 5 hay cinco clases; por ejemplo,
+$[2]=\{\dots,-8,-3,2,7,12,\dots\}$, y $[2]=[7]=[-3]$ son tres nombres de la misma clase.
+
+\begin{teorema}{La aritmética modular está bien definida}{modbien}
+Si $a\equiv a'$ y $b\equiv b'\pmod n$, entonces $a+b\equiv a'+b'$ y $ab\equiv a'b'\pmod n$. Por tanto, $[a]+[b]=[a+b]$ y $[a][b]=[ab]$ no dependen de los
+representantes.
+\end{teorema}
+\begin{proof}
+Sean $a=a'+kn$ y $b=b'+ln$. Entonces $a+b=a'+b'+(k+l)n$ y $ab=a'b'+(a'l+b'k+kln)n$.
+\end{proof}
+
+La consecuencia práctica es que puede reducirse en cualquier momento del cálculo sin cambiar el resultado.
+
+\begin{ejemplo}{El dígito de control de una CLABE}{clabe}
+La CLABE bancaria tiene 18 dígitos y el último es de control. Los primeros 17 se multiplican por los pesos $3,7,1,3,7,1,\dots$; cada producto se reduce
+módulo 10, se suman y el control es $(10-s)\bmod10$, donde $s$ es la suma módulo 10. Calcula el control de los 17 dígitos ficticios
+\cad{00000000000000123}.
+
+\medskip\noindent\textbf{Solución.} Los pesos de las posiciones 15, 16 y 17 son $1,3,7$, porque el ciclo 3, 7, 1 se reinicia en las posiciones 1, 4,
+\dots, 16. Entonces $s\equiv1\cdot1+2\cdot3+3\cdot7=28\equiv8$ y el control es $2$. Como 3, 7 y 1 no comparten factores con 10, cambiar un solo dígito siempre
+altera el control: el error se detecta.
+\end{ejemplo}
+
+\begin{ejemplo}{Construir los enteros}{enteros}
+Sobre $\N\times\N$, $(a,b)\sim(c,d)$ si $a+d=b+c$. Demuestra que es de equivalencia y encuentra las clases.
+
+\medskip\noindent\textbf{Solución.} \emph{Reflexiva:} $a+b=b+a$. \emph{Simétrica:} de $a+d=b+c$ sale $c+b=d+a$. \emph{Transitiva:} si $a+d=b+c$ y $c+f=d+e$, al sumar
+se obtiene $a+d+c+f=b+c+d+e$ y, cancelando $c+d$, $a+f=b+e$. Dos pares son equivalentes si tienen la misma diferencia, así que hay una clase por cada
+entero: $[(3,0)]$ hace el papel de $3$ y $[(0,2)]$, el de $-2$. Así se construye $\Z$ a partir de $\N$ sin mencionar números negativos. El índice de la
+relación es infinito.
+\end{ejemplo}
+
+\section{Relaciones de orden}
+
+\begin{definicion}{Orden parcial}{orden}
+Una relación $\preceq$ sobre $A$ es un \textbf{orden parcial} si es reflexiva, antisimétrica y transitiva; $(A,\preceq)$ se llama \textbf{conjunto parcialmente
+ordenado}. $a$ y $b$ son \textbf{comparables} si $a\preceq b$ o $b\preceq a$. Si todos los pares lo son, el orden es \textbf{total} o lineal. Un subconjunto en el que
+todos son comparables es una \textbf{cadena}.
+\end{definicion}
+
+Ejemplos: $\le$ en $\R$ es total; $\subseteq$ en $\pot(A)$ es parcial, porque $\{1\}$ y $\{2\}$ no son comparables; $\mid$ en $\Zp$ es parcial: 4 y 6 no son
+comparables. El orden del diccionario es total. Una relación irreflexiva y transitiva, como $<$, se llama \textbf{orden estricto}. Si sólo se pide reflexiva y
+transitiva, se tiene un \textbf{preorden} o casi orden.
+
+\subsection{Diagramas de Hasse}
+
+El digrafo de un orden tiene muchas flechas predecibles. El \textbf{diagrama de Hasse} quita los lazos (reflexividad) y las flechas que se deducen por
+transitividad, y coloca al mayor arriba para no dibujar puntas de flecha.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=0.95]
+\begin{scope}
+\node[vert](1) at(0,0){1};\node[vert](2) at(-1,1.2){2};\node[vert](3) at(1,1.2){3};\node[vert](4) at(-2,2.4){4};\node[vert](6) at(0,2.4){6};\node[vert](12) at(-1,3.6){12};
+\draw[ar](1)--(2)--(4)--(12)--(6)--(2)(1)--(3)--(6);\node[font=\sffamily\small] at(-0.5,-0.8){Divisores de 12};
+\end{scope}
+\begin{scope}[xshift=7cm]
+\node(0) at(0,0){$\varnothing$};\node(a) at(-1.8,1.2){$\{a\}$};\node(b) at(0,1.2){$\{b\}$};\node(c) at(1.8,1.2){$\{c\}$};
+\node(ab) at(-1.8,2.4){$\{a,b\}$};\node(ac) at(0,2.4){$\{a,c\}$};\node(bc) at(1.8,2.4){$\{b,c\}$};\node(t) at(0,3.6){$\{a,b,c\}$};
+\draw[ar](0)--(a)--(ab)--(t)(0)--(b)--(ab)(0)--(c)--(ac)--(t)(a)--(ac)(b)--(bc)--(t)(c)--(bc);
+\node[font=\sffamily\small] at(0,-0.8){$(\pot(\{a,b,c\}),\subseteq)$};
+\end{scope}
+\end{tikzpicture}
+\caption{Dos diagramas de Hasse. Un elemento es menor que otro si se llega subiendo.}\label{fig:hasse}
+\end{figure}
+
+\begin{definicion}{Elementos notables}{notables}
+En $(A,\preceq)$, $m$ es \textbf{maximal} si no hay otro elemento por encima, y es el \textbf{máximo} si $x\preceq m$ para todo $x\in A$. \textbf{Minimal} y
+\textbf{mínimo} son los duales. Para $a,b\in A$, el \textbf{supremo} $a\vee b$ es la menor de sus cotas superiores, y el \textbf{ínfimo} $a\wedge b$ es la mayor de sus
+cotas inferiores.
+\end{definicion}
+
+Maximal y máximo no son sinónimos. En $\{2,3,4,6\}$ con la divisibilidad, 4 y 6 son maximales y no hay máximo.
+
+\subsection{Retículos}
+
+\begin{definicion}{Retículo}{reticulo}
+Un orden parcial es un \textbf{retículo} si todo par de elementos tiene supremo e ínfimo.
+\end{definicion}
+
+En $(\pot(A),\subseteq)$ son $\cup$ e $\cap$; en $(\Zp,\mid)$, son $\mcm$ y $\mcd$; en un orden total, el máximo y el mínimo del par.
+
+\begin{cuidado}
+No basta que cada par tenga \emph{alguna} cota superior y alguna inferior: debe existir la \emph{menor} de las superiores y la \emph{mayor} de las
+inferiores. En la figura~\ref{fig:noret}, $a$ y $b$ tienen como cotas superiores a $c$, $d$ y $1$, pero $c$ y $d$ no son comparables: no hay supremo.
+\end{cuidado}
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=0.85]
+\node[vert](0) at(0,0){0};\node[vert](a) at(-1.2,1){$a$};\node[vert](b) at(1.2,1){$b$};\node[vert](c) at(-1.2,2.4){$c$};\node[vert](d) at(1.2,2.4){$d$};\node[vert](1) at(0,3.4){1};
+\draw[ar](0)--(a)--(c)--(1)--(d)--(b)--(0)(a)--(d)(b)--(c);
+\end{tikzpicture}
+\caption{Un orden con cotas para todo par que no es un retículo.}\label{fig:noret}
+\end{figure}
+
+\subsection{Orden topológico}
+
+Un \textbf{orden topológico} acomoda en fila los elementos de un orden parcial finito sin violar ninguna comparación. Siempre existe: todo orden parcial finito no
+vacío tiene un minimal (si no, bajando sin parar se repetiría un elemento, y habría un ciclo contra la antisimetría y la transitividad); se quita, se
+anota y se repite. Es lo que hacen un gestor de paquetes al instalar dependencias y una hoja de cálculo al decidir qué celda evaluar primero.
+
+\section{Clases y orden en Python}
+
+\programa{cap07_equivalencia_orden.py}{Clases de equivalencia y orden topológico}
+\resultado{cap07_equivalencia_orden.txt}
+
+\begin{enclase}
+\textbf{Tu plan de estudios} (20 min.) Con ocho materias de su carrera y sus prerrequisitos reales, cada equipo dibuja el diagrama de Hasse, encuentra los elementos
+minimales, la cadena más larga y dos órdenes topológicos distintos. ¿Qué dice la cadena más larga sobre el número mínimo de semestres?
+\end{enclase}
+
+\begin{resumen}
+\begin{itemize}
+\item Equivalencia: reflexiva, simétrica y transitiva. Sus clases forman una partición, y toda partición viene de una equivalencia.
+\item $a\equiv b\pmod n\iff n\mid a-b$; suma y producto están bien definidos en $\Z_n$.
+\item Orden parcial: reflexiva, antisimétrica y transitiva. Se dibuja con Hasse.
+\item Maximal no es lo mismo que máximo.
+\item Un retículo exige supremo e ínfimo, no sólo cotas.
+\end{itemize}
+\end{resumen}
+
+\secejercicios
+\begin{ejercicios}
+\item \nivel{T} Sobre $\N$, $a\mathrel Sb\iff a+b$ es par. Demuestra que es de equivalencia y determina sus clases y su índice.
+\item \nivel{M} ¿Son de equivalencia? (a) ``$a$ divide a $b$'' en $\Zp$. (b) ``Nacieron el mismo mes'' entre personas. (c) $|x-y|<1$ en $\R$. (d) ``Son
+hermanos de padre y madre'', si cada quien se considera hermano de sí mismo.
+\item \nivel{D} Sobre $\R^2$, $(a,b)\sim(c,d)$ si $a^2+b^2=c^2+d^2$. Demuestra que es de equivalencia y describe geométricamente las clases.
+\item \nivel{M} Escribe los pares de la relación que corresponde a la partición $\{\{1,3\},\{2\},\{4,5\}\}$.
+\item \nivel{M} Calcula sin calculadora: (a) $2026\cdot2027\bmod5$; (b) $7^{100}\bmod10$; (c) $3^{20}\bmod7$.
+\item \nivel{D} Demuestra que un entero escrito en base 10 es congruente con la suma de sus dígitos módulo 9.
+\item \nivel{M} Dibuja el diagrama de Hasse de los divisores de 30 y compáralo con la figura~\ref{fig:hasse}. ¿Qué observas?
+\item \nivel{M} En $\{2,3,4,5,6,8,12,24\}$ con la divisibilidad, encuentra maximales, minimales, máximo y mínimo, si existen, y una cadena de longitud máxima.
+\item \nivel{D} Demuestra que un orden parcial tiene a lo más un máximo, y que un máximo es el único maximal.
+\item \nivel{D} Sea $R$ un preorden sobre $A$. Demuestra que ``$a\mathrel Rb$ y $b\mathrel Ra$'' es una relación de equivalencia.
+\item \nivel{D} Demuestra que, en un retículo, $a\preceq b\iff a\wedge b=a\iff a\vee b=b$.
+\item \nivel{P} Escribe un validador de CLABE y verifica, probando todos los cambios, que detecta cualquier error de un solo dígito en el ejemplo~\ref{ej:clabe}.
+\end{ejercicios}

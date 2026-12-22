@@ -1,0 +1,6 @@
+mcd(240, 46) con Bézout: (2, -9, 47)
+Inverso de 17 módulo 43: 38
+Divisores de cero en Z_12: [2, 3, 4, 6, 8, 9, 10]
+Inversibles en Z_12:       [1, 5, 7, 11]
+Potencias de x en GF(8): ['001', '010', '100', '011', '110', '111', '101']
+RSA: n = 3233, fi = 3120, d = 2753; 65 -> 2790 -> 65

@@ -1,0 +1,178 @@
+\chapter{Relaciones}
+\label{cap:relaciones}
+
+\begin{objetivos}
+Al terminar este capítulo podrás representar una relación como conjunto de pares, matriz booleana y digrafo; combinar relaciones con
+operaciones de conjuntos, inversa y composición; decidir qué propiedades cumple, y calcular su clausura transitiva.
+\end{objetivos}
+
+\section{Relaciones binarias}
+
+``Es prerrequisito de'', ``sigue a'' (en una red social), ``divide a'': todas comparan pares de objetos. Matemáticamente, una relación
+\emph{es} el conjunto de los pares que la cumplen.
+
+\begin{definicion}{Relación}{relacion}
+Una \textbf{relación} (binaria) de $A$ en $B$ es un subconjunto $R\subseteq A\times B$. Escribimos $a\mathrel Rb$ si $(a,b)\in R$. Si $A=B$,
+decimos que $R$ es una relación \textbf{sobre} $A$. Su \textbf{dominio} y su \textbf{imagen} son
+\[\Dom(R)=\{a\in A:\exists b\,(a\mathrel Rb)\},\qquad \Ima(R)=\{b\in B:\exists a\,(a\mathrel Rb)\}.\]
+\end{definicion}
+
+Si $\card A=m$ y $\card B=n$, hay $2^{mn}$ relaciones de $A$ en $B$, una por cada subconjunto de $A\times B$.
+
+\begin{ejemplo}{La circunferencia}{circ}
+$R=\{(x,y)\in\R^2:x^2+y^2=1\}$ es una relación sobre $\R$. Se cumple $1\mathrel R0$, $0\mathrel R1$ y $0\mathrel R{-1}$, así que 0 está relacionado
+con dos números. $\Dom(R)=\Ima(R)=[-1,1]$.
+\end{ejemplo}
+
+Las relaciones de más de dos componentes son subconjuntos de $A_1\times\cdots\times A_n$. En el \emph{modelo relacional} de bases de datos, cada tabla
+es una de ellas.
+
+\section{Matriz y digrafo}
+
+Para $A=\{a_1,\dots,a_m\}$ y $B=\{b_1,\dots,b_n\}$, la \textbf{matriz booleana} de $R$ es $M_R=(m_{ij})$ con $m_{ij}=1$ si $a_i\mathrel R b_j$ y $0$ si no. El
+\textbf{digrafo} de una relación sobre $A$ tiene un vértice por elemento y una flecha de $a$ a $b$ por cada par $(a,b)$.
+
+\begin{ejemplo}{Tres representaciones}{tresrep}
+Sea $A=\{2,5,6\}$ y $R=\{(2,2),(2,5),(5,6),(6,6)\}$.
+\[\vcenter{\hbox{$M_R=\begin{pmatrix}1&1&0\\0&0&1\\0&0&1\end{pmatrix}$}}\qquad\qquad
+\vcenter{\hbox{\begin{tikzpicture}\node[vert](2){2};\node[vert,right=1.3 of 2](5){5};\node[vert,right=1.3 of 5](6){6};
+\draw[arco](2)--(5);\draw[arco](5)--(6);\draw[arco](2)to[out=130,in=50,looseness=6](2);\draw[arco](6)to[out=130,in=50,looseness=6](6);\end{tikzpicture}}}\]
+La matriz es cómoda para calcular; el digrafo, para ver caminos; el conjunto de pares, para demostrar.
+\end{ejemplo}
+
+\begin{definicion}{Operaciones booleanas}{matbool}
+Para matrices booleanas del mismo tamaño, $A\vee B$ y $A\wedge B$ se calculan entrada por entrada. El \textbf{producto booleano} de una matriz
+$m\times p$ por una $p\times n$ es $A\odot B=(e_{ij})$ con $e_{ij}=\bigvee_{k=1}^p(a_{ik}\wedge b_{kj})$: es el producto usual con $\vee$ en lugar de suma y
+$\wedge$ en lugar de multiplicación.
+\end{definicion}
+
+\section{Operaciones con relaciones}
+
+Como son conjuntos, las relaciones de $A$ en $B$ se unen, intersectan, restan y complementan. En matrices, $M_{R\cup S}=M_R\vee M_S$ y
+$M_{R\cap S}=M_R\wedge M_S$. Hay dos operaciones nuevas.
+
+\begin{definicion}{Inversa y composición}{comp}
+La \textbf{inversa} de $R\subseteq A\times B$ es $R^{-1}=\{(b,a):(a,b)\in R\}$. Si $S\subseteq B\times C$, la \textbf{composición} es
+\[ S\circ R=\{(a,c):\exists b\in B\,(a\mathrel Rb\wedge b\mathrel Sc)\}. \]
+\end{definicion}
+
+Se lee de derecha a izquierda, como en las funciones: primero $R$, después $S$. En matrices, el orden se invierte:
+$M_{S\circ R}=M_R\odot M_S$, y $M_{R^{-1}}$ es la transpuesta. En una base de datos, la composición es un \texttt{JOIN} sobre la columna común, que después
+se descarta.
+
+\begin{ejemplo}{Composición}{compej}
+Con $R=\{(1,2),(2,3)\}$ y $S=\{(2,5),(3,6),(3,7)\}$: de $1\mathrel R2$ y $2\mathrel S5$ sale $(1,5)$; de $2\mathrel R3$ salen $(2,6)$ y $(2,7)$. Entonces
+$S\circ R=\{(1,5),(2,6),(2,7)\}$. En cambio, $R\circ S=\varnothing$, porque $R$ no tiene pares que empiecen en 5, 6 o 7.
+\end{ejemplo}
+
+\begin{teorema}{}{relprop}
+Siempre que las operaciones estén definidas:
+(i) $(R^{-1})^{-1}=R$; (ii) $(S\circ R)^{-1}=R^{-1}\circ S^{-1}$; (iii) $T\circ(S\circ R)=(T\circ S)\circ R$;
+(iv) $(R\cup S)^{-1}=R^{-1}\cup S^{-1}$ y $(R\cap S)^{-1}=R^{-1}\cap S^{-1}$; (v) $R\subseteq S\iff\comp S\subseteq\comp R$. En general,
+$S\circ R\neq R\circ S$.
+\end{teorema}
+\begin{proof}
+(ii) $(c,a)\in(S\circ R)^{-1}$ si y sólo si existe $b$ con $(a,b)\in R$ y $(b,c)\in S$, es decir, $(c,b)\in S^{-1}$ y $(b,a)\in R^{-1}$; esto es
+$(c,a)\in R^{-1}\circ S^{-1}$. (iii) $(a,d)$ está en cualquiera de los dos lados si y sólo si existen $b$ y $c$ con $(a,b)\in R$, $(b,c)\in S$ y
+$(c,d)\in T$. Lo demás se sigue de las definiciones, y el ejemplo~\ref{ej:compej} muestra que el orden importa.
+\end{proof}
+
+La regla (ii) es la de los calcetines y los zapatos: lo último que te pusiste es lo primero que te quitas.
+
+\section{Propiedades de una relación sobre un conjunto}
+
+\begin{table}[ht]
+\caption{Propiedades de $R\subseteq A\times A$. $\Delta=\{(a,a):a\in A\}$ es la relación diagonal.}\label{tab:propsrel}
+\centering\small\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule
+$R$ es\dots & Definición & Equivale a\\\midrule
+reflexiva & $\forall a\,(a\mathrel Ra)$ & $\Delta\subseteq R$\\
+irreflexiva & $\forall a\,\neg(a\mathrel Ra)$ & $\Delta\cap R=\varnothing$\\
+simétrica & $\forall a,b\,(a\mathrel Rb\si b\mathrel Ra)$ & $R=R^{-1}$\\
+antisimétrica & $\forall a,b\,(a\mathrel Rb\wedge b\mathrel Ra\si a=b)$ & $R\cap R^{-1}\subseteq\Delta$\\
+asimétrica & $\forall a,b\,(a\mathrel Rb\si\neg\,b\mathrel Ra)$ & $R\cap R^{-1}=\varnothing$\\
+transitiva & $\forall a,b,c\,(a\mathrel Rb\wedge b\mathrel Rc\si a\mathrel Rc)$ & $R\circ R\subseteq R$\\\bottomrule
+\end{tabularx}
+\end{table}
+
+En el digrafo se ven así: reflexiva, un lazo en cada vértice; simétrica, toda flecha tiene regreso; antisimétrica, ninguna flecha entre vértices
+distintos tiene regreso; transitiva, todo camino de dos flechas tiene un atajo.
+
+\begin{teorema}{}{transcar}
+$R$ es transitiva si y sólo si $R\circ R\subseteq R$.
+\end{teorema}
+\begin{proof}
+($\Rightarrow$) Si $(a,c)\in R\circ R$, existe $b$ con $a\mathrel Rb$ y $b\mathrel Rc$; por transitividad, $a\mathrel Rc$. ($\Leftarrow$) Si $a\mathrel Rb$ y
+$b\mathrel Rc$, entonces $(a,c)\in R\circ R\subseteq R$.
+\end{proof}
+
+\begin{cuidado}
+Antisimétrica \emph{no} es lo contrario de simétrica. La igualdad es ambas, y $\{(1,2),(2,1),(1,3)\}$ no es ninguna. Tampoco irreflexiva es la
+negación de reflexiva: una relación puede tener lazos en unos vértices sí y en otros no. Y asimétrica equivale a antisimétrica \emph{más}
+irreflexiva.
+\end{cuidado}
+
+\begin{ejemplo}{La divisibilidad}{divis}
+Analiza $a\mid b$ sobre $\Zp$.
+
+\medskip\noindent\textbf{Solución.} \emph{Reflexiva:} $a=1\cdot a$. \emph{Antisimétrica:} si $b=ka$ y $a=lb$, entonces $b=klb$, $kl=1$ y, como son
+positivos, $k=l=1$ y $a=b$. \emph{Transitiva:} si $b=ka$ y $c=lb$, entonces $c=(lk)a$. \emph{No simétrica:} $1\mid2$, pero $2\nmid1$. No es
+irreflexiva ni asimétrica, porque $2\mid2$. Sobre $\Z-\{0\}$ la antisimetría falla: $2\mid-2$ y $-2\mid2$.
+\end{ejemplo}
+
+\section{Clausuras}
+
+La \textbf{clausura} de $R$ respecto de una propiedad es la relación más chica que contiene a $R$ y la cumple. La reflexiva es $R\cup\Delta$; la
+simétrica, $R\cup R^{-1}$. La transitiva es más interesante. Definimos $R^1=R$ y $R^{n+1}=R\circ R^n$.
+
+\begin{teorema}{}{clausura}
+$a\mathrel{R^n}b$ si y sólo si hay un camino de $n$ flechas de $a$ a $b$. La clausura transitiva es $R^+=\bigcup_{n\ge1}R^n$ y, si $\card A=m$, basta
+$R^+=R\cup R^2\cup\cdots\cup R^m$.
+\end{teorema}
+\begin{proof}
+La primera parte es inducción sobre $n$: un camino de $n+1$ flechas es uno de $n$ seguido de una flecha más. $R^+$ es transitiva, porque al pegar dos caminos
+se obtiene otro. Si $T\supseteq R$ es transitiva, por inducción $R^n\subseteq T$ para todo $n$, así que $R^+\subseteq T$: es la más chica. Por último, si un camino
+tiene más de $m$ flechas, algún vértice se repite; al quitar el ciclo intermedio queda un camino más corto con los mismos extremos.
+\end{proof}
+
+El \textbf{algoritmo de Warshall} calcula $M_{R^+}$ en $m^3$ pasos. Para cada $k$, permite pasar por el vértice $k$:
+$w_{ij}\leftarrow w_{ij}\vee(w_{ik}\wedge w_{kj})$. Con él se responde: ``¿de qué paquetes depende éste, directa o indirectamente?''.
+
+\section{Relaciones en Python}
+
+\programa{cap06_relaciones.py}{Propiedades, composición y clausura}
+\resultado{cap06_relaciones.txt}
+
+En la matriz del ejemplo, los vértices 2, 3 y 4 forman un ciclo, así que cada uno alcanza a todos los del ciclo. El vértice 1 los alcanza, pero nadie llega a 1.
+
+\begin{enclase}
+\textbf{La relación del grupo} (15 min.) Cada quien anota a tres compañeros con los que ha trabajado. En el pizarrón se construye el digrafo.
+¿La relación es simétrica? ¿Debería serlo? ¿Cuántos pares habría que agregar para que fuera transitiva?
+\end{enclase}
+
+\begin{resumen}
+\begin{itemize}
+\item Una relación es un conjunto de pares; se representa con matriz booleana o digrafo.
+\item $S\circ R$ aplica primero $R$; $M_{S\circ R}=M_R\odot M_S$.
+\item Para probar una propiedad se argumenta con elementos arbitrarios; para negarla basta un contraejemplo.
+\item Antisimétrica y simétrica no son opuestas.
+\item La clausura transitiva codifica qué se alcanza por caminos.
+\end{itemize}
+\end{resumen}
+
+\secejercicios
+\begin{ejercicios}
+\item \nivel{M} Sea $A=\{1,2,3,4\}$ y $R=\{(a,b):a<b\}$. Escribe los pares, la matriz y el digrafo, y di qué propiedades cumple.
+\item \nivel{T} Sobre $\Z$, $x\mathrel Sy\iff x+y=7$. Determina si es reflexiva, irreflexiva, simétrica, asimétrica, antisimétrica y transitiva.
+\item \nivel{M} Con $R=\{(1,1),(1,2),(2,3)\}$ y $S=\{(1,3),(2,1),(3,3)\}$ sobre $\{1,2,3\}$, calcula $S\circ R$, $R\circ S$ y $R^{-1}$. Comprueba la primera con
+matrices.
+\item \nivel{M} Da una relación sobre $\{1,2,3\}$ que sea: (a) simétrica y antisimétrica; (b) ni simétrica ni antisimétrica; (c) ni reflexiva ni
+irreflexiva; (d) simétrica y transitiva, pero no reflexiva.
+\item \nivel{D} Demuestra que $R$ es simétrica si y sólo si $R=R^{-1}$.
+\item \nivel{D} Demuestra que $R$ es asimétrica si y sólo si es antisimétrica e irreflexiva.
+\item \nivel{D} Si $R$ y $S$ son transitivas, ¿lo es $R\cap S$? ¿Y $R\cup S$? Demuestra o refuta.
+\item \nivel{D} Localiza el error: ``Si $R$ es simétrica y transitiva, es reflexiva: de $a\mathrel Rb$ sale $b\mathrel Ra$ y, por transitividad, $a\mathrel Ra$''.
+\item \nivel{M} ¿Cuántas relaciones hay sobre un conjunto de $n$ elementos? ¿Cuántas son reflexivas? ¿Cuántas simétricas?
+\item \nivel{M} Aplica Warshall a $R=\{(1,2),(2,3),(3,1),(4,3)\}$ sobre $\{1,2,3,4\}$.
+\item \nivel{D} Sean $R_1\subseteq A_1\times B_1$ y $R_2\subseteq A_2\times B_2$. Demuestra que $R_1\cap R_2$ y $R_1\cup R_2$ son relaciones de $A_1\cup A_2$ en $B_1\cup B_2$.
+\item \nivel{P} Por fuerza bruta, cuenta cuántas de las relaciones sobre un conjunto de 3 elementos son transitivas.
+\end{ejercicios}

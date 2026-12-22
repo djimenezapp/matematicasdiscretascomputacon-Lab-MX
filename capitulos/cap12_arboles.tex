@@ -1,0 +1,188 @@
+\chapter{Árboles, planaridad y coloración}
+\label{cap:arboles}
+
+\begin{objetivos}
+Al terminar este capítulo podrás usar las caracterizaciones de los árboles; encontrar un árbol generador mínimo y rutas más cortas; decidir si un grafo es aplanable, y modelar conflictos con coloraciones.
+\end{objetivos}
+
+\section{Árboles}
+
+\begin{definicion}{Árbol}{arbol}
+Un \textbf{árbol} es un grafo conexo sin ciclos. Un \textbf{bosque} es un grafo sin ciclos. Una \textbf{hoja} es un vértice de grado 1.
+\end{definicion}
+
+\begin{teorema}{}{hojas}
+Todo árbol con $n\ge2$ vértices tiene al menos dos hojas.
+\end{teorema}
+\begin{proof}
+Sea $v_0v_1\cdots v_k$ un camino de longitud máxima; $k\ge1$ porque hay alguna arista. Si $v_0$ tuviera un vecino distinto de $v_1$, sería otro $v_i$, y habría un ciclo, o un vértice fuera del camino, y podría alargarse. Ambas cosas son imposibles, así que
+$\gr(v_0)=1$. Lo mismo vale para $v_k$.
+\end{proof}
+
+\begin{teorema}{Caracterización de los árboles}{cararbol}
+Para un grafo $T$ con $n$ vértices son equivalentes: (a) $T$ es un árbol; (b) entre cada dos vértices hay exactamente un camino; (c) $T$ es conexo y tiene $n-1$ aristas; (d) $T$ no tiene ciclos y tiene $n-1$ aristas.
+\end{teorema}
+\begin{proof}
+(a)$\iff$(b): si hubiera dos caminos distintos entre $u$ y $v$, de su unión se extrae un ciclo; y si hubiera un ciclo, habría dos caminos entre dos de sus vértices. (a)$\Rightarrow$(c),(d): por inducción sobre $n$. Para $n=1$ hay 0 aristas. Si $n\ge2$, quita una hoja: queda
+un árbol con $n-1$ vértices y, por hipótesis, $n-2$ aristas; al regresar la hoja son $n-1$. (c)$\Rightarrow$(a): mientras haya ciclos, quita una arista de alguno; por el teorema~\ref{teo:corte} el grafo sigue conexo. Al final queda un árbol, con $n-1$ aristas, así que no se
+quitó ninguna. (d)$\Rightarrow$(a): si hay $c$ componentes, cada una es un árbol y las aristas suman $n-c$. Como son $n-1$, $c=1$.
+\end{proof}
+
+\subsection{Árboles con raíz}
+
+Al elegir un vértice como \textbf{raíz} aparecen padres, hijos, niveles y \textbf{altura}. Son así los directorios de un disco, el árbol sintáctico de una expresión o el HTML de una página. En un \textbf{árbol binario} cada nodo tiene a lo más dos hijos, izquierdo y derecho.
+
+\begin{teorema}{}{altura}
+Un árbol binario de altura $h$ tiene a lo más $2^h$ hojas. Por tanto, un árbol binario con $\ell$ hojas tiene altura al menos $\techo{\log_2\ell}$.
+\end{teorema}
+\begin{proof}
+Inducción fuerte sobre $h$. Con altura 0 hay una hoja. Si $h\ge1$, cada subárbol de la raíz tiene altura a lo más $h-1$ y no más de $2^{h-1}$ hojas; en total, a lo más $2^h$.
+\end{proof}
+
+\begin{nota}
+Un algoritmo que ordena por comparaciones es un árbol binario de decisiones con al menos $n!$ hojas, una por cada orden posible. Su altura, el peor caso, es al menos $\log_2n!=\Theta(n\log n)$. Ningún ordenamiento por comparaciones puede ser asintóticamente mejor que el de mezcla.
+\end{nota}
+
+Los \textbf{recorridos} visitan todos los nodos: en \emph{preorden}, raíz, izquierda, derecha; en \emph{inorden}, izquierda, raíz, derecha; en \emph{postorden}, izquierda, derecha, raíz.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[level distance=11mm,level 1/.style={sibling distance=34mm},level 2/.style={sibling distance=17mm},edge from parent/.style={draw,ar}]
+\node[vert]{$\times$} child{node[vert]{$+$} child{node[vert]{$a$}} child{node[vert]{$b$}}} child{node[vert]{$-$} child{node[vert]{$c$}} child{node[vert]{$d$}}};
+\end{tikzpicture}
+\caption{Árbol de $(a+b)\times(c-d)$. Preorden: $\times+ab-cd$. Inorden: $a+b\times c-d$. Postorden: $ab+cd-\times$.}\label{fig:expr}
+\end{figure}
+
+El postorden es la notación polaca inversa: se evalúa con una pila y no necesita paréntesis. El inorden sí los necesita, porque pierde la estructura del árbol.
+
+\section{Árbol generador mínimo}
+
+\begin{definicion}{Árbol generador}{generador}
+Un \textbf{árbol generador} de un grafo conexo $G$ es un subgrafo que es árbol y contiene todos los vértices. Si $G$ es ponderado, uno de peso total mínimo es un \textbf{árbol generador mínimo}.
+\end{definicion}
+
+Es la manera más barata de conectar todas las sedes de una institución con fibra óptica. El \textbf{algoritmo de Kruskal} ordena las aristas de menor a mayor peso y agrega cada una si no forma ciclo con las ya elegidas. Funciona aunque sea \emph{voraz}, es decir, aunque nunca corrija una decisión.
+
+\begin{teorema}{}{kruskal}
+El algoritmo de Kruskal produce un árbol generador mínimo.
+\end{teorema}
+\begin{proof}
+El resultado $K$ no tiene ciclos y es conexo, porque una arista de $G$ que uniera dos componentes de $K$ se habría aceptado. Entre los árboles generadores mínimos elige $T$, el que comparte más aristas con $K$. Si $T\ne K$, sea $e$ la primera arista que eligió Kruskal y no está en $T$. Al agregar $e$ a $T$
+se forma un ciclo, que contiene una arista $f\notin K$. Las aristas elegidas antes que $e$ están todas en $T$, así que $f$ no forma ciclo con ellas; como Kruskal prefirió $e$, el peso de $e$ no es mayor que el de $f$. Entonces $T-f+e$ también es árbol generador mínimo y comparte más aristas con $K$: contradicción.
+\end{proof}
+
+\section{Rutas más cortas}
+
+El \textbf{algoritmo de Dijkstra} encuentra las distancias desde un vértice $s$ cuando los pesos no son negativos. Mantiene una distancia tentativa para cada vértice. En cada paso cierra el vértice abierto con menor distancia y revisa si pasar por él mejora a sus vecinos.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=1.25cm,y=1.12cm,est/.style={draw=azulosc,fill=fondoazul,rounded corners=2pt,thick,font=\sffamily\scriptsize,inner sep=2.5pt},
+ l/.style={line width=1.7pt},n/.style={midway,fill=white,inner sep=1pt,font=\sffamily\scriptsize\bfseries}]
+\node[est](TAC) at(0,0){Tacubaya};\node[est](CM) at(3.4,-0.6){Centro Médico};\node[est](BAL) at(3.4,2.2){Balderas};\node[est](SAL) at(5.6,2.2){Salto del Agua};
+\node[est](PIN) at(8,2.2){Pino Suárez};\node[est](CAN) at(10.2,2.2){Candelaria};\node[est](SLA) at(11.4,3.4){San Lázaro};\node[est](HID) at(3.4,3.8){Hidalgo};\node[est](BEL) at(5.6,3.8){Bellas Artes};
+\node[est](GUE) at(3.4,5.2){Guerrero};\node[est](GAR) at(5.6,5.2){Garibaldi};\node[est](MOR) at(9.6,4.8){Morelos};\node[est](CHA) at(8,-0.6){Chabacano};\node[est](JAM) at(10.2,-0.6){Jamaica};
+\begin{scope}[on background layer]
+\draw[l,magenta!75](TAC)--node[n]{6}(BAL)--node[n]{1}(SAL)--node[n]{2}(PIN)--node[n]{2}(CAN)--node[n]{1}(SLA);
+\draw[l,blue!75!black](HID)--node[n]{1}(BEL)--node[n]{3}(PIN)--node[n]{2}(CHA);
+\draw[l,olive](GUE)--node[n]{1}(HID)--node[n]{2}(BAL)--node[n]{3}(CM);
+\draw[l,cyan!70!black](MOR)--node[n]{1}(CAN)--node[n]{2}(JAM);
+\draw[l,teal](GAR)--node[n]{1}(BEL)--node[n]{2}(SAL)--node[n]{3}(CHA);
+\draw[l,brown!70!black](TAC)--node[n]{3}(CM)--node[n]{2}(CHA)--node[n]{1}(JAM);
+\draw[l,gray](GUE)--node[n]{1}(GAR)--node[n]{3}(MOR)--node[n]{1}(SLA);
+\end{scope}
+\end{tikzpicture}
+\caption{Catorce estaciones de transbordo del Metro de la CDMX. El peso es el número de tramos entre ellas; el color, la línea. Es un modelo: no incluye tiempos de transbordo ni cierres por obra.}\label{fig:metro}
+\end{figure}
+
+\begin{ejemplo}{Dijkstra a mano}{dijkstra}
+Encuentra la ruta con menos tramos de Tacubaya a Morelos en la figura~\ref{fig:metro}.
+
+\medskip\noindent\textbf{Solución.} Se cierran, en orden: Tacubaya 0; Centro Médico 3; Chabacano 5 (por Centro Médico); Balderas 6 (empatan la línea 1 directa y Centro Médico) y Jamaica 6; Pino Suárez 7 y Salto del Agua 7; Hidalgo 8 y Candelaria 8, por Jamaica; Morelos 9. La ruta es Tacubaya, Centro Médico, Chabacano, Jamaica, Candelaria, Morelos: 9
+tramos.
+\end{ejemplo}
+
+\begin{cuidado}
+Con pesos negativos Dijkstra puede fallar, porque un vértice ya cerrado podría mejorar después. En ese caso se usa el algoritmo de Bellman y Ford. Y un árbol generador mínimo \emph{no} da las rutas más cortas: son problemas distintos.
+\end{cuidado}
+
+\programa{cap12_arboles.py}{Dijkstra y Kruskal en el Metro}
+\resultado{cap12_arboles.txt}
+
+\section{Grafos aplanables}
+
+\begin{definicion}{Grafo aplanable}{aplanable}
+Un grafo es \textbf{aplanable} (o planar) si puede dibujarse en el plano sin que sus aristas se crucen fuera de los vértices. Un dibujo así divide el plano en \textbf{caras}, incluida la exterior.
+\end{definicion}
+
+\begin{teorema}{Fórmula de Euler}{formeuler}
+Si un grafo conexo aplanable tiene $v$ vértices, $e$ aristas y $c$ caras, entonces $v-e+c=2$.
+\end{teorema}
+\begin{proof}
+Inducción sobre el número de aristas que sobran para ser árbol, $e-(v-1)$. Si es 0, es un árbol: hay una sola cara y $v-(v-1)+1=2$. Si no, hay un ciclo; al quitar una de sus aristas se funden las dos caras que separaba. El grafo que queda es conexo y cumple $v-(e-1)+(c-1)=2$, que es la misma igualdad.
+\end{proof}
+
+\begin{teorema}{}{cotaplanar}
+Un grafo simple aplanable con $v\ge3$ vértices tiene $e\le3v-6$. Si además no tiene triángulos, $e\le2v-4$.
+\end{teorema}
+\begin{proof}
+Basta el caso conexo: si no lo es, se agregan aristas entre componentes. Con $e\geq2$, cada cara está bordeada por al menos 3 lados de aristas, y cada arista tiene dos lados: $3c\le2e$. Al sustituir $c=2-v+e$ queda $6-3v+3e\le2e$. Sin triángulos, $4c\le2e$, y se procede igual.
+\end{proof}
+
+$K_5$ tiene $v=5$ y $e=10>9$: no es aplanable. $K_{3,3}$ no tiene triángulos y $e=9>8$: tampoco. Son esencialmente los únicos obstáculos.
+
+\begin{teorema}{Kuratowski}{kuratowski}
+Un grafo es aplanable si y sólo si no contiene una subdivisión de $K_5$ ni de $K_{3,3}$. (\emph{Subdividir} es insertar vértices de grado 2 en las aristas.)
+\end{teorema}
+
+La demostración está fuera del alcance del curso; véase \cite{west}. Su utilidad es práctica: para probar que un grafo \emph{sí} es aplanable se dibuja sin cruces; para probar que \emph{no}, se cuentan aristas o se exhibe la subdivisión.
+
+\begin{ejemplo}{El grafo de Petersen no es aplanable}{petersenplanar}
+Tiene $v=10$ y $e=15\le24$, así que la primera cota no decide. Pero su ciclo más corto tiene longitud 5, de modo que $5c\le2e=30$ y $c\le6$. La fórmula de Euler exigiría $c=2-10+15=7$. Contradicción: no es aplanable.
+\end{ejemplo}
+
+\section{Coloración}
+
+\begin{definicion}{Coloración}{coloracion}
+Una \textbf{coloración} de $G$ asigna un color a cada vértice de modo que los adyacentes reciban colores distintos. El \textbf{número cromático} $\chi(G)$ es el menor número de colores posible.
+\end{definicion}
+
+Los colores representan recursos y las aristas, conflictos. Si los vértices son exámenes y hay arista cuando comparten alumnos, $\chi(G)$ es el mínimo de horarios. Los compiladores asignan así los registros del procesador.
+
+Se tiene $\chi(K_n)=n$; $\chi(C_n)=2$ si $n$ es par y 3 si es impar, y $\chi(G)\le2$ si y sólo si $G$ es bipartito. Si $\Delta$ es el grado máximo, $\chi(G)\le\Delta+1$: al colorear uno por uno, cada vértice tiene a lo más $\Delta$ colores prohibidos.
+
+\begin{ejemplo}{Horario de exámenes}{horario}
+Seis materias $A$ a $F$ tienen estos conflictos: $AB,AC,BC,BD,CD,DE,EF$. ¿Cuántos horarios se necesitan?
+
+\medskip\noindent\textbf{Solución.} $A,B,C$ forman un triángulo, así que hacen falta al menos 3. Con 3 alcanza: $A=1,B=2,C=3,D=1,E=2,F=1$. Entonces $\chi=3$. Observa las dos mitades del argumento: una cota inferior y una coloración que la logra.
+\end{ejemplo}
+
+El \textbf{teorema de los cuatro colores} (Appel y Haken, 1976) afirma que todo grafo aplanable cumple $\chi\le4$. Fue el primer teorema importante cuya demostración usó una computadora para revisar una gran cantidad de casos.
+
+\begin{enclase}
+\textbf{Colorear la República} (20 min.) Modelen como grafo los estados que colindan con el suyo y los que colindan con éstos. ¿Cuántos colores necesitan? Busquen un argumento para la cota inferior: ¿hay un triángulo o un ciclo impar rodeando a un estado?
+\end{enclase}
+
+\begin{resumen}
+\begin{itemize}
+\item Árbol: conexo sin ciclos; $n-1$ aristas; un solo camino entre cada par; al menos dos hojas si $n\ge2$.
+\item Kruskal conecta todo al menor costo; Dijkstra encuentra las rutas más cortas desde un vértice.
+\item Aplanable conexo: $v-e+c=2$, y entonces $e\le3v-6$ si $v\geq3$.
+\item Kuratowski: los obstáculos son $K_5$ y $K_{3,3}$.
+\item Para hallar $\chi(G)$ se necesitan una cota inferior y una coloración.
+\end{itemize}
+\end{resumen}
+
+\secejercicios
+\begin{ejercicios}
+\item \nivel{T} Si $T$ es un árbol con al menos 2 vértices, contiene al menos 2 \underline{\hspace{1.4cm}}. Completa el enunciado y demuéstralo usando la suma de grados en lugar del camino más largo.
+\item \nivel{T} Demuestra o refuta que son aplanables: (a) la rueda $W_8$; (b) el grafo con vértices $1,\dots,6$ y aristas $12,23,34,45,56,61,13,15,26,24,36,35$; (c) el grafo de Petersen.
+\item \nivel{M} Dibuja todos los árboles no isomorfos con 5 vértices.
+\item \nivel{M} Un árbol tiene cuatro vértices de grado 2, uno de grado 3, uno de grado 4 y el resto son hojas. ¿Cuántas hojas tiene?
+\item \nivel{M} Escribe el árbol de $((a+b)\times c)-(d\div e)$ y sus tres recorridos.
+\item \nivel{M} Evalúa la expresión en postorden $5\ 3\ +\ 2\ \times\ 4\ -$.
+\item \nivel{M} Aplica Kruskal al grafo con aristas $ab:4,\ ac:2,\ bc:1,\ bd:5,\ cd:8,\ ce:10,\ de:2,\ df:6,\ ef:3$. Después encuentra con Dijkstra la distancia de $a$ a $f$.
+\item \nivel{D} Demuestra que un árbol con $n\ge2$ vértices es bipartito, y di cuál es su número cromático.
+\item \nivel{D} Un grafo conexo aplanable tiene 8 vértices, todos de grado 3. ¿Cuántas caras tiene? Da un ejemplo.
+\item \nivel{D} Demuestra que todo grafo simple aplanable tiene un vértice de grado a lo más 5.
+\item \nivel{M} Encuentra $\chi$ para $W_5$, $W_6$, $K_{3,3}$ y el grafo de Petersen.
+\item \nivel{P} Programa la coloración voraz y busca un orden de los vértices de $P_4$ (camino de 4 vértices) con el que use 3 colores.
+\end{ejercicios}

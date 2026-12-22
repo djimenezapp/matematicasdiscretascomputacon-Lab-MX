@@ -1,0 +1,200 @@
+\chapter{Grafos}
+\label{cap:grafos}
+
+\begin{objetivos}
+Al terminar este capítulo podrás modelar problemas con grafos; usar grados y conexidad para razonar sobre ellos; decidir si dos grafos son isomorfos, y determinar si hay circuitos
+eulerianos o ciclos hamiltonianos.
+\end{objetivos}
+
+\section{Puentes, redes y amistades}
+
+En 1736 Leonhard Euler resolvió un acertijo de la ciudad de Königsberg: ¿es posible pasear cruzando exactamente una vez cada uno de sus siete puentes? Se dio cuenta de que las calles y las distancias no importan; sólo cuenta
+\emph{qué está unido con qué}. Con esa misma abstracción se describen hoy una red de metro, los enlaces entre páginas, las amistades en una red social o las dependencias entre paquetes.
+
+\begin{definicion}{Grafo}{grafo}
+Un \textbf{grafo} (simple) $G=(V,E)$ consta de un conjunto finito no vacío $V$ de \textbf{vértices} y un conjunto $E$ de \textbf{aristas}, que son subconjuntos de dos elementos de $V$. Si $\{u,v\}\in E$, escribimos $uv$ y decimos
+que $u$ y $v$ son \textbf{adyacentes}. El \textbf{grado} $\gr(v)$ es el número de aristas que inciden en $v$.
+\end{definicion}
+
+Un grafo simple es lo mismo que una relación simétrica e irreflexiva sobre $V$. Hay variantes: en un \textbf{multigrafo} se permiten varias aristas entre los mismos vértices (como los puentes de Königsberg); en un
+\textbf{digrafo}, las aristas tienen dirección; en un grafo \textbf{ponderado}, cada una tiene un peso.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}
+\begin{scope}
+\node[vert](n) at(0,1.6){$N$};\node[vert](i) at(0,0){$I$};\node[vert](s) at(0,-1.6){$S$};\node[vert](e) at(2.2,0){$E$};
+\draw[ar](n)to[bend left=22](i)(n)to[bend right=22](i)(s)to[bend left=22](i)(s)to[bend right=22](i)(n)to[bend left=15](e)(s)to[bend right=15](e)(i)--(e);
+\node[font=\sffamily\small] at(1,-2.5){Los puentes de Königsberg};
+\end{scope}
+\begin{scope}[xshift=5.6cm]\foreach \i in{0,...,4}{\node[pto](k\i) at(90+72*\i:1.5){};}\foreach \i in{0,...,4}\foreach \j in{\i,...,4}{\draw[ar](k\i)--(k\j);}\node[font=\sffamily\small] at(0,-2.5){$K_5$};\end{scope}
+\begin{scope}[xshift=9.6cm]\foreach \i in{0,1,2}{\node[pto](a\i) at(\i-1,1.1){};\node[pto,fill=naranja,draw=naranja](b\i) at(\i-1,-1.1){};}\foreach \i in{0,1,2}\foreach \j in{0,1,2}{\draw[ar](a\i)--(b\j);}\node[font=\sffamily\small] at(0,-2.5){$K_{3,3}$};\end{scope}
+\begin{scope}[xshift=13cm]\foreach \i in{0,...,5}{\node[pto](c\i) at(60*\i:1.2){};}\draw[ar](c0)--(c1)--(c2)--(c3)--(c4)--(c5)--(c0);\node[font=\sffamily\small] at(0,-2.5){$C_6$};\end{scope}
+\end{tikzpicture}
+\caption{Un multigrafo y tres familias: completo, bipartito completo y ciclo.}\label{fig:familias}
+\end{figure}
+
+\begin{description}[font=\sffamily\bfseries]
+\item[Completo $K_n$:] todos los pares son adyacentes; tiene $\binom n2$ aristas.
+\item[Ciclo $C_n$ y camino $P_n$:] $n$ vértices en círculo ($n\ge3$) o en fila.
+\item[Bipartito:] $V=X\cup Y$, ajenos, y toda arista une $X$ con $Y$. En el \textbf{bipartito completo} $K_{m,n}$ están todas las $mn$ aristas posibles.
+\item[Rueda $W_n$:] un ciclo $C_n$ más un centro unido a todos; tiene $n+1$ vértices.
+\end{description}
+
+\begin{teorema}{Lema de los apretones de manos}{apretones}
+$\displaystyle\sum_{v\in V}\gr(v)=2\card E$. En consecuencia, el número de vértices de grado impar es par.
+\end{teorema}
+\begin{proof}
+Cada arista aporta 1 al grado de cada uno de sus dos extremos. Como la suma total es par y los grados pares suman un número par, los impares también suman un número par, así que hay una cantidad par de ellos.
+\end{proof}
+
+Por ejemplo, no existe una red de 7 computadoras con exactamente 3 conexiones cada una: la suma sería 21.
+
+\section{Representaciones}
+
+La \textbf{matriz de adyacencia} $M$ tiene $m_{ij}=1$ si $v_iv_j\in E$. Ocupa $n^2$ lugares y responde en tiempo constante si dos vértices son adyacentes. La \textbf{lista de adyacencia} guarda los vecinos de cada vértice; ocupa
+$\card V+2\card E$ lugares y conviene cuando hay pocas aristas, que es lo usual. La entrada $(i,j)$ de $M^k$ cuenta los recorridos de $k$ aristas de $v_i$ a $v_j$: es el teorema~\ref{teo:clausura} con sumas en lugar de disyunciones.
+
+\section{Caminos y conexidad}
+
+\begin{definicion}{Recorridos}{recorridos}
+Un \textbf{recorrido} es una sucesión $v_0v_1\cdots v_k$ con vértices consecutivos adyacentes; su \textbf{longitud} es $k$. Es un \textbf{camino} si no repite vértices. Un \textbf{circuito} es un recorrido cerrado ($v_0=v_k$, $k\geq1$) que no
+repite aristas, y un \textbf{ciclo} es un circuito que no repite vértices, salvo el primero con el último. $G$ es \textbf{conexo} si hay un camino entre cualesquiera dos vértices.
+\end{definicion}
+
+``Existe un camino de $u$ a $v$'' es una relación de equivalencia en $V$; sus clases son las \textbf{componentes conexas}. Un \textbf{subgrafo} de $G$ es un grafo formado con algunos de sus vértices y aristas. El \textbf{complemento} $\overline G$ tiene
+los mismos vértices y justo las aristas que a $G$ le faltan.
+
+\begin{teorema}{Aristas de corte}{corte}
+Sea $e$ una arista de un grafo conexo $G$. Al quitar $e$ el grafo se desconecta ($e$ es una \textbf{arista de corte} o puente) si y sólo si $e$ no pertenece a ningún ciclo.
+\end{teorema}
+\begin{proof}
+Sea $e=uv$. Probamos que $G-e$ es conexo si y sólo si $e$ está en un ciclo. Si $G-e$ es conexo, contiene un camino de $u$ a $v$; junto con $e$ forma un ciclo. Al revés, si $e$ está en un ciclo $C$, entonces $C-e$ es un camino de $u$ a $v$ que
+no usa $e$. Dados dos vértices $x,y$, hay en $G$ un camino que los une; si usa $e$, se reemplaza por $C-e$ y se obtiene un recorrido en $G-e$, del que se extrae un camino quitando repeticiones.
+\end{proof}
+
+La \textbf{búsqueda en anchura} (BFS) visita primero los vecinos de un vértice, después los vecinos de éstos, y así sucesivamente. Encuentra las distancias mínimas en número de aristas en tiempo $\Theta(\card V+\card E)$.
+
+\begin{teorema}{}{bipartito}
+Un grafo es bipartito si y sólo si no tiene ciclos de longitud impar.
+\end{teorema}
+\begin{proof}
+($\Rightarrow$) Un ciclo alterna entre $X$ y $Y$, así que regresa al inicio tras un número par de pasos. ($\Leftarrow$) Basta ver el caso conexo. Fija $s$ y separa los vértices según la paridad de su distancia a $s$. Si una arista $uv$ uniera dos de la misma
+paridad, sigue desde $u$ y desde $v$ caminos mínimos hacia $s$ hasta el primer vértice común, $w$. Como ambos tramos son mínimos, $w$ está en ellos a distancias de $u$ y $v$ de la misma paridad, y al cerrar con $uv$ se forma un ciclo de longitud impar.
+\end{proof}
+
+\section{Isomorfismo}
+
+El mismo grafo admite muchos dibujos.
+
+\begin{definicion}{Isomorfismo de grafos}{isografos}
+$G\cong H$ si hay una biyección $f:V(G)\to V(H)$ tal que $uv\in E(G)\iff f(u)f(v)\in E(H)$.
+\end{definicion}
+
+Para probar que dos grafos \emph{son} isomorfos se exhibe $f$ y se revisan las aristas. Para probar que \emph{no} lo son se busca un \textbf{invariante} distinto: número de vértices o aristas, lista de grados, ciclos de cierta longitud, conexidad, o
+cómo están colocados los vértices de cierto grado. Que todos los invariantes revisados coincidan no prueba que sean isomorfos.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=0.9]
+\newcommand{\cuadros}{\foreach \n/\x/\y in{1/0/3,2/3/3,3/3/0,4/0/0,5/1/2,6/2/2,7/2/1,8/1/1}{\node[vert,minimum size=5mm](\n) at(\x,\y){\n};}\draw[ar](1)--(2)--(3)--(4)--(1)(5)--(6)--(7)--(8)--(5);}
+\begin{scope}\cuadros\draw[ar](1)--(5)(3)--(7);\node at(1.5,-0.8){$G_1$};\end{scope}
+\begin{scope}[xshift=5.5cm]\cuadros\draw[ar](1)--(5)(2)--(6);\node at(1.5,-0.8){$G_2$};\end{scope}
+\end{tikzpicture}
+\caption{Mismos números de vértices y aristas y mismos grados. ¿Isomorfos?}\label{fig:iso1}
+\end{figure}
+
+\begin{ejemplo}{Dos grafos que se parecen}{isoej}
+¿Son isomorfos los grafos de la figura~\ref{fig:iso1}? (Tarea del curso.)
+
+\medskip\noindent\textbf{Solución.} No. Ambos tienen 8 vértices, 10 aristas y cuatro vértices de grado 3. En $G_1$ son 1, 3, 5 y 7, y sólo hay dos aristas entre ellos: 15 y 37. En $G_2$ son 1, 2, 5 y 6, y entre ellos hay cuatro: 12, 56, 15 y 26. Un isomorfismo
+conserva los grados y las adyacencias, así que también el subgrafo formado por los vértices de grado 3. Como difieren, no hay isomorfismo.
+\end{ejemplo}
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}
+\begin{scope}\foreach \i in{0,...,4}{\node[vert,minimum size=5.4mm](o\i) at(90-72*\i:1.9){\i};\pgfmathtruncatemacro\j{\i+5}\node[vert,minimum size=5.4mm](i\i) at(90-72*\i:0.95){\j};\draw[ar](o\i)--(i\i);}
+\draw[ar](o0)--(o1)--(o2)--(o3)--(o4)--(o0)(i0)--(i2)--(i4)--(i1)--(i3)--(i0);\node at(0,-2.4){(a)};\end{scope}
+\begin{scope}[xshift=7cm]
+\foreach \n/\x/\y in{L/-2.3/0,A/-1.2/1.5,B/1.2/1.5,R/2.3/0,C/1.2/-1.5,D/-1.2/-1.5,p/-0.75/0.55,q/0.75/0.55,r/0/-0.75,z/0/0.1}{\node[vert,minimum size=5.4mm](\n) at(\x,\y){$\n$};}
+\draw[ar](L)--(A)--(B)--(R)--(C)--(D)--(L)(z)--(p)(z)--(q)(z)--(r)(p)--(B)(p)--(D)(q)--(A)(q)--(C)(r)--(L)(r)--(R);\node at(0,-2.4){(b)};\end{scope}
+\end{tikzpicture}
+\caption{Dos dibujos del grafo de Petersen.}\label{fig:petersen}
+\end{figure}
+
+\section{Circuitos eulerianos}
+
+\begin{definicion}{Grafo euleriano}{euler}
+Un \textbf{circuito euleriano} recorre cada arista del grafo exactamente una vez y regresa al inicio. Un \textbf{recorrido euleriano} usa cada arista una vez, sin exigir que regrese.
+\end{definicion}
+
+\begin{teorema}{Euler}{euler}
+Un (multi)grafo conexo con al menos una arista tiene un circuito euleriano si y sólo si todos sus vértices tienen grado par. Tiene un recorrido euleriano abierto si y sólo si tiene exactamente dos vértices de grado impar, que son los extremos.
+\end{teorema}
+\begin{proof}
+($\Rightarrow$) Cada paso del circuito por un vértice usa dos aristas, una para entrar y otra para salir; el inicio se compensa con el final. ($\Leftarrow$) Sale de un vértice $s$ sin repetir aristas hasta que no puedas seguir. Como los grados son pares, siempre
+que entras a un vértice distinto de $s$ hay por dónde salir, así que te detienes en $s$ y se forma un circuito $C$. Si faltan aristas, por la conexidad alguna toca a $C$ en un vértice $w$. Al quitar $C$, los grados siguen siendo pares; se
+construye otro circuito desde $w$ y se inserta en $C$. El proceso termina porque hay un número finito de aristas. Para el segundo caso, se agrega una arista entre los dos vértices impares, se halla el circuito y se quita esa arista. Recíprocamente, en un recorrido abierto sólo los
+extremos tienen un paso sin compensar.
+\end{proof}
+
+En Königsberg los grados son 3, 3, 3 y 5: los cuatro son impares y el paseo es imposible. El problema aparece en rutas de recolección de basura, revisión de calles o secuenciación de ADN.
+
+\section{Ciclos hamiltonianos}
+
+\begin{definicion}{Grafo hamiltoniano}{hamilton}
+Un \textbf{ciclo hamiltoniano} pasa por cada \emph{vértice} exactamente una vez y regresa al inicio.
+\end{definicion}
+
+Parece el mismo problema, pero no se conoce una condición simple y a la vez necesaria y suficiente, ni un algoritmo eficiente para el caso general. Hay condiciones parciales.
+
+\begin{teorema}{}{hamcond}
+(i) (\emph{Necesaria.}) Si $G$ es hamiltoniano, al quitar $k\geq1$ vértices quedan a lo más $k$ componentes. (ii) (\emph{Dirac, suficiente.}) Si $\card V=n\ge3$ y todo vértice tiene grado al menos $n/2$, $G$ es hamiltoniano.
+\end{teorema}
+\begin{proof}
+(i) Al quitar $k$ vértices del ciclo, éste se parte en a lo más $k$ pedazos, y las demás aristas de $G$ sólo pueden unirlos. La demostración de (ii) puede verse en \cite{west}.
+\end{proof}
+
+\begin{ejemplo}{Bipartitos completos}{kmn}
+¿Qué grafos $K_{m,n}$ son eulerianos? ¿Cuáles son hamiltonianos? (Tarea del curso.)
+
+\medskip\noindent\textbf{Solución.} Los $m$ vértices de un lado tienen grado $n$ y los otros $n$, grado $m$: es euleriano si y sólo si $m$ y $n$ son pares. Un ciclo hamiltoniano alterna de lado, así que exige $m=n$; y si $m=n\ge2$,
+$x_1y_1x_2y_2\cdots x_ny_nx_1$ lo es. Entonces es hamiltoniano si y sólo si $m=n\ge2$.
+\end{ejemplo}
+
+En $K_n$, con $n\ge3$, hay $\frac{(n-1)!}2$ ciclos hamiltonianos: se ordenan los $n$ vértices, se divide entre $n$ por el punto de inicio y entre 2 por el sentido. Para $n=20$ son más de $6\times10^{16}$; por eso el \textbf{problema del agente viajero} no se
+resuelve revisándolos todos.
+
+\section{Grafos en Python}
+
+\programa{cap11_grafos.py}{BFS, Euler e isomorfismo}
+\resultado{cap11_grafos.txt}
+
+\begin{enclase}
+\textbf{Dibujar sin levantar el lápiz} (15 min.) Cada equipo diseña tres figuras: una que se pueda trazar regresando al inicio, otra que se pueda trazar sin regresar y otra imposible. Las intercambian y las clasifican \emph{sólo contando grados},
+antes de intentar trazarlas.
+\end{enclase}
+
+\begin{resumen}
+\begin{itemize}
+\item Los grados suman el doble de las aristas; hay una cantidad par de vértices impares.
+\item Una arista es de corte si y sólo si no está en un ciclo.
+\item Bipartito equivale a no tener ciclos impares.
+\item Isomorfos: se exhibe la biyección. No isomorfos: se exhibe un invariante distinto.
+\item Euler (aristas): basta revisar grados y conexidad. Hamilton (vértices): no hay criterio simple.
+\end{itemize}
+\end{resumen}
+
+\secejercicios
+\begin{ejercicios}
+\item \nivel{M} ¿Existe un grafo simple con grados (a) $3,3,2,2,2$; (b) $4,4,4,2,2$; (c) $3,3,3,3,3,3$? Dibújalo o explica por qué no.
+\item \nivel{T} Sea $C$ un circuito de un grafo conexo $G$ y $e$ una arista de $C$. Demuestra que $G-e$ es conexo.
+\item \nivel{T} Demuestra o refuta: los dos grafos de la figura~\ref{fig:petersen} son isomorfos.
+\item \nivel{T} ¿Cuántos ciclos hamiltonianos admite $K_n$? Enuméralos para $K_4$.
+\item \nivel{T} Demuestra o refuta: todo subgrafo de $K_n$, con $n\ge3$, contiene un ciclo.
+\item \nivel{T} Determina el complemento de $K_{m,n}$, con $m,n\ge3$.
+\item \nivel{M} ¿Para qué valores de $n$ son eulerianos $K_n$, $C_n$ y $W_n$? ¿Cuáles son hamiltonianos?
+\item \nivel{D} Demuestra que un grafo simple con $n\geq2$ vértices tiene dos vértices del mismo grado.
+\item \nivel{D} Demuestra que $G$ o $\overline G$ es conexo.
+\item \nivel{D} Demuestra que el grafo de Petersen no es bipartito y no es euleriano.
+\item \nivel{M} El \emph{hipercubo} $Q_n$ tiene por vértices las cadenas de $n$ bits, adyacentes si difieren en un bit. ¿Cuántas aristas tiene? ¿Es bipartito? ¿Cuándo es euleriano? Da un ciclo hamiltoniano de $Q_3$.
+\item \nivel{P} Escribe una función que decida si un grafo es bipartito con BFS y que, si no lo es, devuelva un ciclo impar.
+\end{ejercicios}

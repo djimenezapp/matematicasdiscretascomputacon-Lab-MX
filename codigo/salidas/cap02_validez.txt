@@ -1,0 +1,4 @@
+Modus tollens: VÁLIDO
+Afirmar el consecuente: NO válido; falla en {'p': 0, 'q': 1}
+Razonamiento del ejemplo: VÁLIDO
+Tarea, problema 11: NO válido; falla en {'p': 1, 'q': 1, 'r': 1, 't': 1}

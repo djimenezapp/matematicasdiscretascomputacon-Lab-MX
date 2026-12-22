@@ -1,0 +1,33 @@
+\section*{Capítulo 13. Teoría de grupos}
+\begin{soluciones}
+\item[13.1] (a) Monoide conmutativo, con neutro 0; sólo el 0 tiene inverso. (b) Ninguno: $(5-3)-1\ne5-(3-1)$. (c) Ninguno: $(2^1)^2=4$ y $2^{(1^2)}=2$. (d) Grupo abeliano: el neutro es $\varnothing$ y cada elemento es su propio inverso. (e) Monoide conmutativo, con neutro $A$.
+\item[13.2] Con la suma, verdadera: ejemplo~\ref{ej:multk}. Con el producto y $k\ne0$, falsa: un neutro $u$ cumpliría $uk=k$, o sea $u=1$, y aun si $1\in k\Z$, el 0 no tiene inverso. (Con $k=0$ queda $\{0\}$, grupo trivial con ambas operaciones.)
+\item[13.3] $\Z_7$ no es grupo con el producto, porque 0 no tiene inverso. $\Z_7-\{0\}$ sí, porque 7 es primo; inversos: $1\to1$, $2\to4$, $3\to5$, $4\to2$, $5\to3$, $6\to6$.
+\item[13.4] Verdadera: $5\Z=\gen5=\{5k:k\in\Z\}$. El único otro generador es $-5$.
+\item[13.5] (a) Verdadera: teorema~\ref{teo:intersub}. (b) Falsa: $2\Z\cup3\Z$ contiene a 2 y 3, pero no a 5. En cambio, $2\Z\cap3\Z=6\Z$.
+\item[13.6] En $\Z_9$ sólo $\{0,3,6\}$. En $\Z_{12}$: $\gen2$, $\gen3$, $\gen4$ y $\gen6$, de órdenes 6, 4, 3 y 2.
+\item[13.7] Dos: en $\Z_6$, 1 y 5; $\phi(6)=2$. En orden 12 hay $\phi(12)=4$: 1, 5, 7 y 11.
+\item[13.8] Aplicando primero $\tau$: $\sigma\tau=(1\,2\,3\,4\,5)$ y $\tau\sigma=(1\,2\,4\,5\,3)$. $\sigma^{-1}=(1\,3\,2)$. El orden de $\sigma\tau$ es 5.
+\item[13.9] $a^2=e$ significa $a=a^{-1}$. Entonces $ab=(ab)^{-1}=b^{-1}a^{-1}=ba$.
+\item[13.10] $f(ab)=(ab)^{-1}=b^{-1}a^{-1}$ y $f(a)f(b)=a^{-1}b^{-1}$. Si $G$ es abeliano, son iguales. Al revés, si $b^{-1}a^{-1}=a^{-1}b^{-1}$ para todos, al invertir ambos lados $ab=ba$.
+\item[13.11] En $U(8)=\{1,3,5,7\}$ todos cumplen $a^2=1$. En $U(5)$, 2 tiene orden 4. Un isomorfismo conserva los órdenes.
+\item[13.12] Módulo 7, $2^3\equiv1$ y $1000=3\cdot333+1$: 2. Módulo 11, $2^{10}\equiv1$: 1. Módulo 77, el número que deja residuo 2 entre 7 y 1 entre 11 es 23.
+\item[13.13] $\varepsilon\varepsilon=\varepsilon$. Si $xy=\varepsilon$, $|x|+|y|=0$, así que $|x|=0$ y $x=\varepsilon$.
+\item[13.14] Se prueban las biyecciones que envían neutro en neutro y se verifica $f(ab)=f(a)f(b)$. Para $\Z_2\times\Z_3$ y $\Z_6$ sí hay; por ejemplo, la que envía $(1,1)$ en 1. Para $U(8)$ y $\Z_4$ no hay ninguna.
+\end{soluciones}
+
+\section*{Capítulo 14. Anillos, campos y criptografía}
+\begin{soluciones}
+\item[14.1] (a) Anillo conmutativo sin unidad. (b) Campo. (c) Anillo conmutativo unitario que no es dominio: $3\cdot5=0$. (d) Anillo unitario no conmutativo. (e) Campo: si $a+b\sqrt2\ne0$, su inverso es $\frac{a-b\sqrt2}{a^2-2b^2}$, y el denominador no se anula porque $\sqrt2$ es irracional.
+\item[14.2] Inversibles: 1, 3, 7 y 9, con inversos 1, 7, 3 y 9. Divisores de cero: 2, 4, 5, 6 y 8.
+\item[14.3] $252=198+54$, $198=3\cdot54+36$, $54=36+18$, $36=2\cdot18$. $\mcd=18=4\cdot252-5\cdot198$.
+\item[14.4] (a) $7^{-1}\equiv15$, pues $105=4\cdot26+1$; $x\equiv45\equiv19\pmod{26}$. (b) $\mcd(6,10)=2$ divide a 4: $3x\equiv2\pmod5$, $x\equiv4\pmod5$; soluciones 4 y 9 módulo 10. (c) No tiene: $6x-10k$ es par.
+\item[14.5] El inverso de $1+i$ en $\C$ es $\frac12-\frac i2$, que no está en $\Z[i]$. Si $zw=1$, $|z|^2|w|^2=1$ con ambos factores enteros positivos, así que $a^2+b^2=1$: los inversibles son $1,-1,i,-i$.
+\item[14.6] El 0 está en ambos. Si $x,y$ están en los dos subanillos, $x-y$ y $xy$ también.
+\item[14.7] $a+a=(a+a)^2=a+a+a+a$, luego $a+a=0$, es decir, $-a=a$. $a+b=(a+b)^2=a+ab+ba+b$, luego $ab=-ba=ba$. Ejemplo: $(\pot(A),\triangle,\cap)$.
+\item[14.8] $A=B=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$ da $AB=0$. Con $A=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$ y $B=\begin{psmallmatrix}0&0\\1&0\end{psmallmatrix}$, $(A+B)^2=I$, pero $A^2+2AB+B^2=\begin{psmallmatrix}2&0\\0&0\end{psmallmatrix}$.
+\item[14.9] El producto es $x^4+x^3+x+1$ (los dos $x^2$ se cancelan). Con $x^3=x+1$ y $x^4=x^2+x$, queda $x^2+x$. El inverso de $x$ es $x^2+1$, porque $x^3+x=1$.
+\item[14.10] Para $0<i<p$, $\binom pi=\frac{p!}{i!(p-i)!}$ es múltiplo de $p$: el primo $p$ divide al numerador y no al denominador. Esos términos se anulan en característica $p$.
+\item[14.11] $n=55$, $\phi(n)=40$, $d=27$, pues $81=2\cdot40+1$. $c=8^3=512\equiv17$, y $17^{27}\equiv8\pmod{55}$.
+\item[14.12] El método directo hace $e-1$ productos: 1023 y 1\,048\,575. El de cuadrados sucesivos hace 10 y 20 para esos exponentes, y a lo más $2\piso{\log_2e}$ en general.
+\end{soluciones}

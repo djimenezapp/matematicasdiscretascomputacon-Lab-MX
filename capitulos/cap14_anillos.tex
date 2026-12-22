@@ -1,0 +1,158 @@
+\chapter{Anillos, campos y criptografía}
+\label{cap:anillos}
+
+\begin{objetivos}
+Al terminar este capítulo podrás reconocer anillos, dominios de integridad y campos; encontrar divisores de cero e inversos en $\Z_n$ con el algoritmo de Euclides extendido; calcular en un campo finito pequeño, y explicar por qué funciona RSA.
+\end{objetivos}
+
+\section{Dos operaciones a la vez}
+
+\begin{definicion}{Anillo}{anillo}
+Un \textbf{anillo} $(R,+,\cdot)$ es un conjunto con dos operaciones tales que $(R,+)$ es un grupo abeliano; $(R,\cdot)$ es un semigrupo, y el producto se distribuye sobre la suma por ambos lados: $a(b+c)=ab+ac$ y $(a+b)c=ac+bc$. Es \textbf{conmutativo} si el producto lo es, y \textbf{unitario} si el producto tiene
+neutro $1$.
+\end{definicion}
+
+$\Z$, $\Q$, $\R$, $\C$ y $\Z_n$ son anillos conmutativos unitarios. Las matrices $n\times n$ con $n\ge2$ forman uno no conmutativo. $2\Z$ es conmutativo sin unidad. $(\N,+,\cdot)$ no es anillo: faltan los opuestos.
+
+\begin{teorema}{}{anilloprop}
+En todo anillo: (i) $0a=a0=0$; (ii) $a(-b)=(-a)b=-(ab)$; (iii) $(-a)(-b)=ab$.
+\end{teorema}
+\begin{proof}
+(i) $0a=(0+0)a=0a+0a$, y se cancela; por el otro lado es igual. (ii) $ab+a(-b)=a(b-b)=a0=0$, así que $a(-b)$ es el opuesto de $ab$. (iii) $(-a)(-b)=-(a(-b))=-(-(ab))=ab$.
+\end{proof}
+
+Ésa es la razón de que ``menos por menos'' sea más: no es una convención, la obliga la ley distributiva.
+
+\begin{cuidado}
+El binomio de Newton vale en un anillo \emph{si $a$ y $b$ conmutan}. En general, $(a+b)^2=a^2+ab+ba+b^2$, y con matrices no puede reducirse a $a^2+2ab+b^2$.
+\end{cuidado}
+
+Un \textbf{subanillo} es un subconjunto no vacío $S$ cerrado para la resta y el producto. Los \textbf{enteros gaussianos} $\Z[i]=\{a+bi:a,b\in\Z\}$ son un subanillo de $\C$. Un \textbf{homomorfismo de anillos} respeta las dos operaciones: $f(a+b)=f(a)+f(b)$ y $f(ab)=f(a)f(b)$; por ejemplo, reducir módulo $n$.
+
+\section{Divisores de cero y dominios}
+
+En los enteros, si $ab=0$ alguno es cero. En $\Z_6$, no: $2\cdot3=0$.
+
+\begin{definicion}{Divisor de cero y dominio}{dominio}
+$a\neq0$ es \textbf{divisor de cero} si existe $b\ne0$ con $ab=0$ o $ba=0$. Un \textbf{dominio de integridad} es un anillo conmutativo unitario con $1\ne0$ y sin divisores de cero.
+\end{definicion}
+
+\begin{teorema}{}{cancela}
+En un anillo $R$ vale la cancelación del producto ($ab=ac$ y $a\ne0$ implican $b=c$, y lo mismo por la derecha) si y sólo si $R$ no tiene divisores de cero.
+\end{teorema}
+\begin{proof}
+($\Leftarrow$) $ab=ac$ da $a(b-c)=0$; como $a\ne0$ y no hay divisores de cero, $b=c$. Por la derecha es análogo. ($\Rightarrow$) Si $ab=0$ con $a\ne0$, entonces $ab=a0$ y, al cancelar, $b=0$.
+\end{proof}
+
+En $\Z_n$, con $n\geq2$, cada elemento distinto de cero es inversible, si $\mcd(a,n)=1$, o divisor de cero, si $d=\mcd(a,n)>1$, porque $a\cdot\frac nd=\frac adn\equiv0$.
+
+\section{Campos}
+
+\begin{definicion}{Campo}{campo}
+Un \textbf{campo} es un anillo conmutativo unitario con $1\ne0$ en el que todo elemento distinto de cero tiene inverso multiplicativo.
+\end{definicion}
+
+Es decir, se puede sumar, restar, multiplicar y dividir. En textos de España se le llama \emph{cuerpo}. $\Q$, $\R$ y $\C$ son campos; $\Z$ no, porque sólo $1$ y $-1$ tienen inverso, y $\Z[i]$ tampoco.
+
+\begin{teorema}{}{campodom}
+Todo campo es dominio de integridad. Todo dominio de integridad \emph{finito} es un campo. Por tanto, $\Z_n$ es campo si y sólo si $n$ es primo.
+\end{teorema}
+\begin{proof}
+Si $ab=0$ y $a\ne0$, al multiplicar por $a^{-1}$ queda $b=0$. Para la segunda, sea $D$ finito y $a\ne0$. La función $x\mapsto ax$ de $D$ en $D$ es inyectiva por la cancelación; como $D$ es finito, también es sobreyectiva, y hay $x$ con $ax=1$. Por último, si $n$ es primo $\Z_n$ no tiene divisores de cero; si $n=rs$ con
+$1<r,s<n$, $rs\equiv0$ y sí los tiene. ($\Z_1$ tiene un solo elemento, con $1=0$, y no es campo.)
+\end{proof}
+
+La \textbf{característica} de un campo es el menor $n\ge1$ con $n\cdot1=0$, o 0 si no existe; siempre es 0 o un primo $p$. Un campo de característica $p$ contiene una copia de $\Z_p$, y uno de característica 0, una copia de $\Q$.
+
+\begin{nota}
+Un campo infinito no siempre contiene a $\Q$: las fracciones de polinomios con coeficientes en $\Z_p$ forman un campo infinito de característica $p$.
+\end{nota}
+
+\section{Euclides extendido e inversos}
+
+\begin{teorema}{Identidad de Bézout}{bezout}
+Si $a,b$ son enteros no ambos cero, existen $s,t\in\Z$ con $sa+tb=\mcd(a,b)$.
+\end{teorema}
+\begin{proof}
+El algoritmo de Euclides produce $r_0=a$, $r_1=b$ y $r_{i+1}=r_{i-1}-q_ir_i$. Los dos primeros son combinaciones enteras de $a$ y $b$ y, si $r_{i-1}$ y $r_i$ lo son, también $r_{i+1}$. Por inducción lo son todos, en particular el último no nulo, que es el máximo común divisor.
+\end{proof}
+
+\begin{ejemplo}{Un inverso modular}{inverso}
+Encuentra el inverso de 17 módulo 43 y resuelve $17x\equiv5\pmod{43}$.
+
+\medskip\noindent\textbf{Solución.} $43=2\cdot17+9$, $17=1\cdot9+8$, $9=1\cdot8+1$. De regreso:
+\[1=9-8=9-(17-9)=2\cdot9-17=2(43-2\cdot17)-17=2\cdot43-5\cdot17.\]
+Entonces $17^{-1}\equiv-5\equiv38$. Comprobación: $17\cdot38=646=15\cdot43+1$. Y $x\equiv38\cdot5=190\equiv18\pmod{43}$.
+\end{ejemplo}
+
+\section{Campos finitos y bytes}
+
+$\Z_8$ no es campo, pero sí existe uno de 8 elementos. En general, hay un campo de $q$ elementos si y sólo si $q=p^k$ es potencia de un primo, y es único salvo isomorfismo; se denota $GF(q)$. Para construir $GF(p^k)$ se toman los polinomios de grado menor que $k$ con coeficientes en $\Z_p$, y se multiplican módulo un polinomio irreducible de grado $k$.
+
+\begin{ejemplo}{El campo de ocho elementos}{gf8}
+Con $p=2$, $k=3$ y el polinomio $x^3+x+1$, irreducible porque no tiene raíces en $\Z_2$. Los elementos son $a_2x^2+a_1x+a_0$, que se guardan como tres bits. Sumar es hacer XOR: $(x^2+x)+(x+1)=x^2+1$, es decir, $110\xor011=101$. Al multiplicar se usa $x^3=x+1$:
+$(x^2+1)(x+1)=x^3+x^2+x+1=(x+1)+x^2+x+1=x^2$. Las potencias de $x$ recorren los siete elementos distintos de cero, así que el grupo multiplicativo es cíclico.
+\end{ejemplo}
+
+Con $p=2$ y $k=8$, cada elemento de $GF(256)$ es un byte. En ese campo trabajan el cifrado AES y los códigos de Reed--Solomon, que permiten leer un código QR aunque esté parcialmente tapado.
+
+\section{RSA: grupos, campos y primos en acción}
+
+En 1977, Rivest, Shamir y Adleman publicaron un sistema en el que la clave para cifrar puede ser pública. Se construye así:
+\begin{enumerate}
+\item Se eligen dos primos distintos $p$ y $q$, y se calcula $n=pq$ y $\phi(n)=(p-1)(q-1)$.
+\item Se elige $e$ con $\mcd(e,\phi(n))=1$ y se calcula $d=e^{-1}$ módulo $\phi(n)$ con Euclides extendido.
+\item La clave pública es $(n,e)$; la privada, $d$.
+\item Para cifrar $m\in\Z_n$: $c=m^e\bmod n$. Para descifrar: $m=c^d\bmod n$.
+\end{enumerate}
+
+\begin{teorema}{RSA descifra correctamente}{rsa}
+Para todo $m\in\Z_n$, $(m^e)^d\equiv m\pmod n$.
+\end{teorema}
+\begin{proof}
+$ed=1+k(p-1)(q-1)$. Módulo $p$: si $p\mid m$, ambos lados son 0; si no, por Fermat $m^{ed}=m\,(m^{p-1})^{k(q-1)}\equiv m$. Módulo $q$ es igual. Entonces $p$ y $q$ dividen a $m^{ed}-m$ y, como son primos distintos, $n=pq$ también.
+\end{proof}
+
+\begin{ejemplo}{RSA con números pequeños}{rsaej}
+$p=61$, $q=53$: $n=3233$ y $\phi(n)=3120$. Con $e=17$, $d=2753$, porque $17\cdot2753=46\,801=15\cdot3120+1$. El mensaje $m=65$ se cifra como $65^{17}\bmod3233=2790$, y $2790^{2753}\bmod3233=65$.
+\end{ejemplo}
+
+Las potencias se calculan elevando al cuadrado: $m^{17}=(((m^2)^2)^2)^2\cdot m$ requiere 5 productos en lugar de 16. La seguridad descansa en que nadie conoce un método rápido, en una computadora convencional, para factorizar $n$ cuando $p$ y $q$ tienen cientos de dígitos. Con una computadora cuántica suficientemente grande, el
+algoritmo de Shor sí lo sería, y por eso ya existen estándares de criptografía poscuántica.
+
+\begin{cuidado}
+Este RSA ``de libro'' es didáctico y no es seguro: cifra igual dos mensajes iguales, entre otros problemas. En un sistema real se usan bibliotecas auditadas, nunca una implementación propia.
+\end{cuidado}
+
+\programa{cap14_campos.py}{Euclides extendido, GF(8) y RSA}
+\resultado{cap14_campos.txt}
+
+\begin{enclase}
+\textbf{Mensajes con RSA} (30 min, equipos.) Cada equipo elige dos primos de dos cifras, calcula sus claves y escribe $(n,e)$ en el pizarrón. Después envía a otro equipo un número cifrado con la clave pública de éste. Los demás intentan romperlo factorizando $n$. ¿Cuánto tardan? ¿Qué cambia si $n$ tiene 600 dígitos?
+\end{enclase}
+
+\begin{resumen}
+\begin{itemize}
+\item Anillo: grupo abeliano con la suma, semigrupo con el producto y ley distributiva.
+\item Campo $\Rightarrow$ dominio de integridad; el recíproco vale en el caso finito.
+\item $\Z_n$ es campo si y sólo si $n$ es primo. Los inversos se encuentran con Euclides extendido.
+\item Hay campos de $p^k$ elementos; con $p=2$, la suma es XOR.
+\item RSA funciona por el teorema de Fermat y es seguro mientras factorizar sea difícil.
+\end{itemize}
+\end{resumen}
+
+\secejercicios
+\begin{ejercicios}
+\item \nivel{M} ¿Son anillos, dominios de integridad o campos? (a) $3\Z$; (b) $\Z_{11}$; (c) $\Z_{15}$; (d) matrices $2\times2$ con entradas en $\R$; (e) $\Q[\sqrt2]=\{a+b\sqrt2:a,b\in\Q\}$.
+\item \nivel{M} Encuentra los elementos inversibles y los divisores de cero de $\Z_{10}$. Da el inverso de cada inversible.
+\item \nivel{M} Calcula $\mcd(252,198)$ y exprésalo como combinación entera de ambos.
+\item \nivel{M} Resuelve: (a) $7x\equiv3\pmod{26}$; (b) $6x\equiv4\pmod{10}$; (c) $6x\equiv3\pmod{10}$.
+\item \nivel{D} ¿Por qué los enteros gaussianos no son un campo? Encuentra sus elementos inversibles.
+\item \nivel{D} Demuestra que la intersección de dos subanillos es un subanillo.
+\item \nivel{D} En un anillo con $a^2=a$ para todo $a$ (\emph{anillo booleano}), demuestra que $a+a=0$ y que el producto es conmutativo. Da un ejemplo con conjuntos.
+\item \nivel{D} Da dos matrices $2\times2$ con $AB=0$, $A\ne0$, $B\ne0$, y dos para las que falle $(A+B)^2=A^2+2AB+B^2$.
+\item \nivel{M} En $GF(8)$ con $x^3+x+1$, calcula $(x^2+x+1)(x^2+1)$ y el inverso de $x$.
+\item \nivel{D} Demuestra que, en un campo de característica $p>0$, $(a+b)^p=a^p+b^p$.
+\item \nivel{M} En RSA con $p=5$, $q=11$ y $e=3$, encuentra $d$, cifra $m=8$ y comprueba el descifrado.
+\item \nivel{P} Escribe la exponenciación modular por cuadrados sucesivos y compara el número de productos con el método directo para exponentes de $2^{10}$ y $2^{20}$.
+\end{ejercicios}

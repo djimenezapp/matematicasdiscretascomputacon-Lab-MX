@@ -1,0 +1,7 @@
+Permutaciones de 3 entre 5: 60 = 60
+Combinaciones de 3 entre 5: 10 = 10
+Cadenas de longitud 3:      125 = 125
+x1+x2+x3+x4 = 10, xi >= 0:  286 = 286
+Hasta 1000, entre 2, 3 o 5: 734 = 734
+Desarreglos de 5:           44
+Cumpleaños: bastan 23 personas (p = 0.5073)

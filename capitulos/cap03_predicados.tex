@@ -1,0 +1,177 @@
+\chapter{Predicados y cuantificadores}
+\label{cap:predicados}
+
+\begin{objetivos}
+Al terminar este capítulo podrás escribir afirmaciones con cuantificadores; determinar su valor de verdad en un
+dominio; negarlas correctamente; explicar por qué importa el orden de los cuantificadores, y relacionarlos
+con consultas y programas.
+\end{objetivos}
+
+\section{Más allá de las proposiciones}
+
+``Todo alumno del CIC sabe programar; Rosa es alumna del CIC; luego, Rosa sabe programar.'' El razonamiento
+es correcto, pero la lógica de proposiciones no lo ve: para ella son tres átomos $p$, $q$, $r$ sin relación.
+Hace falta mirar \emph{dentro} de las frases, distinguir de quién se habla y qué se dice de él.
+
+\begin{definicion}{Predicado}{pred}
+Un \textbf{predicado} de $n$ variables es una expresión $P(x_1,\dots,x_n)$ que se convierte en proposición cuando
+cada variable se sustituye por un elemento de un conjunto fijo, llamado \textbf{dominio} o universo.
+\end{definicion}
+
+Con $S(x,y,z)$: $x+y=z$ sobre los enteros, $S(2,3,5)$ es verdadera y $S(2,2,5)$ es falsa. Cuando una variable se
+repite, todas sus apariciones reciben el mismo valor: de $x+x=7$ se obtiene $2+2=7$, pero no $2+3=7$. En programación,
+un predicado es una función que devuelve un booleano.
+
+\section{Los dos cuantificadores}
+
+\begin{definicion}{Cuantificadores}{cuant}
+$\forall x\,P(x)$ (``para todo $x$, $P(x)$'') es verdadera si $P(x)$ lo es para \emph{cada} elemento del dominio.
+$\exists x\,P(x)$ (``existe $x$ tal que $P(x)$'') es verdadera si $P(x)$ lo es para \emph{al menos uno}.
+\end{definicion}
+
+En un dominio finito $\{a_1,\dots,a_n\}$ los cuantificadores abrevian conectivos:
+\[
+\forall x\,P(x)\equiv P(a_1)\wedge\cdots\wedge P(a_n),\qquad
+\exists x\,P(x)\equiv P(a_1)\vee\cdots\vee P(a_n).
+\]
+El dominio es parte del enunciado. $\exists x\,(x^2=2)$ es falsa en $\Q$ y verdadera en $\R$. Para indicarlo se escribe
+$\exists x\in\R\,(x^2=2)$.
+
+Una variable alcanzada por un cuantificador está \textbf{ligada}; si no, está \textbf{libre}. En
+$\forall x\,(x<y)$, $x$ es ligada y $y$ es libre, y la expresión todavía no es una proposición. Ocurre lo mismo con
+la variable de un ciclo \texttt{for}: su nombre no importa fuera de él.
+
+\subsection{Las cuatro formas básicas}
+
+\begin{table}[ht]
+\caption{Cómo se traducen las cuatro formas clásicas.}\label{tab:formas}
+\centering\begin{tabular}{@{}ll@{}}\toprule
+En español & En símbolos\\\midrule
+Todo $A$ es $B$ & $\forall x\,(A(x)\si B(x))$\\
+Ningún $A$ es $B$ & $\forall x\,(A(x)\si\neg B(x))$\\
+Algún $A$ es $B$ & $\exists x\,(A(x)\wedge B(x))$\\
+Algún $A$ no es $B$ & $\exists x\,(A(x)\wedge\neg B(x))$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{cuidado}
+Con $\forall$ va $\si$; con $\exists$ va $\wedge$. Si escribes $\forall x\,(A(x)\wedge B(x))$ estás diciendo que todo el
+universo es $A$. Y $\exists x\,(A(x)\si B(x))$ es verdadera en cuanto exista algo que no sea $A$.
+\end{cuidado}
+
+\begin{ejemplo}{Traducciones}{trad3}
+Sobre las personas, sean $C(x)$: ``$x$ estudia computación'' y $D(x)$: ``$x$ cursa Discretas''.
+(a) ``Todos los de computación cursan Discretas'': $\forall x(C(x)\si D(x))$.
+(b) ``Sólo los de computación cursan Discretas'': $\forall x(D(x)\si C(x))$.
+(c) ``Hay quien cursa Discretas sin estudiar computación'': $\exists x(D(x)\wedge\neg C(x))$, que es la negación de (b).
+\end{ejemplo}
+
+\section{Negación}
+
+\begin{teorema}{Leyes de De Morgan para cuantificadores}{demorgancuant}
+$\neg\forall x\,P(x)\equiv\exists x\,\neg P(x)$\quad y \quad $\neg\exists x\,P(x)\equiv\forall x\,\neg P(x)$.
+\end{teorema}
+\begin{proof}
+$\forall x\,P(x)$ es falsa exactamente cuando no todos los elementos cumplen $P$, es decir, cuando alguno cumple
+$\neg P$. La segunda ley se obtiene al aplicar la primera a $\neg P$ y negar ambos lados.
+\end{proof}
+
+Para negar una cadena, la negación avanza de izquierda a derecha, cambia cada cuantificador y al final niega el
+predicado. Recuerda además que $\neg(p\si q)\equiv p\wedge\neg q$.
+
+\begin{ejemplo}{¿Todo lo que vive en el agua es pez?}{pez}
+Sean $W(x)$: ``$x$ vive en el agua'' y $F(x)$: ``$x$ es pez'', sobre los animales. Niega $\forall x(W(x)\si F(x))$.
+
+\medskip\noindent\textbf{Solución.}
+$\neg\forall x(W(x)\si F(x))\equiv\exists x\,\neg(W(x)\si F(x))\equiv\exists x\,(W(x)\wedge\neg F(x))$: ``hay un animal que vive
+en el agua y no es pez''. La negación es verdadera: el ajolote de Xochimilco es un anfibio.
+\end{ejemplo}
+
+\section{Varios cuantificadores}
+
+Dos cuantificadores del mismo tipo pueden intercambiarse. Si son distintos, el orden cambia el significado. Sea
+$A(x,y)$: ``$x$ ama a $y$''.
+\begin{center}\begin{tabular}{@{}ll@{}}\toprule
+$\forall x\forall y\,A(x,y)$ & Todos aman a todos.\\
+$\exists x\forall y\,A(x,y)$ & Alguien ama a todos (la misma persona a todos).\\
+$\forall y\exists x\,A(x,y)$ & Todos son amados por alguien (quizá por personas distintas).\\
+$\exists x\exists y\,A(x,y)$ & Alguien ama a alguien.\\\bottomrule
+\end{tabular}\end{center}
+
+\begin{teorema}{}{orden}
+$\exists x\forall y\,P(x,y)\Rightarrow\forall y\exists x\,P(x,y)$, pero el recíproco no vale en general.
+\end{teorema}
+\begin{proof}
+Si $x_0$ cumple $P(x_0,y)$ para todo $y$, entonces dado cualquier $y$ el mismo $x_0$ sirve. Para el recíproco, en
+$\R^{+}$ toma $P(b,a)$: $ab=1$. Para cada $a$ existe $b=1/a$, así que $\forall a\exists b\,(ab=1)$ es verdadera; pero un solo
+$b$ tendría que cumplir $1\cdot b=1$ y $2\cdot b=1$, lo que es imposible.
+\end{proof}
+
+Piénsalo como un juego: en $\forall a\exists b$ tu rival elige $a$ primero y tú respondes, sabiendo lo que eligió. En
+$\exists b\forall a$ te comprometes antes de ver su jugada.
+
+\begin{ejemplo}{La definición de límite}{limite}
+$\lim_{n\to\infty}a_n=L$ significa $\forall\varepsilon>0\;\exists N\;\forall n\ge N\;(|a_n-L|<\varepsilon)$. Su negación es
+$\exists\varepsilon>0\;\forall N\;\exists n\ge N\;(|a_n-L|\ge\varepsilon)$: hay una tolerancia que la sucesión viola una y otra vez, por
+lejos que se vaya. La restricción $\varepsilon>0$ no se niega: es parte del dominio.
+\end{ejemplo}
+
+\section{Reglas de inferencia con cuantificadores}
+
+Hay cuatro reglas: de $\forall x\,P(x)$ se sigue $P(c)$ para cualquier $c$ (\emph{particularización universal}); si se prueba $P(c)$
+para un $c$ \emph{arbitrario}, se sigue $\forall x\,P(x)$ (\emph{generalización universal}); de $\exists x\,P(x)$ se puede tomar un $c$
+\emph{nuevo} con $P(c)$ (\emph{particularización existencial}), y de $P(c)$ se sigue $\exists x\,P(x)$ (\emph{generalización
+existencial}). Con ellas se justifica el razonamiento inicial: de $\forall x(C(x)\si S(x))$ se obtiene $C(\text{Rosa})\si
+S(\text{Rosa})$ y, por separación, $S(\text{Rosa})$. Son también las que usamos en el capítulo~\ref{cap:demostracion} al escribir ``sea
+$n$ un entero par'': $n$ es arbitrario y al final se generaliza.
+
+\section{Cuantificadores en los programas}
+
+En Python, \texttt{all} es $\forall$ y \texttt{any} es $\exists$ sobre un dominio finito. En SQL, \texttt{EXISTS} es $\exists$; no hay un
+``para todo'', y por eso ``clientes que compraron \emph{todos} los productos'' se escribe ``no existe un producto que no
+hayan comprado'', con dos \texttt{NOT EXISTS}: es el teorema~\ref{teo:demorgancuant}.
+
+\programa{cap03_cuantificadores.py}{Cuantificadores sobre dominios finitos}
+\resultado{cap03_cuantificadores.txt}
+
+\begin{nota}
+Sobre un dominio vacío, $\forall x\,P(x)$ es verdadera, porque no hay quien la incumpla, y se dice que vale \emph{por vacuidad}.
+Una validación como ``todos los archivos pasaron la prueba'' es verdadera si no había archivos: revisa ese caso en tu código.
+\end{nota}
+
+\begin{enclase}
+\textbf{El juego de los cuantificadores} (15 min.) El profesor escribe un predicado sobre $\{1,\dots,10\}$, por ejemplo $x+y$ es primo.
+Medio grupo defiende $\forall x\exists y$ y el otro lo ataca eligiendo $x$. Después se juega $\exists y\forall x$, donde los defensores
+eligen primero. ¿Quién gana en cada versión?
+\end{enclase}
+
+\begin{resumen}
+\begin{itemize}
+\item Un predicado se vuelve proposición al sustituir sus variables o al cuantificarlas.
+\item ``Todo $A$ es $B$'' usa $\si$; ``algún $A$ es $B$'' usa $\wedge$.
+\item Negar cambia $\forall$ por $\exists$, y al revés, y niega el predicado.
+\item $\exists\forall$ es más fuerte que $\forall\exists$.
+\item El dominio puede cambiar el valor de verdad; en un dominio vacío todo ``para todo'' es verdadero.
+\end{itemize}
+\end{resumen}
+
+\secejercicios
+\begin{ejercicios}
+\item \nivel{M} Escribe con cuantificadores: (a) Algo es evidente. (b) Todo es definible. (c) Los números primos son
+impares. (d) Ningún programa está libre de errores.
+\item \nivel{M} Da el valor de verdad en $\R$: (a) $\forall x\,(x^2+1\ge2x)$; (b) $\exists x\,(x^2+1=2x)$; (c)
+$\forall x\exists y\,(x<y)$; (d) $\exists y\forall x\,(x<y)$.
+\item \nivel{M} Niega y simplifica: (a) $\forall x\,(P(x)\si Q(x))$; (b) $\exists x\forall y\,(x\le y)$; (c) ``cada servidor
+tiene algún respaldo que funciona''.
+\item \nivel{M} Sobre $\R\times\R$, decide si $\exists x\exists y\,(x+y=4\wedge x-y=2)$ y $\exists x\exists y\,(2x-y=2\wedge 4x-2y=5)$ son
+verdaderas.
+\item \nivel{D} Demuestra que $\forall x\,(P(x)\wedge Q(x))\equiv\forall x\,P(x)\wedge\forall x\,Q(x)$.
+\item \nivel{D} Demuestra o refuta: $\forall x\,(P(x)\vee Q(x))\equiv\forall x\,P(x)\vee\forall x\,Q(x)$.
+\item \nivel{M} Escribe la propiedad ``la lista $a_0,\dots,a_{n-1}$ está ordenada'' de dos maneras: comparando vecinos y
+comparando cualquier par.
+\item \nivel{M} ``Existe exactamente uno'' se escribe $\exists!$. Exprésalo usando sólo $\exists$, $\forall$, $=$ y conectivos.
+\item \nivel{D} Un estudiante escribe: ``para todo $x$ existe $y$ con $x+y=0$; por tanto, existe $y$ tal que para todo $x$,
+$x+y=0$''. Localiza el error.
+\item \nivel{P} Comprueba por programa el resultado de la actividad de clase para $x+y$ primo en $\{1,\dots,10\}$, en ambos
+órdenes.
+\end{ejercicios}

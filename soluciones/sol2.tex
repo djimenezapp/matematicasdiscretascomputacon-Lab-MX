@@ -1,0 +1,73 @@
+\section*{Capítulo 5. Conjuntos}
+\begin{soluciones}
+\item[5.1] $\{2,4\}$; $\{1,3,5\}$; $\{7,9,10\}$; $\{1,3,5,6,8\}$; $\{1,3,5,6,7\}$.
+\item[5.2] (a) Falso. (b) Verdadero. (c) Verdadero. (d) Falso. (e) Verdadero.
+\item[5.3] $\{\varnothing,\{a\},\{\{b\}\},\{a,\{b\}\}\}$. Como $\pot(\varnothing)=\{\varnothing\}$, $\pot(\pot(\varnothing))=\{\varnothing,\{\varnothing\}\}$.
+\item[5.4] Falsa: con $A=\varnothing$ y $B=C=\{1\}$, la izquierda es $\varnothing$ y la derecha $\{(1,1)\}$. Lo correcto es $A\times(B\cup C)=(A\times B)\cup(A\times C)$.
+\item[5.5] Verdadera. $(a,x)\in A\times(B\cap C)\iff a\in A\wedge x\in B\wedge x\in C\iff(a\in A\wedge x\in B)\wedge(a\in A\wedge x\in C)$, que es estar en ambos productos.
+\item[5.6] Verdadera. Si $x\in A\cap C$, entonces $x\in A\subseteq B\subseteq\comp C$, y $x\notin C$: contradicción.
+\item[5.7] Verdadera (absorción). $A\subseteq A\cup(A\cap B)$ es inmediato. Si $x\in A\cup(A\cap B)$, en ambos casos $x\in A$.
+\item[5.8] Verdadera. $(A\cap\comp B)\cup(C\cap\comp B)=(A\cup C)\cap\comp B$.
+\item[5.9] Falsa. Con $U=A=\{1\}$ y $B=\varnothing$, la izquierda es $\{1\}$ y la derecha $\varnothing$. La contención que sí vale es la contraria.
+\item[5.10] Verdadera. $x$ está en la izquierda si y sólo si para todo $i$, $x\in A_i$ y $x\notin B$; equivale a $x\in\bigcap A_i$ y $x\notin B$. (Para varias $i$, $n\ge1$.)
+\item[5.11] Verdadera. Si $x\in C$, entonces $x\in B$ y $x\notin A$. Ningún elemento de $C$ está en $A$.
+\item[5.12] Verdadera. Si $x\in A- B$, entonces $x\notin B$ y por tanto $x\notin B- C$; así, $x$ está en la izquierda. La otra contención es inmediata.
+\item[5.13] Falsa. Con $A=\{1\}$, $B=\{2\}$, $C=\varnothing$, $\{1,2\}$ está sólo en la izquierda. Vale $\supseteq$, por el teorema~\ref{teo:potprop}.
+\item[5.14] Falsa, siempre. $\varnothing$ pertenece a la izquierda, pero no a la derecha, porque $\varnothing\in\pot(B)$.
+\item[5.15] La primera equivalencia es la contrapositiva: $x\in A\si x\in B\equiv x\notin B\si x\notin A$. Y $A- B\neq\varnothing\iff\exists x(x\in A\wedge x\notin B)\iff A\not\subseteq B$.
+\item[5.16] Si $A=B$, ambas son $\varnothing$. Si $A- B=B- A$, un elemento $x$ de esa diferencia estaría en $A$ y no en $A$; así que ambas son vacías, y por 5.15, $A\subseteq B$ y $B\subseteq A$.
+\item[5.17] $x\in A\triangle B$ si y sólo si está en exactamente uno, es decir, en la unión y no en la intersección. Como $\triangle$ es asociativa y $A\triangle A=\varnothing$, al operar con $A$ en ambos lados, $A\triangle(A\triangle B)=B$ y $A\triangle(A\triangle C)=C$.
+\item[5.18] Cinco: $\{\{1,2,3\}\}$; $\{\{1\},\{2,3\}\}$; $\{\{2\},\{1,3\}\}$; $\{\{3\},\{1,2\}\}$; $\{\{1\},\{2\},\{3\}\}$.
+\item[5.19] Unión \texttt{a | b}; intersección \texttt{a \& b}; complemento \texttt{a \^{} 255}; pertenencia \texttt{(a >> x) \& 1}; cardinalidad \texttt{bin(a).count("1")}.
+\end{soluciones}
+
+\section*{Capítulo 6. Relaciones}
+\begin{soluciones}
+\item[6.1] $(1,2),(1,3),(1,4),(2,3),(2,4),(3,4)$. La matriz tiene unos sólo arriba de la diagonal. Es irreflexiva, asimétrica, antisimétrica y transitiva.
+\item[6.2] No reflexiva, y sí irreflexiva: $x+x=7$ no tiene solución entera. Simétrica: $x+y=y+x$. No asimétrica ni antisimétrica: $3\mathrel S4$, $4\mathrel S3$ y $3\ne4$. No transitiva: $3\mathrel S4$ y $4\mathrel S3$, pero no $3\mathrel S3$.
+\item[6.3] $S\circ R=\{(1,1),(1,3),(2,3)\}$; $R\circ S=\{(2,1),(2,2)\}$; $R^{-1}=\{(1,1),(2,1),(3,2)\}$. Con matrices,
+$\begin{psmallmatrix}1&1&0\\0&0&1\\0&0&0\end{psmallmatrix}\odot\begin{psmallmatrix}0&0&1\\1&0&0\\0&0&1\end{psmallmatrix}=\begin{psmallmatrix}1&0&1\\0&0&1\\0&0&0\end{psmallmatrix}$.
+\item[6.4] (a) $\{(1,1)\}$. (b) $\{(1,2),(2,1),(1,3)\}$. (c) $\{(1,1)\}$. (d) $\varnothing$, o $\{(1,1)\}$.
+\item[6.5] Si $R$ es simétrica, $(a,b)\in R\iff(b,a)\in R\iff(a,b)\in R^{-1}$. Al revés, si $R=R^{-1}$ y $(a,b)\in R=R^{-1}$, entonces $(b,a)\in R$.
+\item[6.6] Si es asimétrica: $a\mathrel Ra$ implicaría $\neg\,a\mathrel Ra$, así que es irreflexiva; y la hipótesis ``$a\mathrel Rb$ y $b\mathrel Ra$'' nunca ocurre, así que es antisimétrica por vacuidad. Al revés, si $a\mathrel Rb$ y $b\mathrel Ra$, por antisimetría $a=b$, y $a\mathrel Ra$ contradice la irreflexividad.
+\item[6.7] $R\cap S$ sí: si $(a,b)$ y $(b,c)$ están en ambas, $(a,c)$ también. $R\cup S$ no: $\{(1,2)\}$ y $\{(2,3)\}$ son transitivas y su unión no.
+\item[6.8] Supone que para cada $a$ existe $b$ con $a\mathrel Rb$. Si $a$ no está relacionado con nadie, no hay de dónde partir; por ejemplo, $R=\varnothing$ sobre $\{1\}$.
+\item[6.9] $2^{n^2}$; $2^{n^2-n}$, porque la diagonal queda fija; $2^{n(n+1)/2}$, porque se eligen la diagonal y la mitad superior.
+\item[6.10] 1, 2 y 3 forman un ciclo, y 4 llega a él: $R^+=\{1,2,3,4\}\times\{1,2,3\}$, con 12 pares.
+\item[6.11] $R_1\cup R_2\subseteq(A_1\times B_1)\cup(A_2\times B_2)\subseteq(A_1\cup A_2)\times(B_1\cup B_2)$, y $R_1\cap R_2\subseteq R_1\cup R_2$.
+\item[6.12] 171 de las 512.
+\end{soluciones}
+
+\section*{Capítulo 7. Equivalencia y orden}
+\begin{soluciones}
+\item[7.1] $a+a=2a$ es par. $a+b=b+a$. Si $a+b$ y $b+c$ son pares, $a+c=(a+b)+(b+c)-2b$ es par. Las clases son los pares y los impares; el índice es 2, y ese es el número máximo de elementos no relacionados entre sí.
+\item[7.2] (a) No, no es simétrica. (b) Sí. (c) No, no es transitiva: $0$, $0.6$, $1.2$. (d) Sí.
+\item[7.3] Es de la forma $g(P)=g(Q)$, con $g(a,b)=a^2+b^2$, y la igualdad es reflexiva, simétrica y transitiva. Las clases son las circunferencias con centro en el origen, y el origen solo.
+\item[7.4] $(1,1),(1,3),(3,1),(3,3),(2,2),(4,4),(4,5),(5,4),(5,5)$.
+\item[7.5] (a) $1\cdot2=2$. (b) $7^4=2401\equiv1$, así que $7^{100}\equiv1$. (c) $3^6=729\equiv1\pmod7$; $3^{20}\equiv3^2\equiv2$.
+\item[7.6] $10\equiv1\pmod9$, luego $10^i\equiv1$ y $\sum d_i10^i\equiv\sum d_i$.
+\item[7.7] 1 abajo; 2, 3, 5; luego 6, 10, 15; 30 arriba. Es el mismo diagrama que el de $\pot(\{a,b,c\})$: cada divisor corresponde al conjunto de sus factores primos.
+\item[7.8] Maximales: 5 y 24. Minimales: 2, 3 y 5. No hay máximo ni mínimo. Una cadena máxima es $2\mid4\mid8\mid24$, con 4 elementos.
+\item[7.9] Si $m$ y $m'$ son máximos, $m\preceq m'$ y $m'\preceq m$, así que $m=m'$. Si $m$ es máximo y $x$ maximal, $x\preceq m$ obliga a $x=m$.
+\item[7.10] Reflexiva, porque $R$ lo es. Simétrica, por la forma de la definición. Transitiva: de $a\mathrel Rb$ y $b\mathrel Rc$ sale $a\mathrel Rc$, y de $c\mathrel Rb$ y $b\mathrel Ra$, $c\mathrel Ra$.
+\item[7.11] Si $a\preceq b$, $a$ es cota inferior de $\{a,b\}$ y toda cota inferior está por debajo de $a$: $a\wedge b=a$. Al revés, $a=a\wedge b\preceq b$. La otra equivalencia es la dual.
+\item[7.12] Como 3, 7 y 1 son primos relativos con 10, cambiar un dígito en $\delta\not\equiv0$ cambia la suma en $w\delta\not\equiv0\pmod{10}$. Al probar los $18\times9=162$ cambios, se detectan todos.
+\end{soluciones}
+
+\section*{Capítulo 8. Funciones y cardinalidad}
+\begin{soluciones}
+\item[8.1] (a) Sí. (b) No: 3 no tiene imagen. (c) No: 1 tiene dos.
+\item[8.2] (a) $\sqrt{1+x^2}$ toma todos los valores de $[1,\infty)$, así que la imagen es $[2,\infty)$. (b) $yx^2-x+y=0$: $y=0$ se alcanza en $x=0$ y, si $y\neq0$, hace falta $1-4y^2\ge0$. La imagen es $[-\frac12,\frac12]$.
+\item[8.3] $yx^2-x+(5y-2)=0$. Para $y\ne0$, $1-4y(5y-2)\ge0\iff20y^2-8y-1\le0\iff-\frac1{10}\le y\le\frac12$. El 0 se alcanza en $x=-2$. Imagen: $[-\frac1{10},\frac12]$.
+\item[8.4] (i) No es inyectiva: $f(0,0)=f(0,1)$. Es sobreyectiva: $f(\log_2z,0)=z$. (ii) Es inyectiva, por la primera coordenada. No es sobreyectiva: $(0,1)$ no es imagen. (iii) Es inyectiva: en $\N$, $n^2=m^2$ implica $n=m$. No es sobreyectiva: 3 no es imagen.
+\item[8.5] (a) Biyectiva; su inversa es $(u,v)\mapsto\bigl(\frac{u+v}2,\frac{u-v}2\bigr)$. (b) No inyectiva, $f(1,0)=f(0,1)$; sí sobreyectiva, $f(z,1)=z$. (c) Ninguna: $f(0,0)=f(1,1)$, y $(0,1)$ no es imagen, porque $x=y$ da $x^2-y^2=0$.
+\item[8.6] $f^{-1}(y)=\frac{y-2}3$. $f(f^{-1}(y))=(y-2)+2=y$ y $f^{-1}(f(x))=\frac{3x}3=x$.
+\item[8.7] $f=\id_{\{1,2\}}$ y $g:\{1,2\}\to\{1\}$ constante: $g\circ f$ no es inyectiva. $f:\{1\}\to\{1,2\}$, $f(1)=1$, y $g=\id_{\{1,2\}}$: $g\circ f$ no es sobreyectiva.
+\item[8.8] $(f^{-1}\circ g^{-1})\circ(g\circ f)=f^{-1}\circ(g^{-1}\circ g)\circ f=f^{-1}\circ f=\id$, y de la misma manera en el otro orden.
+\item[8.9] Si $A=\{a_1,a_2,\dots\}$ y $B=\{b_1,b_2,\dots\}$, la lista $a_1,b_1,a_2,b_2,\dots$, sin repeticiones ni huecos, contiene todos los elementos de $A\cup B$. Es un caso del teorema~\ref{teo:unionnum}.
+\item[8.10] Hay biyecciones $f:A\to B$ y $g:B\to C$, y $g\circ f:A\to C$ es biyección por el teorema~\ref{teo:compfun}.
+\item[8.11] Todo entero positivo se escribe de una sola manera como una potencia de 2 por un impar. Así, $f$ es biyección entre $\N\times\N$ y $\Zp$.
+\item[8.12] $\R=\Q\cup(\R-\Q)$. Si $\R-\Q$ fuera numerable, $\R$ sería unión de dos numerables, y por tanto numerable: contradice el teorema~\ref{teo:cantor}.
+\item[8.13] 13 personas y 12 meses. Al dividir 6 enteros entre 5 hay 5 residuos posibles: dos enteros comparten residuo y su diferencia es múltiplo de 5.
+\item[8.14] Para invertir $z$: $w=\piso{\frac{\sqrt{8z+1}-1}2}$, $n=z-\frac{w(w+1)}2$, $m=w-n$. En Python conviene \texttt{math.isqrt}, para no perder exactitud.
+\end{soluciones}

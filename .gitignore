@@ -1,0 +1,14 @@
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.lof
+*.lot
+main.pdf
+__pycache__/
+.DS_Store

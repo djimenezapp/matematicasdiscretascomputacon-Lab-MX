@@ -1,0 +1,14 @@
+p q r | (p y q) o (no q y r)
+0 0 0 | 0
+0 0 1 | 1
+0 1 0 | 0
+0 1 1 | 0
+1 0 0 | 0
+1 0 1 | 1
+1 1 0 | 1
+1 1 1 | 1
+p -> (p o q):           tautología
+(p y no q) y (no p o q): contradicción
+(p -> q) -> (p y q):     contingencia
+¿p -> (q -> r) equivale a (p y q) -> r? True
+¿(p -> q) -> r equivale a (p y q) -> r? False

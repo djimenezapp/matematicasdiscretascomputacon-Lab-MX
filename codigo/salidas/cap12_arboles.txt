@@ -1,0 +1,4 @@
+Tacubaya -> Morelos: 9 tramos
+   Tacubaya > Centro Médico > Chabacano > Jamaica > Candelaria > Morelos
+Más lejana de Tacubaya: 10 tramos, ['Garibaldi']
+Árbol generador mínimo: 13 aristas para 14 vértices, peso 20

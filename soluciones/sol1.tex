@@ -1,0 +1,66 @@
+\section*{Capítulo 1. Lógica de proposiciones}
+\begin{soluciones}
+\item[1.1] (a) No, no afirma nada. (b) No, es pregunta. (c) Sí: es una disyunción. (d) Sí, y es verdadera, porque 7 es primo. (e) No: es una expresión abierta.
+\item[1.2] (a) $\neg p\wedge q$, con $p$: ``3 es par'' y $q$: ``3 es primo''. (b) $\neg(b\wedge c)$. (c) $\text{poeta}\si\text{vuela}$. (d) $\text{vuelo}\si\text{tengo alas}$.
+\item[1.3] (a) Antecedente: ``3 no es primo''; consecuente: ``3 tiene otros divisores''. (b) Antecedente: ``el programa compila''; consecuente: ``no hay errores de sintaxis''. (c) Antecedente: ``se abre la puerta''; consecuente: ``suena la alarma''.
+\item[1.4] Recíproca: si llega un correo, el servidor falló. Inversa: si el servidor no falla, no llega un correo. Contrapositiva: si no llega un correo, el servidor no falló. La original equivale a la contrapositiva, y la recíproca a la inversa.
+\item[1.5] (a) Contingencia: ambas partes equivalen a $p\si q$. (b) Tautología. (c) Contingencia: falla con $p=0$. (d) Contradicción: la segunda parte es la negación de la primera.
+\item[1.6] (a) Falsa: con $p=q=r=0$ la izquierda es 1 y la derecha $1\si0=0$. La forma correcta es $(p\wedge q)\si r\equiv p\si(q\si r)$. (b) Verdadera: $\neg(p\wedge\neg q)\equiv\neg p\vee q\equiv p\si q$ y $\neg(q\wedge\neg p)\equiv q\si p$; su conjunción es $p\ssi q$.
+\item[1.7] $p\si(q\wedge r)\equiv\neg p\vee(q\wedge r)\equiv(\neg p\vee q)\wedge(\neg p\vee r)\equiv(p\si q)\wedge(p\si r)$.
+\item[1.8] $\neg(\neg p\vee q)\vee(p\wedge q)\equiv(p\wedge\neg q)\vee(p\wedge q)\equiv p\wedge(\neg q\vee q)\equiv p$.
+\item[1.9] La fórmula es $p\wedge(q\vee\neg p)\equiv p\wedge q$. Su dual, $(p\wedge\V)\vee(q\wedge\neg p)\equiv p\vee(q\wedge\neg p)\equiv p\vee q$, que es el dual de $p\wedge q$, como predice el principio de dualidad.
+\item[1.10] FNC: $(\neg p\vee q)\wedge r$. FND: $(\neg p\wedge r)\vee(q\wedge r)$.
+\item[1.11] $\neg p\equiv p\mid p$; $p\wedge q\equiv(p\mid q)\mid(p\mid q)$; $p\vee q\equiv(p\mid p)\mid(q\mid q)$. Como $\{\neg,\wedge,\vee\}$ es completo, también lo es $\{\,\mid\,\}$.
+\item[1.12] Se recorre la tabla y se une con ``o'' un término por cada renglón verdadero. Para $p\xor q$ resulta \texttt{(no p y q) o (p y no q)}. Código en \texttt{codigo/verificar\_soluciones.py}.
+\item[1.13] $s=a\xor b\xor k_0$ y $k_1=(a\wedge b)\vee(k_0\wedge(a\xor b))$. Para los ocho casos se cumple $a+b+k_0=2k_1+s$.
+\end{soluciones}
+
+\section*{Capítulo 2. Inferencia y métodos de demostración}
+\begin{soluciones}
+\item[2.1] (a) Razonamiento indirecto. (b) Falacia de negar el antecedente. (c) Silogismo disyuntivo.
+\item[2.2] De $F\si L$ y $\neg L$, $\neg F$ (razonamiento indirecto). De $R\vee F$ y $\neg F$, $R$ (silogismo disyuntivo).
+\item[2.3] Válido. $\neg(C\si D)\equiv C\wedge\neg D$, así que $C$ y $\neg D$. De $B\si D$ y $\neg D$, $\neg B$. De $\neg A\vee\neg C\vee B$, $C$ y $\neg B$, queda $\neg A$.
+\item[2.4] No es válido. La primera premisa equivale a $D\wedge(B\vee\neg A)$. Con $A=0$, $B=0$, $D=1$ las dos premisas son verdaderas y la conclusión $A$, falsa.
+\item[2.5] No es válido. Con $P=Q=R=T=1$ todas las premisas son verdaderas y $\neg P$ es falsa. (De las dos últimas sólo se obtiene $R$.)
+\item[2.6] $\neg E$ no se sigue, pero $E$ sí. La tercera premisa es $B\wedge(D\vee E)$, de donde $B$ y $D\vee E$. De $\neg B\vee C$, $C$. De $A\si\neg B$, $\neg A$. De la cuarta, $(D\wedge C)\si A$, así que $\neg(D\wedge C)$ y, como $C$, $\neg D$. Entonces $E$. Las premisas son verdaderas con $B=C=E=1$ y $A=D=0$, y ahí $\neg E$ es falsa.
+\item[2.7] $n+(n+1)=2n+1$.
+\item[2.8] Verdadera. Si $a=nr$ y $b=ns$, entonces $xa+yb=n(xr+ys)$.
+\item[2.9] Verdadera. Si $2k=2m+1$, entonces $2(k-m)=1$ y $k-m=\frac12$, que no es entero.
+\item[2.10] Verdadera. Sean $q$ racional y $x$ irracional. Si $q+x=r$ fuera racional, $x=r-q$ sería diferencia de racionales, y por tanto racional: contradicción.
+\item[2.11] Verdadera. Si $M$ fuera ese entero, $M+1$ es entero y $M+1>M$: contradicción.
+\item[2.12] Verdadera. Un primo $n\ge3$ es impar (si fuera par, 2 sería un divisor distinto de 1 y de $n$). Entonces $n+1$ es par y mayor que 2, así que no es primo.
+\item[2.13] Contrapositiva: si $5\mid n$, entonces $5\mid n^2$. Si $n=5k$, $n^2=5(5k^2)$.
+\item[2.14] Falsa: $2\mid1+1$, pero $2\nmid1$.
+\item[2.15] $n=mk$ y $m=nl$, con $k,l$ enteros positivos. Entonces $n=nlk$, $lk=1$, $l=k=1$ y $m=n$.
+\item[2.16] Si $1+\sqrt2=r$ fuera racional, $\sqrt2=r-1$ también, contra el teorema~\ref{teo:raiz2}.
+\item[2.17] $n=40$: $40^2+40+41=1681=41^2$.
+\end{soluciones}
+
+\section*{Capítulo 3. Predicados y cuantificadores}
+\begin{soluciones}
+\item[3.1] (a) $\exists x\,E(x)$. (b) $\forall x\,D(x)$. (c) $\forall x(P(x)\si I(x))$; es falsa, por el 2. (d) $\forall x(P(x)\si\neg L(x))$, o $\neg\exists x(P(x)\wedge L(x))$.
+\item[3.2] (a) Verdadera: $(x-1)^2\ge0$. (b) Verdadera: $x=1$. (c) Verdadera: $y=x+1$. (d) Falsa: $x=y$ no cumple.
+\item[3.3] (a) $\exists x(P(x)\wedge\neg Q(x))$. (b) $\forall x\exists y\,(x>y)$. (c) ``Hay un servidor cuyos respaldos, si tiene alguno, no funcionan''.
+\item[3.4] La primera es verdadera: $x=3$, $y=1$. La segunda es falsa: $4x-2y=2(2x-y)=4\neq5$.
+\item[3.5] Si $\forall x(P(x)\wedge Q(x))$, para $c$ arbitrario valen $P(c)$ y $Q(c)$; al generalizar cada una, $\forall x\,P(x)$ y $\forall x\,Q(x)$. El regreso es igual: para $c$ arbitrario se tienen $P(c)$ y $Q(c)$, luego su conjunción.
+\item[3.6] Falsa. En $\Z$, con $P$: ``es par'' y $Q$: ``es impar'', la izquierda es verdadera y la derecha falsa. (Sí vale que la derecha implica la izquierda.)
+\item[3.7] $\forall i\,(0\le i<n-1\si a_i\le a_{i+1})$; $\forall i\forall j\,(0\le i<j<n\si a_i\le a_j)$.
+\item[3.8] $\exists x\,\bigl(P(x)\wedge\forall y\,(P(y)\si y=x)\bigr)$.
+\item[3.9] Intercambia $\forall x\exists y$ por $\exists y\forall x$. El $y$ de la primera depende de $x$ ($y=-x$); uno solo no sirve para todos.
+\item[3.10] $\forall x\exists y$ es verdadera: por ejemplo, $y=1$ sirve para $x=1,2,4,6,10$; $y=2$ para $3,5,9$; $y=4$ para 7; $y=3$ para 8. $\exists y\forall x$ es falsa: para cualquier $y$, hay un $x$ con la misma paridad y $x+y>2$, y la suma es par mayor que 2.
+\end{soluciones}
+
+\section*{Capítulo 4. Inducción y recursión}
+\begin{soluciones}
+\item[4.1] Verdadera. Base: $n=0$ da 0. Paso: $(k+1)^3+5(k+1)=(k^3+5k)+3k(k+1)+6$. El primer sumando es múltiplo de 6 por hipótesis; $k(k+1)$ es par, así que $3k(k+1)$ también lo es.
+\item[4.2] Verdadera. Base: $7=2+5$. Paso: $2k^2+5k+4(k+1)+3=2k^2+9k+7=2(k+1)^2+5(k+1)$.
+\item[4.3] Verdadera. Base: $4>3$. Paso: $2^{k+1}=2\cdot2^k>2(k+1)=2k+2>k+2$, pues $k>0$.
+\item[4.4] Verdadera. Base: $1-\frac14=\frac34$. Paso: $\frac{k+1}{2k}\Bigl(1-\frac1{(k+1)^2}\Bigr)=\frac{k+1}{2k}\cdot\frac{k(k+2)}{(k+1)^2}=\frac{k+2}{2(k+1)}$.
+\item[4.5] Base: $1=2-1$. Paso: $2^{k+1}-1+2^{k+1}=2^{k+2}-1$. En binario: $n+1$ unos seguidos, más 1, dan un 1 seguido de $n+1$ ceros.
+\item[4.6] Base: $f_1=1=f_3-1$. Paso: $f_{k+2}-1+f_{k+1}=f_{k+3}-1$.
+\item[4.7] Inducción fuerte con cuatro bases: $12=4+4+4$, $13=4+4+5$, $14=4+5+5$, $15=5+5+5$. Paso: si $k\ge15$, $k+1-4\ge12$ se cubre por hipótesis; se agrega un timbre de \$4.
+\item[4.8] Inducción estructural. Un nodo solo: 1 hoja, 0 internos. Si la raíz tiene subárboles con $i_1,i_2$ internos y $i_1+1,i_2+1$ hojas, el árbol tiene $i_1+i_2+1$ internos e $i_1+i_2+2$ hojas.
+\item[4.9] Invariante, al iniciar la vuelta $i$: $s=\sum_{j<i}a_j$. Con $i=0$, la suma vacía es 0. En la vuelta se agrega $a_i$, y queda $\sum_{j<i+1}a_j$. Al terminar, $i=n$.
+\item[4.10] Falta la base: $n=n+1$ no es verdadera para ningún $n$. El paso inductivo sí es correcto, y por eso no basta.
+\item[4.11] Se hacen $n$ llamadas (contando la última, con $b=0$): 5, 10 y 20. Cada división tiene cociente 1 y baja un solo lugar en la sucesión: los Fibonacci consecutivos son el peor caso del algoritmo. Como crecen de manera exponencial, el número de pasos es $O(\log b)$.
+\end{soluciones}

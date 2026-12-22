@@ -1,0 +1,246 @@
+\chapter{Inferencia y métodos de demostración}
+\label{cap:demostracion}
+
+\begin{objetivos}
+Al terminar este capítulo podrás decidir si un razonamiento es válido; derivar conclusiones paso a
+paso con reglas de inferencia, y elegir entre demostración directa, por contrapositiva, por
+contradicción, por casos o refutación por contraejemplo.
+\end{objetivos}
+
+\section{Razonamientos válidos}
+
+\begin{definicion}{Razonamiento válido}{valido}
+Un \textbf{razonamiento} consta de \textbf{premisas} $P_1,\dots,P_n$ y una \textbf{conclusión} $Q$.
+Es \textbf{válido} si $(P_1\wedge\cdots\wedge P_n)\si Q$ es una tautología; es decir, si no existe una
+interpretación con todas las premisas verdaderas y la conclusión falsa.
+\end{definicion}
+
+La validez habla de la \emph{forma}, no de los hechos. ``Todos los peces vuelan; el atún es un pez;
+luego, el atún vuela'' es válido con una premisa falsa. Un razonamiento \emph{válido y con premisas
+verdaderas} se llama \textbf{sólido}, y sólo entonces la conclusión está garantizada.
+
+\begin{cuidado}
+Para mostrar que un razonamiento \emph{no} es válido basta una interpretación con premisas verdaderas
+y conclusión falsa. Para mostrar que \emph{sí} lo es hay que cubrirlas todas, con una tabla o con una
+derivación.
+\end{cuidado}
+
+\section{Reglas de inferencia}
+
+Con diez átomos la tabla tendría 1024 renglones. Una \textbf{derivación} es más corta: una lista de
+fórmulas en la que cada una es premisa o se obtiene de las anteriores con una regla ya comprobada.
+
+\begin{table}[ht]
+\caption{Reglas de inferencia. Cada una corresponde a una tautología.}\label{tab:reglas}
+\centering\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}\toprule
+Regla & De & Se concluye\\\midrule
+Separación (\emph{modus ponens}) & $p\si q$, $p$ & $q$\\
+Razonamiento indirecto (\emph{modus tollens}) & $p\si q$, $\neg q$ & $\neg p$\\
+Cadena (silogismo hipotético) & $p\si q$, $q\si r$ & $p\si r$\\
+Silogismo disyuntivo & $p\vee q$, $\neg p$ & $q$\\
+Adición & $p$ & $p\vee q$\\
+Simplificación & $p\wedge q$ & $p$\\
+Conjunción & $p$, $q$ & $p\wedge q$\\
+Resolución & $p\vee q$, $\neg p\vee r$ & $q\vee r$\\
+Prueba por casos & $p\si r$, $q\si r$, $p\vee q$ & $r$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{ejemplo}{Una derivación}{deriv}
+Deriva $\neg K$ de las premisas $\neg G\si\neg H$, $\neg K\vee H$ y $\neg G$.
+
+\medskip\noindent\textbf{Solución.}
+
+\smallskip\begin{tabular}{@{}rll@{}}
+1.&$\neg G\si\neg H$ & premisa\\
+2.&$\neg K\vee H$ & premisa\\
+3.&$\neg G$ & premisa\\
+4.&$\neg H$ & separación, 1 y 3\\
+5.&$\neg K$ & silogismo disyuntivo, 2 y 4
+\end{tabular}
+\end{ejemplo}
+
+\begin{ejemplo}{Diagnóstico de una falla}{falla}
+``Si la base de datos está caída, la aplicación responde error 500. Si hay error 500, se envía una
+alerta. No se envió alerta.'' ¿Qué se concluye?
+
+\medskip\noindent\textbf{Solución.} $b\si e$ y $e\si a$ dan $b\si a$ por la cadena. Con $\neg a$, el
+razonamiento indirecto da $\neg b$: la base de datos no está caída (si las premisas son ciertas; que
+la regla de alertas funcione también es una premisa).
+\end{ejemplo}
+
+Dos \textbf{falacias} imitan a las reglas buenas:
+\[
+\underbrace{\razon{p\si q\\ q}{p}}_{\text{afirmar el consecuente}}
+\qquad\qquad
+\underbrace{\razon{p\si q\\ \neg p}{\neg q}}_{\text{negar el antecedente}}
+\]
+``Si llueve, el piso se moja; el piso está mojado; luego, llovió'' ignora que alguien pudo haber
+trapeado. Para las dos, el contraejemplo es $p=0$, $q=1$.
+
+\section{Qué es una demostración}
+
+Una demostración es una derivación cuyas premisas son definiciones, axiomas y teoremas previos,
+escrita en prosa para que otra persona la siga. Usaremos estas definiciones.
+
+\begin{definicion}{Paridad, divisibilidad, primos y racionales}{paridad}
+Un entero $n$ es \textbf{par} si $n=2k$ para algún entero $k$, e \textbf{impar} si $n=2k+1$. El entero
+$a\neq0$ \textbf{divide} a $b$, $a\mid b$, si $b=ak$ para algún entero $k$. Un entero $p>1$ es
+\textbf{primo} si sus únicos divisores positivos son $1$ y $p$. Un número es \textbf{racional} si es
+cociente de dos enteros, con denominador distinto de cero.
+\end{definicion}
+
+\subsection{Demostración directa}
+
+Para probar $P\si Q$ se supone $P$ y se llega a $Q$.
+
+\begin{teorema}{}{parcuad}
+Si $n$ es par, entonces $n^2$ es par.
+\end{teorema}
+\begin{proof}
+Sea $n$ par. Entonces $n=2k$ para algún entero $k$, y $n^2=4k^2=2(2k^2)$. Como $2k^2$ es entero, $n^2$ es
+par.
+\end{proof}
+
+Fíjate en la estructura: suponer, usar la definición, calcular y reconocer la definición de lo que
+se buscaba.
+
+\subsection{Por contrapositiva}
+
+Como $P\si Q\equiv\neg Q\si\neg P$, puede probarse la segunda. Conviene cuando $\neg Q$ da información más
+manejable que $P$.
+
+\begin{teorema}{}{cuadpar}
+Si $n^2$ es par, entonces $n$ es par.
+\end{teorema}
+\begin{proof}
+Probamos la contrapositiva: si $n$ es impar, $n^2$ es impar. Sea $n=2k+1$. Entonces
+$n^2=4k^2+4k+1=2(2k^2+2k)+1$, que es impar.
+\end{proof}
+
+De forma directa habría que partir de $n^2=2k$ y sacar raíz, y ahí no hay camino claro.
+
+\subsection{Por contradicción}
+
+Para probar $T$ se supone $\neg T$ y se deduce algo imposible, de la forma $Q\wedge\neg Q$. Es legítimo
+porque $\neg T\si\F\equiv T$.
+
+\begin{teorema}{}{raiz2}
+$\sqrt2$ es irracional.
+\end{teorema}
+\begin{proof}
+Supongamos que $\sqrt2=a/b$ con $a,b$ enteros sin factores comunes. Entonces $a^2=2b^2$, así que $a^2$ es
+par y, por el teorema~\ref{teo:cuadpar}, $a=2c$. Sustituyendo, $4c^2=2b^2$, o sea $b^2=2c^2$, y $b$ también es
+par. Entonces 2 divide a ambos, lo que contradice que no tuvieran factores comunes.
+\end{proof}
+
+\begin{teorema}{Euclides}{euclides}
+Hay una infinidad de números primos.
+\end{teorema}
+\begin{proof}
+Supongamos que sólo hay $p_1,\dots,p_m$ y sea $N=p_1p_2\cdots p_m+1$. Como $N>1$, tiene algún divisor primo
+(teorema~\ref{teo:factoriza}), que debe ser algún $p_i$. Pero $N$ deja residuo 1 al dividirse entre cada $p_i$:
+contradicción.
+\end{proof}
+
+\subsection{Por casos y bicondicionales}
+
+Si la hipótesis se reparte en casos que lo cubren todo, se prueba cada uno. Y una afirmación ``$P$ si y sólo
+si $Q$'' exige dos demostraciones: la ida y el regreso.
+
+\begin{teorema}{}{prodpar}
+Para enteros $x$, $y$: el producto $xy$ es par si y sólo si $x$ es par o $y$ es par.
+\end{teorema}
+\begin{proof}
+($\Leftarrow$) Si $x=2k$, entonces $xy=2(ky)$ es par; si $y$ es par, el argumento es el mismo con los papeles
+cambiados. ($\Rightarrow$) Por contrapositiva: si $x=2n+1$ y $y=2m+1$, entonces
+$xy=2(2nm+n+m)+1$ es impar.
+\end{proof}
+
+\subsection{Existencia y contraejemplo}
+
+Para probar que algo \emph{existe} basta exhibirlo. Para refutar un ``para todo'' basta un
+\textbf{contraejemplo}.
+
+\begin{ejemplo}{Una fórmula que parece dar primos}{primos17}
+Demuestra o refuta: para todo entero positivo $n$, $f(n)=n^2-n+17$ es primo.
+
+\medskip\noindent\textbf{Solución.} Es falsa: $f(17)=17^2-17+17=17^2$, que no es primo. Los 16 primeros
+valores sí lo son, y por eso probar muchos casos no es demostrar.
+\end{ejemplo}
+
+\begin{nota}
+Fermat conjeturó que todos los números $2^{2^n}+1$ son primos, porque lo son para $n=0,1,2,3,4$: 3, 5,
+17, 257 y 65\,537. Euler encontró que el siguiente, $4\,294\,967\,297$, es $641\times 6\,700\,417$.
+\end{nota}
+
+\begin{table}[ht]
+\caption{Guía para elegir un método.}\label{tab:metodos}
+\centering\small\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
+Método & Qué se hace & Cuándo intentarlo\\\midrule
+Directo & Suponer $P$, llegar a $Q$ & La hipótesis da una fórmula que se puede manipular\\
+Contrapositiva & Suponer $\neg Q$, llegar a $\neg P$ & $Q$ es una negación o $\neg Q$ dice más que $P$\\
+Contradicción & Suponer $\neg T$, llegar a un absurdo & Irracionalidad, infinitud, ``no existe''\\
+Casos & Dividir la hipótesis & Paridad, signos, residuos\\
+Inducción & Capítulo~\ref{cap:induccion} & ``Para todo entero $n\ge n_0$''\\
+Contraejemplo & Exhibir un caso que falla & Sospechas que un ``para todo'' es falso\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{cuidado}
+Errores que invalidan una demostración: empezar por lo que se quiere probar; probar la recíproca;
+revisar sólo ejemplos, y usar la misma letra para cosas distintas (``sea $x=2k+1$, $y=2k+1$'' supone sin
+querer que $x=y$).
+\end{cuidado}
+
+\section{Validez con Python}
+
+El programa busca un contraejemplo en todas las interpretaciones. Si no hay, el razonamiento es válido.
+
+\programa{cap02_validez.py}{Buscar contraejemplos}
+\resultado{cap02_validez.txt}
+
+\begin{enclase}
+\textbf{Encuentra el error} (20 min, equipos de tres.) ``Teorema: $1=2$. Sea $a=b$. Entonces $a^2=ab$;
+$a^2-b^2=ab-b^2$; $(a-b)(a+b)=b(a-b)$; $a+b=b$; $2b=b$; $2=1$.'' Localicen el renglón que falla y digan qué
+hipótesis de la regla usada no se cumple. Después cada equipo escribe una demostración con un error escondido
+para otro equipo.
+\end{enclase}
+
+\begin{resumen}
+\begin{itemize}
+\item Un razonamiento es válido si no hay interpretación con premisas verdaderas y conclusión falsa.
+\item Las derivaciones evitan tablas enormes; cada paso cita una regla.
+\item Afirmar el consecuente y negar el antecedente son falacias.
+\item El método se elige según la forma del enunciado (tabla~\ref{tab:metodos}).
+\item Un ejemplo no demuestra un ``para todo'', pero un contraejemplo sí lo refuta.
+\end{itemize}
+\end{resumen}
+
+\secejercicios
+\begin{ejercicios}
+\item \nivel{M} Nombra la regla o la falacia: (a) Si hay red, hay servicio; no hay servicio; luego, no hay
+red. (b) Si estudia, aprueba; no estudió; luego, no aprobó. (c) Es 5G o es wifi; no es wifi; luego, es 5G.
+\item \nivel{M} Deriva $R$ de $R\vee F$, $F\si L$ y $\neg L$.
+\item \nivel{D} Decide si es válido y justifica: $\neg A\vee\neg C\vee B$, $B\si D$, $\neg(C\si D)$; por tanto, $\neg A$.
+\item \nivel{D} Decide si es válido y justifica: $\neg\bigl(\neg D\vee\neg(B\vee\neg A)\bigr)$,
+$(B\si A)\vee\neg D$; por tanto, $A$.
+\item \nivel{T} Demuestra o refuta la validez: $\neg P\vee T$, $(R\wedge T)\ssi P$, $Q\si R$, $\neg R\si Q$; por
+tanto, $\neg P$.
+\item \nivel{T} Demuestra o refuta la validez: $A\si\neg B$, $\neg B\vee C$, $(B\wedge D)\vee(B\wedge E)$,
+$B\si\bigl((D\wedge C)\si A\bigr)$; por tanto, $\neg E$. ¿Y si la conclusión fuera $E$?
+\item \nivel{D} Demuestra que la suma de dos enteros consecutivos es impar.
+\item \nivel{T} Demuestra o refuta: si $a$ y $b$ son múltiplos de $n$, entonces $xa+yb$ es múltiplo de $n$
+para cualesquiera $x,y\in\N$.
+\item \nivel{T} Demuestra o refuta: no existe un entero que sea a la vez par e impar.
+\item \nivel{T} Demuestra o refuta: la suma de un racional y un irracional es irracional.
+\item \nivel{T} Demuestra o refuta: no existe un entero mayor que todos los enteros.
+\item \nivel{T} Demuestra o refuta: si $n$ es primo y $n\ge3$, entonces $n+1$ no es primo.
+\item \nivel{D} Demuestra por contrapositiva: si $n^2$ no es divisible entre 5, entonces $n$ no es divisible
+entre 5.
+\item \nivel{D} Demuestra o refuta: si $a\mid(b+c)$, entonces $a\mid b$ o $a\mid c$.
+\item \nivel{D} Demuestra que, si $m$ y $n$ son enteros positivos con $m\mid n$ y $n\mid m$, entonces $m=n$.
+\item \nivel{D} Demuestra que $1+\sqrt2$ es irracional.
+\item \nivel{P} Escribe un programa que encuentre el primer entero $n\geq0$ tal que $n^2+n+41$ no es primo.
+\end{ejercicios}

@@ -1,0 +1,188 @@
+\chapter{Funciones y cardinalidad}
+\label{cap:funciones}
+
+\begin{objetivos}
+Al terminar este capítulo podrás decidir si una relación es función; calcular imágenes; clasificar funciones en inyectivas, sobreyectivas y biyectivas; componer e
+invertir funciones, y distinguir conjuntos numerables de no numerables.
+\end{objetivos}
+
+\section{Funciones}
+
+\begin{definicion}{Función}{funcion}
+Una \textbf{función} $f:A\to B$ es una relación de $A$ en $B$ en la que cada $a\in A$ está relacionado con \emph{exactamente un} $b\in B$, que se escribe $f(a)$. $A$ es el
+\textbf{dominio}, $B$ el \textbf{codominio} y $\Ima(f)=f(A)=\{f(a):a\in A\}\subseteq B$ la \textbf{imagen}.
+\end{definicion}
+
+Hay dos condiciones: \emph{todos} los elementos del dominio tienen imagen y ninguno tiene dos. La circunferencia $x^2+y^2=1$ no es función: 0 se relaciona con $1$ y $-1$,
+y 2 con ninguno. Dos funciones son iguales si tienen el mismo dominio, el mismo codominio y los mismos valores.
+
+\begin{nota}
+En un programa, una ``función'' que lee la hora o modifica una variable global puede devolver resultados distintos con el mismo argumento: no es una función en sentido
+matemático. Las que sí lo son se llaman \emph{puras}. Una que lanza una excepción con algunos argumentos es una función \emph{parcial}.
+\end{nota}
+
+\begin{ejemplo}{Calcular una imagen}{imagen}
+Encuentra la imagen de $f:\R\to\R$, $f(x)=\dfrac{3x}{x^2+1}$.
+
+\medskip\noindent\textbf{Solución.} $y\in\Ima(f)$ si y sólo si $yx^2-3x+y=0$ tiene solución real en $x$. Si $y=0$, $x=0$ sirve. Si $y\ne0$, es una cuadrática y tiene
+solución real si y sólo si $9-4y^2\ge0$, o sea $|y|\le\frac32$. Entonces $\Ima(f)=[-\frac32,\frac32]$.
+\end{ejemplo}
+
+Para $X\subseteq A$, la \textbf{restricción} $f|_X:X\to B$ es la misma regla con menos argumentos. La \textbf{identidad} $\id_A:A\to A$ es $\id_A(a)=a$. En computación son
+omnipresentes $\piso x$ (el mayor entero $\le x$), $\techo x$ (el menor entero $\ge x$) y $\log_2n$: guardar $n\ge1$ en binario ocupa $\piso{\log_2n}+1$ bits.
+
+\section{Inyectivas, sobreyectivas y biyectivas}
+
+\begin{definicion}{Clasificación}{clasif}
+$f:A\to B$ es \textbf{inyectiva} si $f(a)=f(a')\si a=a'$; \textbf{sobreyectiva} si $\Ima(f)=B$, es decir, $\forall b\in B\,\exists a\in A\,(f(a)=b)$, y \textbf{biyectiva} si es ambas.
+\end{definicion}
+
+\begin{figure}[ht]\centering
+\newcommand{\diag}[5]{\begin{scope}[xshift=#1cm]
+\foreach \i in {1,...,#2}{\node[pto](a\i) at(0,-\i*0.6){};}\foreach \i in {1,...,#3}{\node[pto,fill=naranja,draw=naranja](b\i) at(1.8,-\i*0.6){};}
+\foreach \x/\y in {#4}{\draw[arco,shorten >=2pt,shorten <=2pt](a\x)--(b\y);}\node[font=\sffamily\small,align=center] at(0.9,-3.1){#5};\end{scope}}
+\begin{tikzpicture}
+\diag{0}{3}{4}{1/1,2/3,3/4}{inyectiva}\diag{3.9}{4}{3}{1/1,2/1,3/2,4/3}{sobreyectiva}\diag{7.8}{4}{4}{1/2,2/1,3/4,4/3}{biyectiva}\diag{11.7}{4}{4}{1/1,2/1,3/3,4/4}{ninguna}
+\end{tikzpicture}
+\caption{Cada punto de la izquierda lanza una flecha. Inyectiva: nadie recibe dos. Sobreyectiva: todos reciben alguna.}\label{fig:tipos}
+\end{figure}
+
+\begin{ejemplo}{Una biyección lineal}{lineal}
+$f:\R\to\R$, $f(x)=3x-7$. \emph{Inyectiva:} $3x-7=3y-7$ implica $x=y$. \emph{Sobreyectiva:} dado $y$, $x=\frac{y+7}3$ cumple $f(x)=y$. El mismo argumento sirve para
+$f(x)=ax+b$ con $a\neq0$.
+\end{ejemplo}
+
+\begin{cuidado}
+El codominio es parte de la función. $x\mapsto x^2$ no es inyectiva ni sobreyectiva de $\R$ en $\R$; es sobreyectiva de $\R$ en $[0,\infty)$, y biyectiva de $[0,\infty)$ en
+$[0,\infty)$.
+\end{cuidado}
+
+Entre conjuntos finitos, si $f:A\to B$ es inyectiva, entonces $\card A\le\card B$. La contrapositiva es el \textbf{principio del palomar}: si $\card A>\card B$, dos elementos de $A$
+comparten imagen. Por eso toda función \emph{hash} que resuma archivos arbitrarios en 256 bits tiene colisiones; lo que se busca es que sean muy difíciles de encontrar.
+
+\section{Composición e inversa}
+
+Si $f:A\to B$ y $g:B\to C$, la \textbf{composición} $g\circ f:A\to C$ es $(g\circ f)(a)=g(f(a))$. Con $f(x)=x^3$ y $g(x)=3x+1$, $(g\circ f)(x)=3x^3+1$ y
+$(f\circ g)(x)=(3x+1)^3$: no conmuta. Sí es asociativa, porque ambos lados de $h\circ(g\circ f)=(h\circ g)\circ f$ envían $a$ a $h(g(f(a)))$.
+
+\begin{teorema}{}{compfun}
+Sean $f:A\to B$ y $g:B\to C$.
+(i) Si ambas son inyectivas (sobreyectivas), $g\circ f$ también. (ii) Si $g\circ f$ es inyectiva, $f$ es inyectiva. (iii) Si $g\circ f$ es sobreyectiva, $g$ es sobreyectiva.
+\end{teorema}
+\begin{proof}
+(i) Si $g(f(a))=g(f(a'))$, entonces $f(a)=f(a')$ y $a=a'$. Si $c\in C$, hay $b$ con $g(b)=c$ y $a$ con $f(a)=b$, así que $(g\circ f)(a)=c$. (ii) Si $f(a)=f(a')$, al aplicar $g$ se
+obtiene $(g\circ f)(a)=(g\circ f)(a')$ y $a=a'$. (iii) Dado $c$, existe $a$ con $g(f(a))=c$; entonces $b=f(a)$ cumple $g(b)=c$.
+\end{proof}
+
+\begin{definicion}{Inversas}{inversas}
+$g:B\to A$ es \textbf{inversa izquierda} de $f$ si $g\circ f=\id_A$, e \textbf{inversa derecha} si $f\circ g=\id_B$. Si es ambas, es la \textbf{inversa} $f^{-1}$.
+\end{definicion}
+
+\begin{teorema}{}{inversa}
+Sea $f:A\to B$ con $A\neq\varnothing$. (i) $f$ es inyectiva si y sólo si tiene inversa izquierda. (ii) $f$ es sobreyectiva si y sólo si tiene inversa derecha. (iii) $f$ es
+biyectiva si y sólo si tiene inversa, y ésta es única.
+\end{teorema}
+\begin{proof}
+(i) Si $g\circ f=\id_A$, que es inyectiva, $f$ es inyectiva por el teorema~\ref{teo:compfun}. Al revés, fija $a_0\in A$ y define $g(b)$ como el único $a$ con $f(a)=b$ si
+$b\in\Ima(f)$, y $g(b)=a_0$ si no. (ii) Si $f\circ h=\id_B$, $f$ es sobreyectiva por el mismo teorema. Al revés, para cada $b$ elige un $a$ con $f(a)=b$ y define $h(b)=a$. (Si $B$ es
+infinito, esta elección simultánea usa el \emph{axioma de elección}.) (iii) Si $g\circ f=\id_A$ y $f\circ h=\id_B$, entonces $g=g\circ(f\circ h)=(g\circ f)\circ h=h$. Con esto se obtienen la
+existencia y la unicidad.
+\end{proof}
+
+\begin{ejemplo}{Las inversas laterales no son únicas}{laterales}
+$f:\R\to\R^2$, $f(x)=(2x-1,3x+5)$ es inyectiva, porque $g(u,v)=\frac{u+1}2$ es inversa izquierda. También lo son $\frac{v-5}3$ y $\frac{u+v-4}5$. No es sobreyectiva: su
+imagen es una recta del plano.
+\end{ejemplo}
+
+Si $f$ y $g$ son biyectivas, $(g\circ f)^{-1}=f^{-1}\circ g^{-1}$. Un cifrado es justo eso: una función que debe ser inyectiva para poder descifrarse, con la inversa a cargo de quien
+tiene la clave.
+
+\section{Cardinalidad}
+
+¿Cómo saber si hay tantas sillas como alumnos sin contar? Se le pide a todos que se sienten. Georg Cantor usó esa idea para comparar conjuntos infinitos.
+
+\begin{definicion}{Cardinalidad}{cardinal}
+$A$ y $B$ tienen la \textbf{misma cardinalidad}, $\card A=\card B$, si existe una biyección entre ellos. $A$ es \textbf{finito} si es vacío o hay una biyección con $\{1,\dots,n\}$. Es
+\textbf{infinito numerable} si $\card A=\card{\Zp}$; ese cardinal se llama $\aleph_0$. Es \textbf{numerable} si es finito o infinito numerable.
+\end{definicion}
+
+Tener la misma cardinalidad se comporta como una equivalencia: la identidad, la inversa y la composición de biyecciones son biyecciones. Un conjunto es numerable si puede listarse
+$a_1,a_2,a_3,\dots$ de modo que cada elemento aparezca en alguna posición finita.
+
+\begin{ejemplo}{Tan grandes como $\Zp$}{numerables}
+\textbf{Los pares positivos:} $n\mapsto2n$ es biyección con $\Zp$. Un conjunto infinito puede tener el mismo cardinal que una parte propia; uno finito, nunca.
+
+\smallskip\noindent\textbf{Los enteros:} $f:\Zp\to\Z$ con $f(n)=\frac n2$ si $n$ es par y $f(n)=\frac{1-n}2$ si es impar da la lista $0,1,-1,2,-2,\dots$
+
+\smallskip\noindent\textbf{Los racionales:} todo racional se escribe de una sola manera como $\frac pq$ irreducible con $q>0$. Llamemos \emph{altura} a $|p|+q$. Para cada altura hay
+un número finito de racionales, así que se listan por alturas: $0;\ -1,1;\ -2,-\frac12,\frac12,2;\dots$
+\end{ejemplo}
+
+\begin{teorema}{}{unionnum}
+La unión de una cantidad numerable de conjuntos numerables es numerable.
+\end{teorema}
+\begin{proof}
+Escribe el conjunto $A_i$ como el renglón $a_{i1},a_{i2},a_{i3},\dots$ (con huecos si es finito). Recorre la tabla por diagonales, $a_{11};a_{12},a_{21};a_{13},a_{22},a_{31};\dots$,
+omitiendo huecos y repeticiones. Cada $a_{ij}$ aparece en la diagonal $i+j$, después de un número finito de pasos.
+\end{proof}
+
+\begin{teorema}{Cantor}{cantor}
+$\R$ no es numerable.
+\end{teorema}
+\begin{proof}
+Basta probarlo para $(0,1)$, porque un subconjunto de un conjunto numerable es numerable. Supongamos que hay una lista $x_1,x_2,\dots$ con todos los números de $(0,1)$, y sea
+$x_n=0.d_{n1}d_{n2}d_{n3}\dots$ su desarrollo decimal (si tiene dos, el que no termina en puros nueves). Define $y=0.c_1c_2c_3\dots$ con $c_n=5$ si $d_{nn}\ne5$ y $c_n=4$ si
+$d_{nn}=5$. Entonces $y\in(0,1)$, tiene un solo desarrollo decimal, porque no usa 0 ni 9, y difiere de $x_n$ en el decimal $n$. Así, $y$ no está en la lista: contradicción.
+\end{proof}
+
+\begin{teorema}{}{cantorpot}
+Para todo conjunto $A$, no existe una función sobreyectiva de $A$ en $\pot(A)$.
+\end{teorema}
+\begin{proof}
+Sea $f:A\to\pot(A)$ y $D=\{a\in A:a\notin f(a)\}$. Si $D=f(d)$ para algún $d$, entonces $d\in D\iff d\notin f(d)=D$, absurdo. Luego $D\notin\Ima(f)$.
+\end{proof}
+
+No hay, entonces, un infinito máximo: $\card A<\card{\pot(A)}<\card{\pot(\pot(A))}<\cdots$
+
+\begin{nota}
+\textbf{Hay problemas sin programa.} Todo programa es una cadena finita sobre un alfabeto finito, así que los programas son numerables. Las funciones de $\N$ en $\{0,1\}$, una por
+cada subconjunto de $\N$, no lo son. Por tanto, casi ninguna función puede calcularse con un programa.
+\end{nota}
+
+\section{Funciones y listas en Python}
+
+\programa{cap08_funciones.py}{Clasificar funciones y numerar conjuntos}
+\resultado{cap08_funciones.txt}
+
+\begin{enclase}
+\textbf{El hotel de Hilbert} (15 min.) Un hotel con habitaciones $1,2,3,\dots$ está lleno. ¿Cómo hospedar a un huésped más? ¿Y a un camión con pasajeros $1,2,3,\dots$? ¿Y a una fila infinita
+de camiones? Escribe en cada caso la función que asigna las habitaciones y verifica que es inyectiva.
+\end{enclase}
+
+\begin{resumen}
+\begin{itemize}
+\item Función: cada elemento del dominio tiene exactamente una imagen.
+\item Inyectiva $\iff$ inversa izquierda; sobreyectiva $\iff$ inversa derecha; biyectiva $\iff$ inversa.
+\item Si $g\circ f$ es inyectiva, $f$ lo es; si es sobreyectiva, $g$ lo es.
+\item Dos conjuntos tienen la misma cardinalidad si hay una biyección entre ellos.
+\item $\Z$ y $\Q$ son numerables; $\R$ y $\pot(\N)$, no.
+\end{itemize}
+\end{resumen}
+
+\secejercicios
+\begin{ejercicios}
+\item \nivel{M} ¿Son funciones de $\{1,2,3\}$ en $\{a,b\}$? (a) $\{(1,a),(2,a),(3,b)\}$; (b) $\{(1,a),(2,b)\}$; (c) $\{(1,a),(1,b),(2,a),(3,a)\}$.
+\item \nivel{T} Determina la imagen de $f:\R\to\R$: (a) $f(x)=1+\sqrt{1+x^2}$; (b) $f(x)=\dfrac x{x^2+1}$.
+\item \nivel{M} Determina la imagen de $f(x)=\dfrac{x+2}{x^2+5}$ en $\R$.
+\item \nivel{T} Determina si son inyectivas y si son sobreyectivas: (i) $f:\R^2\to\R^+$, $f(x,y)=2^x$; (ii) $f:\R\to\R^2$, $f(x)=(x,-x^2)$; (iii) $f:\N\to\N$, $f(n)=n^2+1$.
+\item \nivel{M} Lo mismo para: (a) $f:\R^2\to\R^2$, $f(x,y)=(x+y,x-y)$; (b) $f:\R^2\to\R$, $f(x,y)=xy$; (c) $f:\R^2\to\R^2$, $f(x,y)=(x-y,x^2-y^2)$.
+\item \nivel{M} Encuentra la inversa de $f:\R\to\R$, $f(x)=3x+2$, y compruébala en ambos órdenes.
+\item \nivel{D} Da un ejemplo en el que $f$ sea inyectiva y $g\circ f$ no, y otro en el que $g$ sea sobreyectiva y $g\circ f$ no.
+\item \nivel{D} Demuestra que, si $f$ y $g$ son biyectivas y $g\circ f$ está definida, $(g\circ f)^{-1}=f^{-1}\circ g^{-1}$.
+\item \nivel{T} Demuestra que la unión de dos conjuntos numerables es numerable.
+\item \nivel{T} Demuestra que, si $\card A=\card B$ y $\card B=\card C$, entonces $\card A=\card C$.
+\item \nivel{D} Demuestra que $\N\times\N$ es numerable con $f(m,n)=2^m(2n+1)$.
+\item \nivel{D} Demuestra que los números irracionales no son numerables.
+\item \nivel{D} Demuestra que entre 13 personas hay al menos dos que nacieron el mismo mes, y que en cualquier conjunto de 6 enteros hay dos con diferencia múltiplo de 5.
+\item \nivel{P} Escribe la función de Cantor $\pi(m,n)=\frac{(m+n)(m+n+1)}2+n$ y su inversa, y comprueba que es biyección entre $\N\times\N$ y $\N$ en los primeros 10\,000 valores.
+\end{ejercicios}

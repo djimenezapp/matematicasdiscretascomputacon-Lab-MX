@@ -1,0 +1,172 @@
+\chapter{Inducción y recursión}
+\label{cap:induccion}
+
+\begin{objetivos}
+Al terminar este capítulo podrás demostrar por inducción igualdades, divisibilidades y desigualdades; usar inducción
+fuerte cuando haga falta; reconocer definiciones recursivas, y justificar que un ciclo es correcto mediante un
+invariante.
+\end{objetivos}
+
+\section{De los casos particulares a todos los casos}
+
+La fórmula $n^2+n+41$ da un primo para $n=0,1,\dots,39$. Son cuarenta casos seguidos a favor, y aun así falla en $n=40$, porque
+$40^2+40+41=41^2$. Observar casos sugiere una conjetura, pero no la demuestra. La inducción matemática sí demuestra una
+infinidad de casos con un argumento finito. A pesar de su nombre, es un método \emph{deductivo}.
+
+\begin{teorema}{Principio de inducción}{induccion}
+Sea $S(n)$ un predicado sobre los enteros $n\ge n_0$. Si
+\begin{enumerate}
+\item (\emph{base}) $S(n_0)$ es verdadera, y
+\item (\emph{paso inductivo}) para todo $k\ge n_0$, $S(k)\si S(k+1)$,
+\end{enumerate}
+entonces $S(n)$ es verdadera para todo entero $n\ge n_0$.
+\end{teorema}
+\begin{proof}
+Usamos el \emph{principio del buen orden}: todo conjunto no vacío de enteros $\ge n_0$ tiene un elemento mínimo. Si $S$ fallara
+en algún entero, habría un mínimo $m$ donde falla. Por la base, $m>n_0$; entonces $m-1\ge n_0$ y $S(m-1)$ es verdadera. Por el paso
+inductivo, $S(m)$ también lo es: contradicción.
+\end{proof}
+
+La imagen usual es una fila de fichas de dominó: la base tira la primera y el paso garantiza que cada una tira a la siguiente.
+Si falta cualquiera de las dos condiciones, no hay demostración.
+
+\begin{cuidado}
+En el paso inductivo \emph{no} se supone lo que se quiere probar. Se supone $S(k)$ para \emph{un} $k$ arbitrario (la
+\textbf{hipótesis de inducción}) y se deduce $S(k+1)$. Lo que se prueba es la implicación.
+\end{cuidado}
+
+\section{Tres tipos de ejemplo}
+
+\begin{ejemplo}{Una suma}{suma}
+Demuestra que $1+2+\cdots+n=\dfrac{n(n+1)}2$ para todo $n\ge1$.
+
+\medskip\noindent\textbf{Solución.} \emph{Base:} para $n=1$, $1=\frac{1\cdot2}2$. \emph{Paso:} supongamos que
+$1+\cdots+k=\frac{k(k+1)}2$. Entonces
+\[ 1+\cdots+k+(k+1)=\frac{k(k+1)}2+(k+1)=\frac{(k+1)(k+2)}2, \]
+que es la fórmula para $k+1$. Este número cuenta las comparaciones de un ordenamiento por selección de $n+1$ elementos.
+\end{ejemplo}
+
+\begin{ejemplo}{Una divisibilidad}{div7}
+Demuestra que $7\mid 2^{n+2}+3^{2n+1}$ para todo $n\ge1$.
+
+\medskip\noindent\textbf{Solución.} \emph{Base:} $2^3+3^3=35=7\cdot5$. \emph{Paso:} supongamos $2^{k+2}+3^{2k+1}=7a$, con $a$ entero.
+Como $3^{2k+1}=7a-2^{k+2}$,
+\begin{align*}
+2^{k+3}+3^{2k+3}&=2\cdot2^{k+2}+9\cdot3^{2k+1}=2\cdot2^{k+2}+9(7a-2^{k+2})\\
+&=7(9a)-7\cdot2^{k+2}=7(9a-2^{k+2}),
+\end{align*}
+que es múltiplo de 7.
+\end{ejemplo}
+
+\begin{ejemplo}{Una desigualdad con otra base}{desig}
+Demuestra que $n^2>7n+1$ para todo $n\ge8$.
+
+\medskip\noindent\textbf{Solución.} \emph{Base:} $64>57$. \emph{Paso:} si $k\ge8$ y $k^2>7k+1$, entonces
+$(k+1)^2=k^2+2k+1>7k+1+2k+1\ge 7k+1+17>7(k+1)+1$, pues $2k+1\ge17>7$. La base no puede bajar de 8: para $n=7$ se tendría $49>50$.
+\end{ejemplo}
+
+\section{Inducción fuerte}
+
+A veces $S(k+1)$ no depende de $S(k)$, sino de casos anteriores. En la \textbf{inducción fuerte} la hipótesis es que
+$S(n_0),\dots,S(k)$ son \emph{todas} verdaderas. Es equivalente a la ordinaria: basta aplicar ésta a
+``$S(j)$ es verdadera para todo $j$ con $n_0\le j\le n$''.
+
+\begin{teorema}{}{factoriza}
+Todo entero $n\ge2$ es primo o producto de primos.
+\end{teorema}
+\begin{proof}
+\emph{Base:} 2 es primo. \emph{Paso:} supongamos que la afirmación vale para todo entero de 2 a $k$. Si $k+1$ es primo, terminamos. Si no,
+$k+1=rs$ con $2\le r,s\le k$. Por hipótesis, $r$ y $s$ son primos o productos de primos; al juntar sus factores se obtiene $k+1$.
+\end{proof}
+
+La inducción ordinaria no alcanza aquí: saber factorizar $k$ no dice nada sobre los factores de $k+1$. El \textbf{teorema
+fundamental de la aritmética} agrega que la factorización es única, salvo el orden. Por eso conviene no llamar primo al 1: si lo
+fuera, $12=2^2\cdot3=1\cdot2^2\cdot3=1\cdot1\cdot2^2\cdot3$ y se perdería la unicidad.
+
+\section{Definiciones recursivas}
+
+Una \textbf{definición recursiva} da los primeros casos de manera explícita y los demás a partir de los anteriores. Los números de
+Fibonacci cumplen
+\[ f_1=1,\quad f_2=1,\quad f_n=f_{n-1}+f_{n-2}\ \ (n\ge3), \]
+o sea $1,1,2,3,5,8,13,21,\dots$ Lo que se define de forma recursiva se demuestra, casi siempre, por inducción.
+
+\begin{ejemplo}{Una cota para Fibonacci}{fib}
+Demuestra que $f_n\le2^n$ para todo $n\ge1$.
+
+\medskip\noindent\textbf{Solución.} Por inducción fuerte. \emph{Base:} $f_1=1\le2$ y $f_2=1\le4$; se necesitan dos casos porque la recurrencia
+mira dos lugares atrás. \emph{Paso:} si $k\ge2$ y la cota vale hasta $k$, entonces $f_{k+1}=f_k+f_{k-1}\le2^k+2^{k-1}<2^{k+1}$.
+\end{ejemplo}
+
+También se definen así conjuntos y estructuras. Una \emph{lista} es vacía o es un elemento seguido de una lista. Un \emph{árbol binario} es
+vacío o es una raíz con dos árboles binarios. Las fórmulas del capítulo~\ref{cap:logica} son otro caso. Para probar algo de todos estos
+objetos se usa \textbf{inducción estructural}: se prueba para los objetos básicos y se verifica que cada regla de construcción
+conserva la propiedad.
+
+\begin{ejemplo}{Paréntesis balanceados}{fbfpar}
+Demuestra que toda fórmula escrita con la definición~\ref{def:fbf} tiene tantos paréntesis de apertura como de cierre.
+
+\medskip\noindent\textbf{Solución.} Un átomo tiene cero de cada uno. Si $A$ y $B$ están balanceadas, $(\neg A)$ y $(A\ast B)$, con
+cualquier conectivo $\ast$, agregan exactamente uno de cada tipo, así que siguen balanceadas. Como toda fórmula se
+construye con esas reglas, la propiedad vale para todas.
+\end{ejemplo}
+
+\section{Invariantes de ciclo}
+
+Un \textbf{invariante} es una afirmación que es verdadera antes del ciclo (base), se conserva en cada vuelta (paso) y, junto con la
+condición de salida, implica el resultado deseado.
+
+\begin{ejemplo}{El algoritmo de Euclides es correcto}{euclidesinv}
+\begin{codigo}
+def mcd(a, b):          # a, b enteros no negativos, no ambos cero
+    while b != 0:
+        a, b = b, a % b
+    return a
+\end{codigo}
+Sean $a_0$ y $b_0$ los valores iniciales. \textbf{Invariante:} $\mcd(a,b)=\mcd(a_0,b_0)$. Al inicio es trivial. Se conserva porque, si
+$a=qb+r$, los divisores comunes de $(a,b)$ son los mismos que los de $(b,r)$: si $d\mid a$ y $d\mid b$, entonces $d\mid a-qb=r$; y si
+$d\mid b$ y $d\mid r$, entonces $d\mid qb+r=a$. El ciclo termina porque $b$ es un entero no negativo que disminuye en cada vuelta. Al
+salir, $b=0$ y $\mcd(a,0)=a$.
+\end{ejemplo}
+
+\section{Experimentar antes de demostrar}
+
+Un programa no demuestra una infinidad de casos, pero descarta conjeturas falsas en segundos. También muestra la recursión en
+acción: las torres de Hanoi requieren $2^n-1$ movimientos.
+
+\programa{cap04_induccion.py}{Conjeturas y torres de Hanoi}
+\resultado{cap04_induccion.txt}
+
+\begin{enclase}
+\textbf{Todos los caballos son del mismo color} (15 min.) ``Base: un caballo es de un solo color. Paso: si vale para $k$, toma $k+1$
+caballos; los primeros $k$ son del mismo color y los últimos $k$ también; como se traslapan, todos lo son.'' Encuentren el valor
+\emph{exacto} de $k$ donde falla el paso.
+\end{enclase}
+
+\begin{resumen}
+\begin{itemize}
+\item La inducción necesita base y paso; el paso prueba $S(k)\si S(k+1)$ para todo $k\ge n_0$.
+\item La inducción fuerte supone todos los casos anteriores.
+\item Si la recurrencia mira $r$ lugares atrás, suelen necesitarse $r$ casos base.
+\item La inducción estructural funciona sobre listas, árboles y fórmulas.
+\item Un invariante de ciclo es una demostración por inducción sobre el número de vueltas.
+\end{itemize}
+\end{resumen}
+
+\secejercicios
+\begin{ejercicios}
+\item \nivel{T} Demuestra o refuta: para todo $n\in\N$, $n^3+5n$ es múltiplo de 6.
+\item \nivel{T} Demuestra o refuta: $\displaystyle\sum_{r=1}^n(4r+3)=2n^2+5n$.
+\item \nivel{T} Demuestra o refuta: $2^n>n+1$ para todo $n\ge2$.
+\item \nivel{T} Demuestra o refuta: $\displaystyle\prod_{k=2}^n\Bigl(1-\frac1{k^2}\Bigr)=\frac{n+1}{2n}$ para todo $n\ge2$.
+\item \nivel{D} Demuestra que $1+2+2^2+\cdots+2^n=2^{n+1}-1$. Interprétalo en binario.
+\item \nivel{D} Demuestra que $f_1+f_2+\cdots+f_n=f_{n+2}-1$.
+\item \nivel{D} Demuestra que con timbres de \$4 y \$5 se cubre cualquier porte de \$12 o más.
+\item \nivel{D} Demuestra que un árbol binario no vacío en el que cada nodo tiene 0 o 2 hijos tiene una hoja más que nodos
+internos.
+\item \nivel{D} Escribe un invariante para el ciclo \texttt{s = 0; for i in range(n): s += a[i]} y úsalo para probar que al final
+$s=\sum a_i$.
+\item \nivel{M} ¿Qué falla en esta ``demostración'' de que $n=n+1$? ``Supongamos $k=k+1$; sumando 1, $k+1=k+2$; por inducción, vale
+para todo $n$''.
+\item \nivel{P} Escribe la versión recursiva del algoritmo de Euclides y cuenta las llamadas para los pares $(f_{n+1},f_n)$ de
+Fibonacci con $n=5,10,20$. ¿Qué observas?
+\end{ejercicios}

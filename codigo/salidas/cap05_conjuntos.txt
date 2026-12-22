@@ -1,0 +1,6 @@
+Partes de {0,1,2}: [[], [0], [1], [2], [0, 1], [0, 2], [1, 2], [0, 1, 2]]
+(A u B)^c = A^c n B^c: sin contraejemplo en U = {0,1,2}
+A^c u B^c incluido en (A u B)^c: FALSA con {} {0}
+A - (B n C) = (A-B) u (A-C): sin contraejemplo en U = {0,1,2}
+A x (B u C) = (A u B) x (A u C): FALSA con {} {0} {0}
+P(A u B) = P(A) u P(B): FALSA con {0} {1}

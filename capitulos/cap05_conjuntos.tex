@@ -1,0 +1,257 @@
+\chapter{Conjuntos}
+\label{cap:conjuntos}
+
+\begin{objetivos}
+Al terminar este capítulo podrás describir conjuntos por extensión y por comprensión; distinguir pertenencia de contención;
+operar con conjuntos; demostrar igualdades por doble contención o con el álgebra de conjuntos, y trabajar con conjuntos
+potencia, particiones y productos cartesianos.
+\end{objetivos}
+
+\section{Qué es un conjunto}
+
+\emph{Conjunto} es una noción primitiva: no la definimos a partir de otra más simple, sólo decimos cómo se usa. Un conjunto está bien
+determinado cuando, para cualquier objeto $x$, tiene sentido la proposición ``$x$ es elemento de $A$'', escrita $x\in A$; su
+negación es $x\notin A$. ``Los policías honestos'' no determina un conjunto mientras no se precise qué es ser honesto. ``Los
+enteros pares mayores que 2 que no son suma de dos primos'' sí lo determina, aunque hoy nadie sepa si tiene elementos.
+
+Un conjunto se describe por \textbf{extensión}, listando sus elementos, $A=\{1,2\}$, o por \textbf{comprensión}, con una propiedad que
+los caracteriza, $A=\{x\in\R: x^2-3x+2=0\}$. No importan ni el orden ni las repeticiones: $\{1,2\}=\{2,1,1\}$.
+
+El conjunto sin elementos es el \textbf{conjunto vacío}, $\varnothing$. Es distinto de $\{\varnothing\}$, que tiene un elemento:
+una bolsa vacía no es lo mismo que una bolsa que contiene una bolsa vacía.
+
+Usaremos $\N=\{0,1,2,\dots\}$, $\Zp=\{1,2,3,\dots\}$, $\Z$, $\Q$, $\R$ y $\C$.
+\begin{nota}
+Algunos autores empiezan $\N$ en 1. Aquí incluimos el 0, como es usual en computación, y escribimos $\Zp$ cuando queremos
+excluirlo.
+\end{nota}
+
+En cada problema se fija un \textbf{conjunto universal} $U$ que contiene a todos los objetos en discusión. Los conjuntos se representan
+con \textbf{diagramas de Venn}: un rectángulo para $U$ y una región para cada conjunto.
+
+\subsection{La paradoja de Russell}
+
+¿Cualquier propiedad define un conjunto? En 1901 Bertrand Russell mostró que no. Sea $N$ la ``colección de todos los conjuntos que no son
+elementos de sí mismos''. Si $N\in N$, entonces por su definición $N\notin N$; y si $N\notin N$, cumple la condición y $N\in N$. La
+salida es que $N$ no es un conjunto, y tampoco lo es ``el conjunto de todos los conjuntos''. La teoría axiomática permite formar
+$\{x\in A:P(x)\}$ sólo dentro de un conjunto $A$ ya existente, y por eso trabajamos siempre dentro de un $U$. La misma autorreferencia
+aparece en computación: así se demuestra que ningún programa puede decidir, para todo programa, si se detiene.
+
+\section{Contención e igualdad}
+
+\begin{definicion}{Subconjunto e igualdad}{subconj}
+$A\subseteq B$ si $\forall x\,(x\in A\si x\in B)$. $A=B$ si $A\subseteq B$ y $B\subseteq A$. $A$ es \textbf{subconjunto propio} de $B$,
+$A\subsetneq B$, si $A\subseteq B$ y $A\ne B$.
+\end{definicion}
+
+\begin{cuidado}
+$\in$ relaciona un elemento con un conjunto; $\subseteq$, dos conjuntos. Con $A=\{1,\{2\}\}$: $1\in A$, $\{1\}\subseteq A$,
+$\{2\}\in A$, pero $2\notin A$ y $\{2\}\not\subseteq A$.
+\end{cuidado}
+
+\begin{teorema}{}{subprop}
+Para conjuntos cualesquiera: (i) $\varnothing\subseteq A$; (ii) $A\subseteq A$; (iii) si $A\subseteq B$ y $B\subseteq C$, entonces
+$A\subseteq C$. Además, el conjunto vacío es único.
+\end{teorema}
+\begin{proof}
+(i) Si $\varnothing\not\subseteq A$, habría un $x\in\varnothing$ con $x\notin A$; imposible. (ii) $x\in A\si x\in A$ es tautología. (iii)
+Es la regla de la cadena: $x\in A\si x\in B$ y $x\in B\si x\in C$. Para la unicidad, si $\varnothing$ y $\varnothing'$ no tienen elementos,
+por (i) cada uno está contenido en el otro y son iguales.
+\end{proof}
+
+\section{Operaciones}
+
+\begin{definicion}{Operaciones con conjuntos}{ops}
+Para $A,B\subseteq U$:
+\begin{align*}
+A\cup B&=\{x: x\in A\vee x\in B\} &\text{(unión)}\\
+A\cap B&=\{x: x\in A\wedge x\in B\} &\text{(intersección)}\\
+A- B&=\{x: x\in A\wedge x\notin B\} &\text{(diferencia)}\\
+\comp A&=U- A=\{x\in U: x\notin A\} &\text{(complemento)}\\
+A\mathbin{\triangle}B&=(A- B)\cup(B- A) &\text{(diferencia simétrica)}
+\end{align*}
+$A$ y $B$ son \textbf{ajenos} (o disjuntos) si $A\cap B=\varnothing$.
+\end{definicion}
+
+\begin{figure}[ht]\centering
+\newcommand{\marco}[1]{\draw[thick,texto2] (-1.5,-1.15) rectangle (2.4,1.25);
+ \draw[ar] (0,0) circle(0.9); \draw[ar] (0.9,0) circle(0.9);
+ \node[font=\small] at (-0.95,0.95){$A$};\node[font=\small] at (1.85,0.95){$B$};
+ \node[font=\small] at (0.45,-1.5){#1};}
+\begin{tikzpicture}[scale=0.86]
+\begin{scope}\fill[azul!45] (0,0) circle(0.9) (0.9,0) circle(0.9);\marco{$A\cup B$}\end{scope}
+\begin{scope}[xshift=4.5cm]\begin{scope}\clip (0,0) circle(0.9);\fill[azul!45](0.9,0) circle(0.9);\end{scope}\marco{$A\cap B$}\end{scope}
+\begin{scope}[xshift=9cm]\begin{scope}\fill[azul!45](0,0) circle(0.9);\clip (0,0) circle(0.95);\fill[white](0.9,0) circle(0.9);\end{scope}\marco{$A- B$}\end{scope}
+\begin{scope}[xshift=13.5cm]\fill[azul!45,even odd rule](0,0) circle(0.9) (0.9,0) circle(0.9);\marco{$A\mathbin\triangle B$}\end{scope}
+\end{tikzpicture}
+\caption{Las operaciones en diagramas de Venn.}\label{fig:venn}
+\end{figure}
+
+La unión y la intersección se extienden a familias: $\bigcup_{i\in I}A_i=\{x:\exists i\in I\,(x\in A_i)\}$ y
+$\bigcap_{i\in I}A_i=\{x:\forall i\in I\,(x\in A_i)\}$. Por ejemplo, con $A_n=\{x\in\R:0<x<1/n\}$ y $n\in\Zp$, $\bigcup A_n=(0,1)$ y
+$\bigcap A_n=\varnothing$.
+
+\section{Álgebra de conjuntos}
+
+Cada operación está definida con un conectivo, así que cada ley de la tabla~\ref{tab:leyes} tiene su versión para conjuntos: $\cup$
+corresponde a $\vee$, $\cap$ a $\wedge$, el complemento a $\neg$, $\varnothing$ a $\F$ y $U$ a $\V$.
+
+\begin{table}[ht]
+\caption{Leyes del álgebra de conjuntos.}\label{tab:leyesconj}
+\centering\small\begin{tabular}{@{}lll@{}}\toprule
+Conmutativas & $A\cup B=B\cup A$ & $A\cap B=B\cap A$\\
+Asociativas & $(A\cup B)\cup C=A\cup(B\cup C)$ & $(A\cap B)\cap C=A\cap(B\cap C)$\\
+Distributivas & $A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$ & $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$\\
+Identidad & $A\cup\varnothing=A$ & $A\cap U=A$\\
+Dominación & $A\cup U=U$ & $A\cap\varnothing=\varnothing$\\
+Idempotencia & $A\cup A=A$ & $A\cap A=A$\\
+Absorción & $A\cup(A\cap B)=A$ & $A\cap(A\cup B)=A$\\
+De Morgan & $\comp{(A\cup B)}=\comp A\cap\comp B$ & $\comp{(A\cap B)}=\comp A\cup\comp B$\\
+Complemento & $A\cup\comp A=U$ & $A\cap\comp A=\varnothing$\\
+Diferencia & $A- B=A\cap\comp B$ & $\comp{(\comp A)}=A$\\\bottomrule
+\end{tabular}
+\end{table}
+
+Hay tres maneras de demostrar una igualdad: doble contención, cadena de equivalencias sobre $x$, o álgebra.
+
+\begin{ejemplo}{Tres técnicas}{tecnicas}
+\textbf{(a) Cadena de equivalencias.} $A-(B\cap C)=(A- B)\cup(A- C)$:
+\begin{align*}
+x\in A-(B\cap C)&\iff x\in A\wedge\neg(x\in B\wedge x\in C)\\
+&\iff x\in A\wedge(x\notin B\vee x\notin C)\\
+&\iff(x\in A\wedge x\notin B)\vee(x\in A\wedge x\notin C)\\
+&\iff x\in(A- B)\cup(A- C).
+\end{align*}
+\textbf{(b) Álgebra.} $A\cup(\comp A\cap B)=(A\cup\comp A)\cap(A\cup B)=U\cap(A\cup B)=A\cup B$.
+
+\smallskip\noindent\textbf{(c) Doble contención.} Si $A\subseteq B$, entonces $A\cup B=B$. Si $x\in A\cup B$, entonces $x\in A$ o $x\in B$; en
+el primer caso, $x\in B$ porque $A\subseteq B$. Así, $A\cup B\subseteq B$. La otra contención, $B\subseteq A\cup B$, es la regla de
+adición.
+\end{ejemplo}
+
+Un diagrama de Venn ayuda a \emph{descubrir} la igualdad o el contraejemplo, pero la demostración se escribe con alguna de estas tres
+técnicas. El \textbf{principio de dualidad} también vale: si una igualdad con $\cup,\cap,\varnothing,U$ y complementos se cumple para
+todos los conjuntos, su dual también.
+
+\begin{ejemplo}{Conjuntos en una consulta}{sqlconj}
+Sean $A$ los alumnos inscritos en Discretas y $B$ los inscritos en Programación. En SQL, \texttt{UNION}, \texttt{INTERSECT} y
+\texttt{EXCEPT} calculan $A\cup B$, $A\cap B$ y $A- B$. Por De Morgan, ``no está en Discretas ni en Programación'' es
+$\comp{(A\cup B)}$, y no $\comp A\cup\comp B$, que incluye a quienes llevan sólo una.
+\end{ejemplo}
+
+\section{Conjunto potencia}
+
+\begin{definicion}{Conjunto potencia}{potencia}
+El \textbf{conjunto potencia} de $A$ es $\pot(A)=\{X: X\subseteq A\}$, el conjunto de todos sus subconjuntos.
+\end{definicion}
+
+Para $A=\{a,b\}$, $\pot(A)=\{\varnothing,\{a\},\{b\},\{a,b\}\}$. Si $A$ tiene $n$ elementos, $\pot(A)$ tiene $2^n$: para formar un
+subconjunto se decide, con cada elemento, si entra o no. En computación un subconjunto se guarda como una cadena de $n$ bits, y la unión e
+intersección son operaciones \texttt{|} y \texttt{\&} bit a bit.
+
+\begin{teorema}{}{potprop}
+(i) $A\subseteq B\iff\pot(A)\subseteq\pot(B)$. (ii) $\pot(A)\cup\pot(B)\subseteq\pot(A\cup B)$. (iii) $\pot(A\cap B)=\pot(A)\cap\pot(B)$.
+\end{teorema}
+\begin{proof}
+(i) Si $A\subseteq B$ y $X\subseteq A$, entonces $X\subseteq B$. Al revés, como $A\in\pot(A)\subseteq\pot(B)$, se tiene $A\subseteq B$. (ii) Si
+$X\subseteq A$ o $X\subseteq B$, entonces $X\subseteq A\cup B$. (iii) $X\subseteq A\cap B$ si y sólo si $X\subseteq A$ y $X\subseteq B$.
+\end{proof}
+
+En (ii) la igualdad falla en general: con $A=\{1\}$ y $B=\{2\}$, $\{1,2\}\in\pot(A\cup B)$, pero no está en $\pot(A)$ ni en $\pot(B)$.
+
+\section{Particiones}
+
+\begin{definicion}{Partición}{particion}
+Una \textbf{partición} de $A$ es una familia $\{S_i:i\in I\}$ de subconjuntos \emph{no vacíos} de $A$, ajenos por pares, cuya unión es $A$.
+\end{definicion}
+
+$\{\{1\},\{2,3\},\{4,5,6\}\}$ es una partición de $\{1,\dots,6\}$, y los pares e impares forman una partición de $\Z$. Para $\R$, ni
+$\{\R^+,\R^-\}$ (falta el 0) ni $\{\R^+,\R^-,\varnothing\}$ (sobra $\varnothing$) lo son; $\{\R^+,\R^-,\{0\}\}$ sí. En el
+capítulo~\ref{cap:equivalencia} veremos que una partición y una relación de equivalencia son dos formas de decir lo mismo.
+
+\section{Producto cartesiano}
+
+En un par ordenado importa el orden: $(3,4)\ne(4,3)$, aunque $\{3,4\}=\{4,3\}$. Kazimierz Kuratowski mostró cómo construirlo sólo con
+conjuntos: $(a,b)=\{\{a\},\{a,b\}\}$.
+
+\begin{teorema}{}{par}
+$(a,b)=(x,y)$ si y sólo si $a=x$ y $b=y$.
+\end{teorema}
+\begin{proof}
+El regreso es inmediato. Para la ida, supón $\{\{a\},\{a,b\}\}=\{\{x\},\{x,y\}\}$. La intersección de los miembros de cada familia es
+$\{a\}$ y $\{x\}$, así que $a=x$. La unión es $\{a,b\}=\{x,y\}=\{a,y\}$. Si $b\ne a$, entonces $b=y$. Si $b=a$, el conjunto tiene un solo
+elemento y $y=a=b$.
+\end{proof}
+
+\begin{definicion}{Producto cartesiano}{cartesiano}
+$A\times B=\{(a,b): a\in A\wedge b\in B\}$. En general, $A_1\times\cdots\times A_n$ es el conjunto de las $n$-tuplas $(a_1,\dots,a_n)$ con
+$a_i\in A_i$, y $A^n=A\times\cdots\times A$.
+\end{definicion}
+
+Si $A$ y $B$ son finitos, $\card{A\times B}=\card A\,\card B$. Los pixeles de una pantalla forman $\{0,\dots,1919\}\times\{0,\dots,1079\}$, y una
+tabla de una base de datos es un subconjunto de $D_1\times\cdots\times D_n$, donde $D_i$ es el dominio de la columna $i$.
+
+\begin{teorema}{}{cartprop}
+(i) $A\times B=\varnothing\iff A=\varnothing\vee B=\varnothing$. (ii) El producto se distribuye sobre $\cup$, $\cap$ y $-$ en cada factor; por
+ejemplo, $A\times(B\cup C)=(A\times B)\cup(A\times C)$ y $(A- B)\times C=(A\times C)-(B\times C)$.
+\end{teorema}
+\begin{proof}
+(i) Hay un par $(a,b)$ en $A\times B$ exactamente cuando hay un $a\in A$ y un $b\in B$. (ii) Probamos la última. $(a,c)\in(A- B)\times C$ si
+y sólo si $a\in A$, $a\notin B$ y $c\in C$. Como $c\in C$, la condición $a\notin B$ equivale a $(a,c)\notin B\times C$. Entonces equivale a
+$(a,c)\in A\times C$ y $(a,c)\notin B\times C$. Las otras son análogas.
+\end{proof}
+
+\begin{cuidado}
+El complemento no se distribuye: $\comp{(A\times B)}\neq\comp A\times\comp B$. Un par queda fuera de $A\times B$ si falla \emph{alguna} de sus
+coordenadas: $\comp{(A\times B)}=(\comp A\times B)\cup(A\times\comp B)\cup(\comp A\times\comp B)$.
+\end{cuidado}
+
+\section{Buscar contraejemplos con Python}
+
+El tipo \texttt{set} tiene las operaciones \texttt{|}, \texttt{\&}, \texttt{-}, \texttt{\^} y \texttt{<=}. El programa prueba cada igualdad propuesta con
+todos los subconjuntos de $\{0,1,2\}$. Si no encuentra una falla no hay demostración, pero sí un buen motivo para buscarla.
+
+\programa{cap05_conjuntos.py}{Conjunto potencia y contraejemplos}
+\resultado{cap05_conjuntos.txt}
+
+\begin{enclase}
+\textbf{Demostrar o refutar} (25 min, equipos.) Reparte los ejercicios marcados [T]. Cada equipo dibuja el diagrama de Venn, decide si la
+afirmación es verdadera y pasa al pizarrón con la demostración o el contraejemplo \emph{más chico} posible. Los demás votan antes de ver
+la solución.
+\end{enclase}
+
+\begin{resumen}
+\begin{itemize}
+\item $x\in A$ habla de un elemento; $X\subseteq A$, de un subconjunto; $X\subseteq A\iff X\in\pot(A)$.
+\item Para probar $A=B$: doble contención, cadena de equivalencias o álgebra.
+\item Las leyes de conjuntos son las de la lógica con otros símbolos.
+\item $\card{\pot(A)}=2^{\card A}$ y $\card{A\times B}=\card A\card B$ para conjuntos finitos.
+\item Los bloques de una partición son no vacíos, ajenos y cubren todo.
+\end{itemize}
+\end{resumen}
+
+\secejercicios
+\begin{ejercicios}
+\item \nivel{M} Sean $U=\{1,\dots,10\}$, $A=\{1,2,3,4,5\}$, $B=\{2,4,6,8\}$ y $C=\{5,6,7\}$. Calcula $A\cap B$, $A- B$,
+$\comp{(A\cup B)}$, $A\triangle B$ y $(A\cap\comp B)\cup C$.
+\item \nivel{M} Verdadero o falso: (a) $\varnothing\in\varnothing$; (b) $\varnothing\subseteq\{\varnothing\}$; (c)
+$\varnothing\in\{\varnothing\}$; (d) $\{1\}\in\{1,2\}$; (e) $\{1\}\in\pot(\{1,2\})$.
+\item \nivel{M} Escribe $\pot(\{a,\{b\}\})$ y $\pot(\pot(\varnothing))$.
+\item \nivel{T} Demuestra o refuta: $A\times(B\cup C)=(A\cup B)\times(A\cup C)$.
+\item \nivel{T} Demuestra o refuta: $A\times(B\cap C)=(A\times B)\cap(A\times C)$.
+\item \nivel{T} Demuestra o refuta: si $A\subseteq B$ y $B\subseteq\comp C$, entonces $A\cap C=\varnothing$.
+\item \nivel{T} Demuestra o refuta: $A\cup(A\cap B)=A$.
+\item \nivel{T} Demuestra o refuta: $(A- B)\cup(C- B)=(A\cup C)- B$.
+\item \nivel{T} Demuestra o refuta: $\comp A\cup\comp B\subseteq\comp{(A\cup B)}$.
+\item \nivel{T} Demuestra o refuta: $(A_1- B)\cap\cdots\cap(A_n- B)=(A_1\cap\cdots\cap A_n)- B$.
+\item \nivel{T} Demuestra o refuta: si $C\subseteq B- A$, entonces $A\cap C=\varnothing$.
+\item \nivel{T} Demuestra o refuta: $(A- B)-(B- C)=A- B$.
+\item \nivel{T} Demuestra o refuta: $\pot((A\cup B)- C)=\pot(A- C)\cup\pot(B- C)$.
+\item \nivel{T} Demuestra o refuta: $\pot(A-(A\cap B))=\pot(A)-\pot(B)$.
+\item \nivel{D} Demuestra que $A\subseteq B\iff\comp B\subseteq\comp A\iff A- B=\varnothing$.
+\item \nivel{D} Demuestra que $A- B=B- A$ si y sólo si $A=B$.
+\item \nivel{D} Demuestra que $A\triangle B=(A\cup B)-(A\cap B)$ y que, si $A\triangle B=A\triangle C$, entonces $B=C$.
+\item \nivel{M} Encuentra todas las particiones de $\{1,2,3\}$.
+\item \nivel{P} Representa subconjuntos de $\{0,\dots,7\}$ como enteros de 8 bits. Escribe funciones para unión, intersección,
+complemento, pertenencia y cardinalidad.
+\end{ejercicios}

@@ -1,0 +1,6 @@
+Alguien ama a todos:        False
+Todos son amados por alguien: True
+Todos aman a alguien:       True
+Alguien ama a alguien:      True
+¿Todo primo hasta 30 es impar? False | contraejemplo: 2
+Dominio vacío: True False

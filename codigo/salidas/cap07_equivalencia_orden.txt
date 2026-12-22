@@ -1,0 +1,13 @@
+Módulo 5:
+   [-5, 0, 5]
+   [-4, 1, 6]
+   [-3, 2, 7]
+   [-2, 3, 8]
+   [-1, 4, 9]
+(a,b) ~ (c,d) si a+d = b+c:
+   [(0, 0), (1, 1), (2, 2)] -> representa a 0
+   [(0, 1), (1, 2)] -> representa a -1
+   [(0, 2)] -> representa a -2
+   [(1, 0), (2, 1)] -> representa a 1
+   [(2, 0)] -> representa a 2
+Un orden posible: Discretas < Programación < Algoritmos < Bases de Datos < Aprendizaje Automático < Compiladores

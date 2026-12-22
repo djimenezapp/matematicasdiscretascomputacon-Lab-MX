@@ -1,0 +1,42 @@
+% =====================================================================
+%  Matemáticas Discretas para la Computación
+%  Dr. Daniel Jiménez Alcantar — Versión 0.1 (diciembre de 2026)
+%  Compilar desde esta carpeta:  latexmk -pdf main.tex
+% =====================================================================
+\documentclass[11pt,twoside,openright]{book}
+\usepackage{estilo/discretas}
+\title{Matemáticas Discretas para la Computación}
+\author{Dr. Daniel Jiménez Alcantar}
+\hypersetup{pdftitle={Matemáticas Discretas para la Computación},pdfauthor={Daniel Jiménez Alcantar}}
+\begin{document}
+\frontmatter
+\input{frontmatter/portada}
+\input{frontmatter/prefacio}
+\tableofcontents
+\mainmatter
+\part{Lógica y demostración}
+\include{capitulos/cap01_logica}
+\include{capitulos/cap02_demostracion}
+\include{capitulos/cap03_predicados}
+\include{capitulos/cap04_induccion}
+\part{Estructuras básicas}
+\include{capitulos/cap05_conjuntos}
+\include{capitulos/cap06_relaciones}
+\include{capitulos/cap07_equivalencia_orden}
+\include{capitulos/cap08_funciones}
+\part{Conteo y recurrencias}
+\include{capitulos/cap09_conteo}
+\include{capitulos/cap10_recurrencias}
+\part{Grafos}
+\include{capitulos/cap11_grafos}
+\include{capitulos/cap12_arboles}
+\part{Estructuras algebraicas}
+\include{capitulos/cap13_grupos}
+\include{capitulos/cap14_anillos}
+\appendix
+\include{apendices/apA_solucionario}
+\include{apendices/apB_plan}
+\include{apendices/apC_notacion}
+\backmatter
+\include{apendices/bibliografia}
+\end{document}

@@ -1,0 +1,152 @@
+\chapter{Recurrencias y crecimiento de funciones}
+\label{cap:recurrencias}
+
+\begin{objetivos}
+Al terminar este capítulo podrás plantear una recurrencia a partir de un algoritmo; resolverla por iteración, por ecuación característica o por cambio de variable; comprobar la solución por
+inducción, y comparar algoritmos con la notación $O$, $\Omega$ y $\Theta$.
+\end{objetivos}
+
+\section{De un algoritmo a una recurrencia}
+
+El número de movimientos de las torres de Hanoi cumple $T(n)=2T(n-1)+1$, $T(0)=0$: hay que mover $n-1$ discos, luego el grande y otra vez los $n-1$. Esa igualdad es una \textbf{relación de
+recurrencia}: da cada término a partir de los anteriores. \emph{Resolverla} es encontrar una \textbf{forma cerrada}, una fórmula que dependa sólo de $n$.
+
+\section{Iteración}
+
+El primer método es desenrollar la recurrencia hasta ver el patrón.
+
+\begin{ejemplo}{Dos recurrencias por iteración}{iteracion}
+\textbf{(a)} $t_n-t_{n-1}=n-1$ para $n>0$, $t_0=0$. Al sumar todas las igualdades se cancelan los términos intermedios:
+\[ t_n=\sum_{k=1}^n(k-1)=\frac{n(n-1)}2. \]
+\textbf{(b)} $t_n=t_{n-1}+\frac2n$ para $n>1$, $t_1=0$. De la misma manera,
+\[ t_n=2\Bigl(\frac12+\frac13+\cdots+\frac1n\Bigr)=2(H_n-1),\]
+donde $H_n=1+\frac12+\cdots+\frac1n$ es el $n$-ésimo \textbf{número armónico}. No tiene una fórmula más simple, pero $H_n\approx\ln n+0.5772$. Aparece en el análisis del caso promedio de
+\emph{quicksort}.
+\end{ejemplo}
+
+Si el patrón se obtuvo ``a ojo'', se confirma por inducción. Para Hanoi: $T(0)=2^0-1=0$ y, si $T(k)=2^k-1$, entonces $T(k+1)=2(2^k-1)+1=2^{k+1}-1$.
+
+\section{Recurrencias lineales homogéneas}
+
+\begin{definicion}{Recurrencia lineal homogénea}{lineal}
+Es de la forma $t_n=c_1t_{n-1}+c_2t_{n-2}+\cdots+c_kt_{n-k}$, con $c_i$ constantes y $c_k\ne0$. Su \textbf{ecuación característica} es $x^k-c_1x^{k-1}-\cdots-c_k=0$.
+\end{definicion}
+
+La idea es probar $t_n=x^n$: al sustituir y dividir entre $x^{n-k}$ queda la ecuación característica. Como la recurrencia es lineal, toda combinación de soluciones es solución.
+
+\begin{teorema}{}{caracteristica}
+Si las raíces distintas de la ecuación característica son $r_1,\dots,r_s$, con multiplicidades $m_1,\dots,m_s$, la solución general es una combinación lineal de las sucesiones $n^jr_i^n$ con $0\le j<m_i$. Las $k$
+constantes se determinan con $k$ condiciones iniciales.
+\end{teorema}
+
+Para una raíz simple aparece $A\,r^n$; para una doble, $(A+Bn)r^n$. No demostramos el caso general; puede verse en \cite{rosen}.
+
+\begin{ejemplo}{Fibonacci}{binet}
+Resuelve $f_n=f_{n-1}+f_{n-2}$, $f_1=f_2=1$.
+
+\medskip\noindent\textbf{Solución.} $x^2-x-1=0$ tiene raíces $\varphi=\frac{1+\sqrt5}2$ y $\psi=\frac{1-\sqrt5}2$, así que $f_n=A\varphi^n+B\psi^n$. Conviene extender con $f_0=0$: entonces $A+B=0$ y
+$A(\varphi-\psi)=A\sqrt5=1$. Resulta la \textbf{fórmula de Binet}, $f_n=\dfrac{\varphi^n-\psi^n}{\sqrt5}$. Como $|\psi|<1$, $f_n$ es el entero más cercano a $\varphi^n/\sqrt5$: crece de manera exponencial.
+\end{ejemplo}
+
+\begin{ejemplo}{Una raíz doble}{raizdoble}
+Resuelve $t_n-5t_{n-1}+7t_{n-2}-3t_{n-3}=0$ para $n>2$, con $t_0=1$, $t_1=2$, $t_2=7$.
+
+\medskip\noindent\textbf{Solución.} $x^3-5x^2+7x-3=(x-1)^2(x-3)$. La raíz 1 es doble, así que $t_n=A+Bn+C\,3^n$. Las condiciones dan $A+C=1$, $A+B+3C=2$ y $A+2B+9C=7$. Restando ecuaciones consecutivas, $B+2C=1$ y $B+6C=5$;
+entonces $C=1$, $B=-1$ y $A=0$. La solución es $t_n=3^n-n$. Comprobación: $t_3=5\cdot7-7\cdot2+3\cdot1=24=27-3$.
+\end{ejemplo}
+
+\begin{cuidado}
+Una recurrencia de orden $k$ necesita $k$ condiciones iniciales. Con sólo $t_0$ y $t_1$, la del ejemplo~\ref{ej:raizdoble} tendría una infinidad de soluciones.
+\end{cuidado}
+
+\section{Recurrencias lineales no homogéneas}
+
+Si se agrega un término $g(n)$, la solución general es la suma de la general homogénea más \emph{una} solución particular. Cuando $g(n)=p(n)\,b^n$, con $p$ un polinomio de grado $d$, se prueba
+$n^m(\text{polinomio de grado }d)\,b^n$, donde $m$ es la multiplicidad de $b$ como raíz característica (0 si no es raíz).
+
+\begin{ejemplo}{Una no homogénea}{nohomo}
+$t_n=2t_{n-1}+n$, $t_0=0$. La homogénea da $A\,2^n$. Como $b=1$ no es raíz, se prueba $\alpha n+\beta$: $\alpha n+\beta=2\alpha(n-1)+2\beta+n$. Al igualar coeficientes, $\alpha=2\alpha+1$ y $\beta=-2\alpha+2\beta$, así que
+$\alpha=-1$ y $\beta=2\alpha=-2$. De $t_0=0$ sale $A=2$, y $t_n=2^{n+1}-n-2$. Primeros valores: $0,1,4,11,26$.
+\end{ejemplo}
+
+\section{Divide y vencerás}
+
+Muchos algoritmos parten el problema en $a$ subproblemas de tamaño $n/b$ y combinan los resultados con un costo $g(n)$: $T(n)=aT(n/b)+g(n)$. Con $n=b^k$, el cambio $s_k=T(b^k)$ la vuelve lineal.
+
+\begin{ejemplo}{El algoritmo de Strassen}{strassen}
+Resuelve $T(n)=7T(n/2)+18(n/2)^2$, $T(1)=0$, para $n$ potencia de 2. Cuenta las sumas del algoritmo que multiplica matrices de $n\times n$ con 7 productos de bloques en lugar de 8.
+
+\medskip\noindent\textbf{Solución.} Con $n=2^k$ y $s_k=T(2^k)$, $s_k=7s_{k-1}+18\cdot4^{k-1}$. La homogénea da $A\,7^k$. Se prueba $B\,4^k$:
+$4B=7B+18$, de donde $B=-6$. Con $s_0=0$, $A=6$: $s_k=6\cdot7^k-6\cdot4^k$. Como $7^k=n^{\log_27}$,
+\[ T(n)=6\,n^{\log_27}-6n^2,\qquad \log_27\approx2.807 . \]
+Para $n=2$ da $42-24=18$, como debe ser.
+\end{ejemplo}
+
+\section{Crecimiento asintótico}
+
+\begin{definicion}{Notación asintótica}{ogrande}
+Para $f,g:\N\to\R$ positivas a partir de cierto punto: $f(n)=O(g(n))$ si existen $c>0$ y $n_0$ con $f(n)\le c\,g(n)$ para todo $n\ge n_0$; $f(n)=\Omega(g(n))$ si $g(n)=O(f(n))$; $f(n)=\Theta(g(n))$ si se cumplen ambas.
+\end{definicion}
+
+Es una afirmación $\exists c\,\exists n_0\,\forall n\ge n_0$, como las del capítulo~\ref{cap:predicados}. Por ejemplo, $3n^2+10n=O(n^2)$ con $c=4$ y $n_0=10$. ``Tener el mismo orden'', $f=\Theta(g)$, es una relación de equivalencia:
+clasifica los algoritmos olvidando constantes. De menor a mayor:
+\[1,\ \log n,\ \sqrt n,\ n,\ n\log n,\ n^2,\ n^3,\ 2^n,\ n!\]
+
+\begin{table}[ht]
+\caption{Tiempo aproximado a $10^9$ operaciones por segundo.}\label{tab:tiempos}
+\centering\begin{tabular}{@{}lccc@{}}\toprule
+Operaciones & $n=20$ & $n=50$ & $n=10^6$\\\midrule
+$n\log_2n$ & 0.09 µs & 0.28 µs & 20 ms\\
+$n^2$ & 0.4 µs & 2.5 µs & 17 min\\
+$2^n$ & 1 ms & 13 días & ---\\
+$n!$ & 77 años & --- & ---\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{teorema}{Teorema maestro (caso polinomial)}{maestro}
+Sea $T(n)=aT(n/b)+\Theta(n^d)$ con $a\ge1$, $b>1$ y $d\ge0$. Entonces
+\[ T(n)=\begin{cases}\Theta(n^d)&\text{si }a<b^d,\\ \Theta(n^d\log n)&\text{si }a=b^d,\\ \Theta(n^{\log_ba})&\text{si }a>b^d.\end{cases}\]
+\end{teorema}
+
+\begin{proof}[Idea de la demostración]
+En el nivel $j$ del árbol de llamadas hay $a^j$ subproblemas de tamaño $n/b^j$ y el trabajo es proporcional a $n^d(a/b^d)^j$. Es una serie geométrica: si la razón es menor que 1 domina la raíz; si es 1, los $\log_bn$ niveles
+cuestan lo mismo; si es mayor que 1 dominan las $a^{\log_bn}=n^{\log_ba}$ hojas.
+\end{proof}
+
+Búsqueda binaria: $a=1,b=2,d=0$, $\Theta(\log n)$. Ordenamiento por mezcla: $a=2,b=2,d=1$, $\Theta(n\log n)$. Strassen: $a=7,b=2,d=2$, $\Theta(n^{\log_27})$.
+
+\section{Comprobación numérica}
+
+\programa{cap10_recurrencias.py}{Recurrencias contra formas cerradas}
+\resultado{cap10_recurrencias.txt}
+
+\begin{enclase}
+\textbf{La recursión lenta} (15 min.) Escriban en Python \texttt{fib(n)} con la definición recursiva y midan el tiempo para $n=20,25,30,35$. Planteen la recurrencia del número de llamadas, $C(n)=C(n-1)+C(n-2)+1$ con
+$C(1)=C(2)=1$, y demuestren que $C(n)=2f_n-1$. ¿Qué cambia si se guardan los resultados?
+\end{enclase}
+
+\begin{resumen}
+\begin{itemize}
+\item Iterar y sumar resuelve recurrencias de primer orden con coeficiente 1.
+\item Homogéneas lineales: raíces de la ecuación característica; una raíz de multiplicidad $m$ aporta $r^n,nr^n,\dots,n^{m-1}r^n$.
+\item No homogéneas: solución homogénea más una particular.
+\item Divide y vencerás: cambio $n=b^k$ o teorema maestro.
+\item Toda solución se comprueba con valores iniciales y, si hace falta, por inducción.
+\end{itemize}
+\end{resumen}
+
+\secejercicios
+\begin{ejercicios}
+\item \nivel{T} Resuelve $t_n=t_{n-1}+\frac2n$, $n>1$, $t_1=0$, y calcula $t_4$ de dos maneras.
+\item \nivel{T} Resuelve $T(n)=7T(n/2)+18(n/2)^2$, $T(1)=0$, y calcula $T(4)$ de dos maneras.
+\item \nivel{T} Resuelve $t_n-t_{n-1}=n-1$, $t_0=0$. Relaciona la respuesta con $\binom n2$.
+\item \nivel{T} Resuelve $t_n-5t_{n-1}+7t_{n-2}-3t_{n-3}=0$ con $t_0=1$, $t_1=2$, $t_2=3$. Compara con el ejemplo~\ref{ej:raizdoble}.
+\item \nivel{M} Resuelve $t_n=5t_{n-1}-6t_{n-2}$, $t_0=1$, $t_1=4$.
+\item \nivel{M} Resuelve $t_n=4t_{n-1}-4t_{n-2}$, $t_0=1$, $t_1=6$.
+\item \nivel{M} Resuelve $t_n=3t_{n-1}+2^n$, $t_0=1$.
+\item \nivel{M} ¿Cuántas cadenas de $n$ bits no contienen dos unos seguidos? Plantea la recurrencia y exprésala con Fibonacci.
+\item \nivel{M} Usa el teorema maestro: (a) $T(n)=4T(n/2)+n$; (b) $T(n)=4T(n/2)+n^2$; (c) $T(n)=3T(n/4)+n$; (d) $T(n)=T(n/2)+1$.
+\item \nivel{D} Demuestra con la definición que $5n^2+3n+7=O(n^2)$ y que $n^3$ no es $O(n^2)$.
+\item \nivel{D} Demuestra por inducción que el ordenamiento por mezcla, con $M(n)=2M(n/2)+n-1$ y $M(1)=0$, hace $M(n)=n\log_2n-n+1$ comparaciones para $n$ potencia de 2.
+\item \nivel{P} Programa Fibonacci de forma recursiva directa, con memoria y con un ciclo. Cuenta las sumas de cada versión para $n=25$.
+\end{ejercicios}

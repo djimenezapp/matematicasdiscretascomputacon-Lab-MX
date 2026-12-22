@@ -1,0 +1,33 @@
+\begin{titlepage}
+\newgeometry{margin=0cm}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[azulosc] (current page.north west) rectangle ([yshift=-11.5cm]current page.north east);
+  % Grafo decorativo: K7 en un círculo
+  \begin{scope}[shift={([xshift=-6cm,yshift=-5.8cm]current page.north east)}]
+    \foreach \i in {0,...,8}{\coordinate (p\i) at (90+40*\i:4.1);}
+    \foreach \i in {0,...,8}\foreach \j in {\i,...,8}{\draw[azul!70!white,line width=0.5pt,opacity=0.75] (p\i)--(p\j);}
+    \draw[aqua,line width=2.2pt,line join=round] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(p8)--cycle;
+    \foreach \i in {0,...,8}{\fill[white] (p\i) circle (4.5pt);\fill[aqua] (p\i) circle (2.6pt);}
+  \end{scope}
+  \node[anchor=north west,text width=8cm,align=left,white] at ([xshift=2.2cm,yshift=-2.6cm]current page.north west)
+    {{\fontsize{19}{33}\selectfont $\forall x\,\exists y$\\ $A\cap B=\varnothing$\\ $R\circ R\subseteq R$\\ $f:A\to B$\\ $v-e+c=2$\\ $m^{ed}\equiv m\pmod n$}};
+  \node[anchor=north west,text width=17cm,align=left] at ([xshift=2.2cm,yshift=-13cm]current page.north west) {
+    {\sffamily\bfseries\fontsize{36}{43}\selectfont\spaceskip=0.3em plus 0.1em\color{azulosc}Matemáticas\\ Discretas para la\\ Computación\par}\vspace{0.8cm}
+    {\sffamily\Large\color{texto2}Lógica, estructuras, grafos y álgebra con Python}\\[2.4cm]
+    {\sffamily\LARGE\bfseries Daniel Jiménez Alcantar}\\[2mm]
+    {\sffamily\large\color{texto2}Manual del alumno \textbar\ Ciudad de México, diciembre de 2026}};
+  \fill[azul] ([yshift=1.4cm]current page.south west) rectangle (current page.south east);
+  \node[anchor=west,white] at ([xshift=2.2cm,yshift=0.7cm]current page.south west){\sffamily\small Versión 0.1};
+\end{tikzpicture}
+\end{titlepage}
+\restoregeometry
+\thispagestyle{empty}
+\null\vfill
+\noindent\begin{minipage}{\linewidth}\small\sffamily
+\textbf{Matemáticas Discretas para la Computación.} Lógica, estructuras, grafos y álgebra con Python.\\[3pt]
+Daniel Jiménez Alcantar. Versión 0.1, diciembre de 2026.\\[8pt]
+Documento de trabajo para uso en clase y revisión del autor.\\[8pt]
+Programas del libro y versión más reciente:\\
+\url{https://github.com/djimenezapp/matematicasdiscretascomputacon-Lab-MX}
+\end{minipage}
+\cleardoublepage

@@ -1,0 +1,334 @@
+\chapter{Lógica de proposiciones}
+\label{cap:logica}
+
+\begin{objetivos}
+Al terminar este capítulo podrás distinguir una proposición de otros enunciados;
+traducir frases del español a fórmulas; construir tablas de verdad; reconocer
+tautologías, contradicciones y contingencias; simplificar fórmulas con el álgebra
+de proposiciones, y llevar una fórmula a un circuito digital.
+\end{objetivos}
+
+\section{Por qué la computación empieza con la lógica}
+
+Cada \texttt{if} de un programa, cada cláusula \texttt{WHERE} de una consulta y cada
+compuerta de un procesador evalúan una expresión que sólo puede resultar verdadera o
+falsa. El español cotidiano no sirve para eso sin ayuda: ``no hay nadie'' niega dos
+veces y aun así significa que el lugar está vacío; ``te vas o te quedas'' excluye que
+ocurran ambas cosas, mientras que ``se requiere licenciatura o experiencia'' acepta a
+quien tiene las dos. La lógica de proposiciones fija un solo significado para cada
+conectivo, de modo que una máquina, o cualquier lector, llegue siempre al mismo
+resultado.
+
+\section{Proposiciones}
+
+\begin{definicion}{Proposición}{prop}
+Una \textbf{proposición} es un enunciado que es verdadero o falso, pero no ambas
+cosas. Su \textbf{valor de verdad} se escribe 1 (o $\V$) si es verdadero y 0 (o $\F$)
+si es falso.
+\end{definicion}
+
+No hace falta \emph{saber} el valor de verdad; basta con que lo tenga. ``Todo entero par
+mayor que 2 es suma de dos primos'' es una proposición, aunque nadie la haya
+demostrado ni refutado.
+
+\begin{ejemplo}{¿Es proposición?}{esprop}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+$2+2=5$ & Sí: es falsa.\\
+``La CDMX tiene más de un millón de habitantes'' & Sí: es verdadera.\\
+$x>3$ & No: depende de $x$. Es una \emph{expresión abierta} (capítulo~\ref{cap:predicados}).\\
+$x+y$ & No: es un número, no una afirmación.\\
+``¡Cierra la puerta!'' & No: es una orden.\\
+``Este enunciado es falso'' & No: si fuera verdadero sería falso, y al revés.
+\end{tabularx}
+\end{ejemplo}
+
+Las proposiciones más simples se llaman \textbf{átomos} y se denotan con letras
+$p,q,r,\dots$ Con ellas y con conectivos se construyen todas las demás.
+
+\begin{definicion}{Fórmula bien formada}{fbf}
+(1) Todo átomo es una fórmula. (2) Si $A$ es una fórmula, $(\neg A)$ también lo es.
+(3) Si $A$ y $B$ son fórmulas, también lo son $(A\wedge B)$, $(A\vee B)$,
+$(A\si B)$ y $(A\ssi B)$. (4) Nada más es una fórmula.
+\end{definicion}
+
+Esta definición es \emph{recursiva}: describe objetos grandes a partir de otros más
+chicos del mismo tipo. Es, además, la gramática que usa un analizador sintáctico. Con
+ella se descarta $(p\wedge)$, porque ninguna regla la produce.
+
+\section{Conectivos}
+
+\begin{table}[ht]
+\caption{Definición de los conectivos por su tabla de verdad.}\label{tab:conectivos}
+\centering\begin{tabular}{cc|cccccc}
+\toprule
+$p$&$q$&$\neg p$&$p\wedge q$&$p\vee q$&$p\xor q$&$p\si q$&$p\ssi q$\\\midrule
+1&1&0&1&1&0&1&1\\
+1&0&0&0&1&1&0&0\\
+0&1&1&0&1&1&1&0\\
+0&0&1&0&0&0&1&1\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{description}[style=nextline,font=\sffamily\bfseries]
+\item[Negación, $\neg p$.] Cambia el valor de verdad. La negación de ``nunca llueve''
+no es ``siempre llueve'', sino ``alguna vez llueve''.
+\item[Conjunción, $p\wedge q$.] Verdadera sólo si ambas lo son. ``Pero'', ``aunque'' y
+``sin embargo'' también son conjunciones: ``las fábricas son útiles \emph{pero}
+contaminan'' afirma las dos cosas.
+\item[Disyunción, $p\vee q$.] Falsa sólo si ambas son falsas. Es \emph{inclusiva}: admite
+que las dos sean verdaderas.
+\item[Disyunción exclusiva, $p\xor q$.] Verdadera cuando los valores difieren. Es el
+\texttt{XOR} de los lenguajes de programación y la base del cifrado de flujo.
+\item[Condicional, $p\si q$.] Falsa únicamente cuando $p$ es verdadera y $q$ falsa.
+\item[Bicondicional, $p\ssi q$.] Verdadera cuando los valores coinciden.
+\end{description}
+
+\subsection{El condicional con cuidado}
+
+En $p\si q$, $p$ es el \textbf{antecedente} (condición \emph{suficiente}) y $q$ el
+\textbf{consecuente} (condición \emph{necesaria}). El condicional se entiende mejor como
+una promesa: ``si apruebas el examen, exentas el curso''. La promesa sólo se rompe si
+aprobaste y no exentaste. Si no aprobaste, no hubo incumplimiento, y por eso
+$0\si 0$ y $0\si 1$ son verdaderas.
+
+Todas estas frases dicen $p\si q$:
+\begin{multicols}{2}
+\begin{itemize}
+\item si $p$, entonces $q$
+\item $q$, si $p$
+\item $p$ sólo si $q$
+\item $p$ es suficiente para $q$
+\item $q$ es necesaria para $p$
+\item de $p$ se sigue $q$
+\end{itemize}
+\end{multicols}
+
+\begin{cuidado}
+``Llegarás a tiempo \emph{sólo si} te apuras'' no promete que llegarás si te apuras. Dice
+que apurarse es necesario: (llegas a tiempo) $\si$ (te apuraste). Quien traduce ``sólo si''
+como ``si'' invierte la flecha.
+\end{cuidado}
+
+A partir de $p\si q$ se forman tres condicionales emparentados:
+\[
+\text{recíproca } q\si p,\qquad \text{inversa } \neg p\si\neg q,\qquad
+\text{contrapositiva } \neg q\si\neg p .
+\]
+Sólo la contrapositiva equivale siempre a la original. ``Si está enferma, falta a
+clase'' no permite concluir que, si faltó, está enferma.
+
+\begin{ejemplo}{Del español a la fórmula}{traduccion}
+Sean $a$: ``el usuario está autenticado'', $r$: ``el usuario es administrador'' y $e$:
+``puede eliminar registros''. Traduce: ``Un usuario puede eliminar registros sólo si está
+autenticado y es administrador; pero estar autenticado no basta''.
+
+\medskip\noindent\textbf{Solución.} La primera parte es $e\si(a\wedge r)$. La segunda niega
+que $a$ sea suficiente para $e$: $\neg(a\si e)$. Todo junto:
+$\bigl(e\si(a\wedge r)\bigr)\wedge\neg(a\si e)$.
+\end{ejemplo}
+
+\subsection{Precedencia}
+
+Para ahorrar paréntesis se acuerda que $\neg$ se aplica primero, después $\wedge$, luego
+$\vee$, luego $\si$ y al final $\ssi$. Así, $p\vee\neg q\wedge r\si s$ se lee
+$\bigl(p\vee((\neg q)\wedge r)\bigr)\si s$. Es la misma convención de Python, donde
+\texttt{not} precede a \texttt{and} y éste a \texttt{or}. Si hay la menor duda, usa
+paréntesis.
+
+\section{Tablas de verdad}
+
+Asignar un valor a cada átomo de una fórmula es dar una \textbf{interpretación}. Con $n$
+átomos distintos hay $2^n$ interpretaciones, una por renglón de la tabla.
+
+\begin{ejemplo}{Una tabla de ocho renglones}{tabla8}
+Construye la tabla de $c=(p\wedge q)\vee(\neg q\wedge r)$.
+
+\medskip\noindent\textbf{Solución.} Se agregan columnas auxiliares para las subfórmulas:
+
+\smallskip\centering
+\begin{tabular}{ccc|ccc|c}\toprule
+$p$&$q$&$r$&$p\wedge q$&$\neg q$&$\neg q\wedge r$&$c$\\\midrule
+0&0&0&0&1&0&0\\ 0&0&1&0&1&1&1\\ 0&1&0&0&0&0&0\\ 0&1&1&0&0&0&0\\
+1&0&0&0&1&0&0\\ 1&0&1&0&1&1&1\\ 1&1&0&1&0&0&1\\ 1&1&1&1&0&0&1\\\bottomrule
+\end{tabular}
+
+\smallskip\raggedright Observa el patrón: si $q=1$ el resultado es $p$; si $q=0$, es $r$.
+La fórmula es un \emph{multiplexor}: $q$ elige cuál de las dos entradas pasa. En Python
+se escribe \texttt{p if q else r}.
+\end{ejemplo}
+
+\begin{definicion}{Tautología, contradicción, contingencia}{taut}
+Una fórmula es \textbf{tautología} si es verdadera en todas sus interpretaciones;
+\textbf{contradicción} si es falsa en todas, y \textbf{contingencia} en otro caso. Una
+fórmula es \textbf{satisfacible} si es verdadera en al menos una.
+\end{definicion}
+
+Por ejemplo, $p\si(p\vee q)$ es tautología y $(p\wedge\neg q)\wedge(\neg p\vee q)$ es
+contradicción: su segunda parte es justo la negación de la primera.
+
+\begin{nota}
+Decidir si una fórmula es satisfacible se conoce como el problema \textbf{SAT}. La tabla de
+verdad siempre lo resuelve, pero con 100 átomos tendría $2^{100}\approx 1.27\times10^{30}$
+renglones. No se conoce un algoritmo eficiente para todos los casos, y encontrarlo (o
+demostrar que no existe) resolvería la pregunta $\mathsf{P}$ contra $\mathsf{NP}$.
+\end{nota}
+
+\section{Equivalencia e implicación lógicas}
+
+\begin{definicion}{Equivalencia e implicación lógicas}{equiv}
+$A$ y $B$ son \textbf{lógicamente equivalentes}, $A\equiv B$, si $A\ssi B$ es tautología.
+$A$ \textbf{implica lógicamente} a $B$, $A\Rightarrow B$, si $A\si B$ es tautología.
+\end{definicion}
+
+Conviene no confundir los símbolos: $p\si q$ es una fórmula que puede ser verdadera o falsa;
+$A\Rightarrow B$ es una afirmación \emph{sobre} fórmulas.
+
+\begin{ejemplo}{El condicional es una disyunción}{condor}
+Comprueba que $p\si q\equiv\neg p\vee q$.
+
+\medskip\noindent\textbf{Solución.} $\neg p\vee q$ sólo es falsa cuando $\neg p=0$ y $q=0$,
+es decir, cuando $p=1$ y $q=0$: el mismo y único caso en que falla $p\si q$. Sus tablas
+coinciden.
+\end{ejemplo}
+
+\begin{table}[ht]
+\caption{Leyes del álgebra de proposiciones. $\V$ es una tautología y $\F$ una
+contradicción.}\label{tab:leyes}
+\centering\small\begin{tabular}{@{}lll@{}}\toprule
+Conmutativas & $p\vee q\equiv q\vee p$ & $p\wedge q\equiv q\wedge p$\\
+Asociativas & $(p\vee q)\vee r\equiv p\vee(q\vee r)$ & $(p\wedge q)\wedge r\equiv p\wedge(q\wedge r)$\\
+Distributivas & $p\wedge(q\vee r)\equiv(p\wedge q)\vee(p\wedge r)$ & $p\vee(q\wedge r)\equiv(p\vee q)\wedge(p\vee r)$\\
+Identidad & $p\vee\F\equiv p$ & $p\wedge\V\equiv p$\\
+Dominación & $p\vee\V\equiv\V$ & $p\wedge\F\equiv\F$\\
+Idempotencia & $p\vee p\equiv p$ & $p\wedge p\equiv p$\\
+Absorción & $p\vee(p\wedge q)\equiv p$ & $p\wedge(p\vee q)\equiv p$\\
+De Morgan & $\neg(p\vee q)\equiv\neg p\wedge\neg q$ & $\neg(p\wedge q)\equiv\neg p\vee\neg q$\\
+Complemento & $p\vee\neg p\equiv\V$ & $p\wedge\neg p\equiv\F$\\
+Doble negación & $\neg\neg p\equiv p$ & \\\midrule
+Condicional & $p\si q\equiv\neg p\vee q$ & $p\si q\equiv\neg q\si\neg p$\\
+Exportación & $p\si(q\si r)\equiv(p\wedge q)\si r$ & \\
+Bicondicional & $p\ssi q\equiv(p\si q)\wedge(q\si p)$ & $p\xor q\equiv\neg(p\ssi q)$\\\bottomrule
+\end{tabular}
+\end{table}
+
+Las dos columnas de la tabla~\ref{tab:leyes} son una el espejo de la otra. El \textbf{dual} de
+una fórmula escrita sólo con $\neg,\wedge,\vee$ se obtiene intercambiando $\wedge$ con $\vee$ y
+$\V$ con $\F$. El \textbf{principio de dualidad} dice que, si dos fórmulas son equivalentes, sus
+duales también lo son: cada ley demostrada entrega otra gratis.
+
+\begin{ejemplo}{Simplificar sin tabla}{simplifica}
+Demuestra que $(\neg p\wedge q)\vee\neg(p\vee q)\equiv\neg p$.
+
+\medskip\noindent\textbf{Solución.}
+\begin{align*}
+(\neg p\wedge q)\vee\neg(p\vee q)
+&\equiv(\neg p\wedge q)\vee(\neg p\wedge\neg q) && \text{De Morgan}\\
+&\equiv\neg p\wedge(q\vee\neg q) && \text{distributiva}\\
+&\equiv\neg p\wedge\V\equiv\neg p && \text{complemento e identidad}
+\end{align*}
+\end{ejemplo}
+
+\begin{ejemplo}{Limpiar una condición de código}{refactor}
+Simplifica la condición \texttt{not (edad < 18 or not registrado)}.
+
+\medskip\noindent\textbf{Solución.} Con $m$: ``edad $<18$'' y $g$: ``registrado'',
+$\neg(m\vee\neg g)\equiv\neg m\wedge g$, o sea \texttt{edad >= 18 and registrado}. La segunda
+versión se entiende al primer vistazo y hace lo mismo.
+\end{ejemplo}
+
+\section{Formas normales y circuitos}
+
+\begin{definicion}{Formas normales}{fn}
+Un \textbf{literal} es un átomo o su negación. Una fórmula está en \textbf{forma normal
+disyuntiva} (FND) si es disyunción de conjunciones de literales, y en \textbf{forma normal
+conjuntiva} (FNC) si es conjunción de disyunciones de literales.
+\end{definicion}
+
+La FND se lee directamente de la tabla: por cada renglón con resultado 1 se escribe la
+conjunción que sólo ese renglón satisface, y se unen con $\vee$. Para $p\xor q$, los renglones
+$(1,0)$ y $(0,1)$ dan
+\[ p\xor q\equiv(p\wedge\neg q)\vee(\neg p\wedge q). \]
+Como el procedimiento funciona con cualquier tabla, $\{\neg,\wedge,\vee\}$ es un
+\textbf{conjunto completo}: con esos tres conectivos se expresa cualquier función de verdad.
+
+\begin{ejemplo}{El medio sumador}{sumador}
+Diseña un circuito que sume dos bits $a$ y $b$.
+
+\medskip\noindent\textbf{Solución.} El resultado tiene un bit de suma $s$ y uno de acarreo $k$.
+Como $1+1=10_2$, la tabla es: $s=1$ sólo cuando los bits difieren y $k=1$ sólo cuando ambos son
+1. Entonces $s=a\xor b$ y $k=a\wedge b$ (figura~\ref{fig:sumador}). Encadenando estos circuitos
+se suman enteros de 64 bits.
+\end{ejemplo}
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[circuit logic US,every circuit symbol/.style={draw=azulosc,fill=fondoazul,thick},font=\sffamily\small]
+\node[xor gate,inputs=nn,minimum height=9mm] (x) at (3,1) {};
+\node[and gate,inputs=nn,minimum height=9mm] (y) at (3,-0.6) {};
+\coordinate (a) at (0,0 |- x.input 1);\coordinate (b) at (0,0 |- x.input 2);
+\draw[ar] (a) node[left]{$a$} -- (x.input 1);
+\draw[ar] (b) node[left]{$b$} -- (x.input 2);
+\draw[ar] ($(a)+(0.9,0)$) node[pto]{} |- (y.input 1);
+\draw[ar] ($(b)+(0.5,0)$) node[pto]{} |- (y.input 2);
+\draw[ar] (x.output) -- ++(1,0) node[right]{$s=a\oplus b$ (suma)};
+\draw[ar] (y.output) -- ++(1,0) node[right]{$k=a\wedge b$ (acarreo)};
+\end{tikzpicture}
+\caption{Medio sumador: una compuerta XOR y una AND bastan para sumar dos bits.}\label{fig:sumador}
+\end{figure}
+
+\section{Tablas de verdad con Python}
+
+El programa recorre las $2^n$ interpretaciones y clasifica cada fórmula. La última
+comparación muestra un error frecuente: $(p\si q)\si r$ no es lo mismo que
+$(p\wedge q)\si r$.
+
+\programa{cap01_tablas.py}{Tablas y equivalencias}
+\resultado{cap01_tablas.txt}
+
+\begin{enclase}
+\textbf{¿Quién miente?} (15 min, parejas.) En una isla, cada habitante siempre dice la verdad o
+siempre miente. $A$ dice: ``al menos uno de nosotros dos miente''. Sea $a$: ``$A$ dice la
+verdad''; lo que dijo es verdadero exactamente cuando él dice la verdad:
+$a\ssi(\neg a\vee\neg b)$. Haz la tabla y encuentra qué es cada quien. Después inventa un
+acertijo con una sola solución y pásalo a otra pareja.
+\end{enclase}
+
+\begin{resumen}
+\begin{itemize}
+\item Una proposición es verdadera o falsa; no hace falta saber cuál.
+\item $p\si q$ sólo es falsa cuando $p=1$ y $q=0$; equivale a $\neg p\vee q$ y a su
+contrapositiva $\neg q\si\neg p$, no a su recíproca.
+\item Con $n$ átomos, la tabla tiene $2^n$ renglones.
+\item Las leyes del álgebra de proposiciones permiten simplificar sin tabla; cada ley tiene su dual.
+\item Toda función de verdad se escribe con $\neg,\wedge,\vee$, y por tanto se construye con compuertas.
+\end{itemize}
+\end{resumen}
+
+\secejercicios
+\begin{ejercicios}
+\item \nivel{M} ¿Cuáles son proposiciones? (a) Ser o no ser. (b) ¿Come o fuma? (c) Te vas o te
+quedas. (d) $7$ es primo o es par. (e) $n$ es primo.
+\item \nivel{M} Escribe con conectivos: (a) Aunque 3 no es par, sí es primo. (b) No es posible que
+exista transporte barato y cómodo. (c) Para que Juan vuele es suficiente que sea poeta. (d) Para
+que yo vuele es necesario que tenga alas.
+\item \nivel{M} Identifica antecedente y consecuente: (a) Si 3 no fuera primo, tendría otros
+divisores. (b) El programa compila sólo si no hay errores de sintaxis. (c) Suena la alarma cuando
+se abre la puerta.
+\item \nivel{M} Escribe la recíproca, la inversa y la contrapositiva de ``si el servidor falla,
+llega un correo''. ¿Cuáles equivalen entre sí?
+\item \nivel{M} Clasifica como tautología, contradicción o contingencia:
+(a) $(p\si q)\wedge(\neg p\vee q)$; (b) $(p\wedge q)\si p$; (c) $(p\si q)\si(p\wedge q)$;
+(d) $(\neg p\wedge q)\wedge(p\vee\neg q)$.
+\item \nivel{D} Demuestra o refuta: (a) $(p\wedge q)\si r\equiv(p\si q)\si r$;
+(b) $p\ssi q\equiv\neg(p\wedge\neg q)\wedge\neg(q\wedge\neg p)$.
+\item \nivel{D} Con el álgebra de proposiciones, demuestra que
+$p\si(q\wedge r)\equiv(p\si q)\wedge(p\si r)$.
+\item \nivel{M} Simplifica $\neg(p\si q)\vee(p\wedge q)$.
+\item \nivel{M} Escribe el dual de $(p\vee\F)\wedge(q\vee\neg p)$ y simplifica ambas.
+\item \nivel{M} Obtén la FND y la FNC de $(p\si q)\wedge r$.
+\item \nivel{D} La barra de Sheffer es $p\mid q\equiv\neg(p\wedge q)$ (compuerta NAND). Demuestra
+que $\{\,\mid\,\}$ es un conjunto completo.
+\item \nivel{P} Escribe una función que reciba una fórmula y su número de variables y devuelva
+su FND como texto. Pruébala con $p\xor q$.
+\item \nivel{P} Un \emph{sumador completo} recibe $a$, $b$ y un acarreo $k_0$. Encuentra fórmulas
+para $s$ y $k_1$ y compruébalas en Python contra $a+b+k_0$.
+\end{ejercicios}

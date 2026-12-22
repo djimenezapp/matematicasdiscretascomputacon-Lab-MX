@@ -1,0 +1,161 @@
+\chapter{Conteo}
+\label{cap:conteo}
+
+\begin{objetivos}
+Al terminar este capítulo podrás contar sin enumerar con las reglas de la suma, el producto y el complemento; distinguir permutaciones de combinaciones; usar el teorema del
+binomio, y aplicar el principio de inclusión y exclusión.
+\end{objetivos}
+
+\section{Suma, producto y complemento}
+
+¿Cuánto tarda un programa que prueba todas las contraseñas de 8 letras? ¿Cuántos casos hacen falta para probar un formulario? Antes de ejecutar conviene contar.
+
+\begin{teorema}{Reglas básicas}{reglasconteo}
+Para conjuntos finitos: (i) si $A\cap B=\varnothing$, $\card{A\cup B}=\card A+\card B$; (ii) $\card{A\times B}=\card A\,\card B$; (iii) si $A\subseteq U$,
+$\card A=\card U-\card{\comp A}$; (iv) si cada elemento de $B$ es imagen de exactamente $k$ elementos de $A$ bajo una función $f:A\to B$, entonces $\card B=\card A/k$.
+\end{teorema}
+
+En palabras: se \emph{suma} cuando hay que elegir una opción \emph{u} otra, sin traslape; se \emph{multiplica} cuando hay que hacer una elección \emph{y} después otra; se cuenta el
+\emph{complemento} cuando es más fácil, típicamente en los ``al menos uno'', y se \emph{divide} cuando cada resultado se contó $k$ veces.
+
+\begin{ejemplo}{Contraseñas}{contrasenas}
+¿Cuántas contraseñas de 4 caracteres, con minúsculas (26) y dígitos (10), tienen al menos un dígito?
+
+\medskip\noindent\textbf{Solución.} En total hay $36^4=1\,679\,616$. Sin dígitos hay $26^4=456\,976$. La diferencia es $1\,222\,640$. Contar directamente obligaría a separar los casos de 1,
+2, 3 y 4 dígitos.
+\end{ejemplo}
+
+\begin{cuidado}
+Un error típico: ``elijo el lugar del dígito (4), el dígito (10) y lo demás es libre ($36^3$)'', que da $4\cdot10\cdot36^3=1\,866\,240$, más que el total. La contraseña \cad{a1b2} se contó dos
+veces: una por el 1 y otra por el 2.
+\end{cuidado}
+
+\section{Permutaciones y combinaciones}
+
+\begin{definicion}{Permutaciones y combinaciones}{permcomb}
+Una \textbf{permutación} de $r$ elementos tomados de $n$ es una lista \emph{ordenada} sin repetición. Una \textbf{combinación} es un \emph{subconjunto} de $r$ elementos: el orden no importa.
+\end{definicion}
+
+Para la lista ordenada hay $n$ opciones, después $n-1$, etc. Cada subconjunto de $r$ elementos aparece en $r!$ listas, y por la regla de la división:
+\begin{equation}
+P(n,r)=n(n-1)\cdots(n-r+1)=\frac{n!}{(n-r)!},\qquad \binom nr=\frac{P(n,r)}{r!}=\frac{n!}{r!\,(n-r)!}.
+\end{equation}
+
+\begin{table}[ht]
+\caption{Elegir $r$ objetos de $n$ tipos: cuatro problemas distintos.}\label{tab:conteo}
+\centering\begin{tabular}{@{}lcc@{}}\toprule
+ & Sin repetición & Con repetición\\\midrule
+Importa el orden & $\dfrac{n!}{(n-r)!}$ & $n^r$\\[3mm]
+No importa el orden & $\dbinom nr$ & $\dbinom{n+r-1}{r}$\\\bottomrule
+\end{tabular}
+\end{table}
+
+La fórmula de abajo a la derecha se obtiene con \textbf{separadores}. Repartir 10 dulces iguales entre 4 niños es ordenar 10 estrellas y 3 barras: $\star\star\star|\star||\star\star\star\star\star\star$
+representa $3,1,0,6$. Se elige el lugar de las 3 barras entre 13 posiciones: $\binom{13}3=286$. Son también las soluciones de $x_1+x_2+x_3+x_4=10$ con $x_i\in\N$.
+
+\begin{ejemplo}{Comités}{comites}
+De 7 programadores y 5 analistas se forma un equipo de 4. (a) ¿Cuántos hay? (b) ¿Con exactamente 2 analistas? (c) ¿Con al menos un analista? (d) ¿Con coordinador y secretario distintos entre sus 4
+miembros?
+
+\medskip\noindent\textbf{Solución.} (a) $\binom{12}4=495$. (b) $\binom52\binom72=10\cdot21=210$. (c) $495-\binom74=495-35=460$. (d) $495\cdot4\cdot3=5940$: ahora el orden importa para dos cargos.
+\end{ejemplo}
+
+\begin{ejemplo}{Palabras con letras repetidas}{anagramas}
+¿Cuántas ordenaciones tiene la palabra \cad{CASAS}? \textbf{Solución.} Si las letras fueran distinguibles habría $5!$. Intercambiar las dos A o las dos S no cambia nada, así que se divide:
+$\frac{5!}{2!\,2!}=30$.
+\end{ejemplo}
+
+\section{El teorema del binomio}
+
+\begin{teorema}{Identidad de Pascal y binomio de Newton}{binomio}
+Para $1\le r\le n$, $\displaystyle\binom{n+1}r=\binom n{r-1}+\binom nr$. Para $n\in\N$ (con la convención $0^0=1$), $\displaystyle(a+b)^n=\sum_{i=0}^n\binom nia^ib^{n-i}$.
+\end{teorema}
+\begin{proof}
+\emph{Pascal:} en un conjunto de $n+1$ elementos señala uno, $x$. Los subconjuntos de $r$ elementos que contienen a $x$ son $\binom n{r-1}$, y los que no, $\binom nr$.
+\emph{Binomio:} al desarrollar $(a+b)(a+b)\cdots(a+b)$ se elige $a$ o $b$ en cada factor. El término $a^ib^{n-i}$ aparece una vez por cada manera de elegir los $i$ factores que aportan $a$: $\binom ni$
+veces.
+\end{proof}
+
+Con $a=b=1$ se obtiene $\sum\binom ni=2^n$: contar los subconjuntos por tamaño da el total del capítulo~\ref{cap:conjuntos}. Con $a=-1$, $b=1$ y $n\ge1$, $\sum(-1)^i\binom ni=0$: hay tantos subconjuntos de tamaño
+par como de tamaño impar.
+
+La demostración de Pascal es una \textbf{demostración combinatoria}: cuenta lo mismo de dos maneras. Suele explicar más que el álgebra.
+
+\section{Inclusión y exclusión}
+
+Cuando hay traslape, sumar cuenta de más.
+
+\begin{teorema}{Inclusión y exclusión}{incexc}
+$\card{A\cup B}=\card A+\card B-\card{A\cap B}$, y
+\[\card{A\cup B\cup C}=\card A+\card B+\card C-\card{A\cap B}-\card{A\cap C}-\card{B\cap C}+\card{A\cap B\cap C}.\]
+En general, se suman las intersecciones de un número impar de conjuntos y se restan las de un número par.
+\end{teorema}
+\begin{proof}
+Un elemento que está en exactamente $k\ge1$ de los $m$ conjuntos se cuenta $\binom k1-\binom k2+\binom k3-\cdots$ veces. Como $\sum_{i=0}^k(-1)^i\binom ki=0$, esa suma vale $\binom k0=1$.
+\end{proof}
+
+\begin{ejemplo}{Divisibilidad}{incexcej}
+¿Cuántos enteros de 1 a 1000 son divisibles entre 2, 3 o 5?
+
+\medskip\noindent\textbf{Solución.} Hay $\piso{1000/d}$ múltiplos de $d$, y ser múltiplo de 2 y de 3 es serlo de 6. Entonces
+$500+333+200-166-100-66+33=734$.
+\end{ejemplo}
+
+\begin{ejemplo}{Desarreglos}{desarreglos}
+Se revuelven $n$ exámenes y se reparten. ¿De cuántas maneras nadie recibe el suyo?
+
+\medskip\noindent\textbf{Solución.} Sea $A_i$ el conjunto de repartos en que $i$ recibe el suyo. La intersección de $k$ de ellos tiene $(n-k)!$ elementos y hay $\binom nk$ intersecciones. El resultado es
+\[D_n=\sum_{k=0}^n(-1)^k\binom nk(n-k)!=n!\sum_{k=0}^n\frac{(-1)^k}{k!}.\]
+Para $n=5$, $D_5=120\bigl(1-1+\frac12-\frac16+\frac1{24}-\frac1{120}\bigr)=44$. La proporción $D_n/n!$ tiende a $1/e\approx0.368$.
+\end{ejemplo}
+
+\section{Palomar generalizado}
+
+\begin{teorema}{}{palomar}
+Si se colocan $n$ objetos en $k$ cajas, alguna caja contiene al menos $\techo{n/k}$ objetos.
+\end{teorema}
+\begin{proof}
+Si todas tuvieran a lo más $\techo{n/k}-1<n/k$, el total sería menor que $k\cdot n/k=n$.
+\end{proof}
+
+En un grupo de 40 alumnos, al menos $\techo{40/12}=4$ nacieron el mismo mes. El principio dice cuándo la coincidencia es \emph{segura}; la probabilidad se vuelve alta mucho antes. Si se supone que los 365 días
+son igual de probables, bastan 23 personas para que sea más probable que improbable que dos cumplan años el mismo día. Por la misma razón, un resumen criptográfico de $b$ bits se ataca con cerca de $2^{b/2}$
+intentos, no $2^b$.
+
+\section{Comprobar por enumeración}
+
+En casos pequeños conviene enumerar todo y comparar con la fórmula.
+
+\programa{cap09_conteo.py}{Fórmulas contra enumeración}
+\resultado{cap09_conteo.txt}
+
+\begin{enclase}
+\textbf{La apuesta del cumpleaños} (15 min.) Antes de la clase, estimen la probabilidad de que dos personas del salón cumplan años el mismo día. Pasen lista de fechas. Después calculen la probabilidad exacta para el tamaño del grupo
+y discutan por qué la intuición falla: con 23 personas hay $\binom{23}2=253$ \emph{pares}.
+\end{enclase}
+
+\begin{resumen}
+\begin{itemize}
+\item ``O'' sin traslape suma; ``y después'' multiplica; ``al menos uno'' sugiere el complemento.
+\item Antes de usar una fórmula, pregunta: ¿importa el orden? ¿Se permite repetir?
+\item $\binom nr$ cuenta subconjuntos y es el coeficiente del binomio.
+\item Inclusión y exclusión corrige los traslapes con signos alternados.
+\item Palomar: $n$ objetos en $k$ cajas obligan a una caja con $\techo{n/k}$ o más.
+\end{itemize}
+\end{resumen}
+
+\secejercicios
+\begin{ejercicios}
+\item \nivel{M} ¿Cuántas placas hay con 3 letras (de 26) seguidas de 4 dígitos? ¿Y si no se repite ningún símbolo?
+\item \nivel{M} ¿Cuántas cadenas de 8 bits hay? ¿Cuántas tienen exactamente tres unos? ¿Cuántas empiezan con 1 o terminan en 00?
+\item \nivel{M} ¿De cuántas maneras se sientan 6 personas en una fila? ¿Y si Ana y Beto deben quedar juntos? ¿Y si no deben quedar juntos?
+\item \nivel{M} ¿Cuántas ordenaciones tiene \cad{MATEMATICAS}?
+\item \nivel{M} ¿Cuántas soluciones en $\N$ tiene $x+y+z=12$? ¿Y con $x\ge1$, $y\ge2$, $z\ge3$?
+\item \nivel{M} ¿Cuántas funciones hay de un conjunto de 4 elementos en uno de 3? ¿Cuántas son inyectivas? ¿Cuántas sobreyectivas?
+\item \nivel{M} Encuentra el coeficiente de $x^5$ en $(2x-3)^8$.
+\item \nivel{D} Demuestra de manera combinatoria que $\binom nr=\binom n{n-r}$ y que $r\binom nr=n\binom{n-1}{r-1}$.
+\item \nivel{D} Demuestra que $\sum_{i=0}^n\binom ni^2=\binom{2n}n$.
+\item \nivel{M} En un grupo de 50, 30 saben Python, 25 saben Java y 10 no saben ninguno. ¿Cuántos saben ambos?
+\item \nivel{D} Demuestra que en toda reunión de $n\ge2$ personas hay dos con el mismo número de conocidos en la reunión (conocerse es mutuo).
+\item \nivel{P} Calcula cuántos enteros de 1 a $10^6$ no son divisibles entre 2, 3, 5 ni 7, por enumeración y por inclusión y exclusión.
+\end{ejercicios}
