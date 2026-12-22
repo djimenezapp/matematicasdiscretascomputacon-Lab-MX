@@ -1,11 +1,11 @@
 \section*{Capítulo 13. Teoría de grupos}
 \begin{soluciones}
 \item[13.1] (a) Monoide conmutativo, con neutro 0; sólo el 0 tiene inverso. (b) Ninguno: $(5-3)-1\ne5-(3-1)$. (c) Ninguno: $(2^1)^2=4$ y $2^{(1^2)}=2$. (d) Grupo abeliano: el neutro es $\varnothing$ y cada elemento es su propio inverso. (e) Monoide conmutativo, con neutro $A$.
-\item[13.2] Con la suma, verdadera: ejemplo~\ref{ej:multk}. Con el producto y $k\ne0$, falsa: un neutro $u$ cumpliría $uk=k$, o sea $u=1$, y aun si $1\in k\Z$, el 0 no tiene inverso. (Con $k=0$ queda $\{0\}$, grupo trivial con ambas operaciones.)
+\item[13.2] Con $k\ne0$, falsa: un neutro $u$ cumpliría $uk=k$, o sea $u=1$, y aun si $1\in k\Z$, el 0 no tiene inverso. (Con $k=0$ queda $\{0\}$, que sí es un grupo trivial.)
 \item[13.3] $\Z_7$ no es grupo con el producto, porque 0 no tiene inverso. $\Z_7-\{0\}$ sí, porque 7 es primo; inversos: $1\to1$, $2\to4$, $3\to5$, $4\to2$, $5\to3$, $6\to6$.
-\item[13.4] Verdadera: $5\Z=\gen5=\{5k:k\in\Z\}$. El único otro generador es $-5$.
-\item[13.5] (a) Verdadera: teorema~\ref{teo:intersub}. (b) Falsa: $2\Z\cup3\Z$ contiene a 2 y 3, pero no a 5. En cambio, $2\Z\cap3\Z=6\Z$.
-\item[13.6] En $\Z_9$ sólo $\{0,3,6\}$. En $\Z_{12}$: $\gen2$, $\gen3$, $\gen4$ y $\gen6$, de órdenes 6, 4, 3 y 2.
+\item[13.4] $5\Z=\{5k:k\in\Z\}=\gen5$. Si $5m$ genera, $5=5mk$ para algún $k$, así que $m=\pm1$: los generadores son $5$ y $-5$.
+\item[13.5] $e$ está en todos. Si $a,b$ están en todos, $ab^{-1}$ también, porque cada uno es subgrupo. $2\Z\cup3\Z$ contiene a 2 y 3, pero no a 5; $2\Z\cap3\Z=6\Z$.
+\item[13.6] En $\Z_8$: $\gen2$ y $\gen4$. En $\Z_{12}$: $\gen2$, $\gen3$, $\gen4$ y $\gen6$, de órdenes 6, 4, 3 y 2. En el diagrama, $\{0\}$ está abajo; encima, $\gen6$ y $\gen4$; $\gen6$ está contenido en $\gen2$ y en $\gen3$, y $\gen4$, en $\gen2$; arriba, $\Z_{12}$. Es el diagrama de los divisores de 12 (figura~\ref{fig:hasse}).
 \item[13.7] Dos: en $\Z_6$, 1 y 5; $\phi(6)=2$. En orden 12 hay $\phi(12)=4$: 1, 5, 7 y 11.
 \item[13.8] Aplicando primero $\tau$: $\sigma\tau=(1\,2\,3\,4\,5)$ y $\tau\sigma=(1\,2\,4\,5\,3)$. $\sigma^{-1}=(1\,3\,2)$. El orden de $\sigma\tau$ es 5.
 \item[13.9] $a^2=e$ significa $a=a^{-1}$. Entonces $ab=(ab)^{-1}=b^{-1}a^{-1}=ba$.

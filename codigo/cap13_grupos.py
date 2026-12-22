@@ -30,11 +30,11 @@ def subgrupos(G, op, e):
 
 mas = lambda n: lambda a, b: (a + b) % n
 por = lambda n: lambda a, b: a * b % n
-print("(Z_7 - {0}, x):", es_grupo(range(1, 7), por(7)))
+print("(Z_5 - {0}, x):", es_grupo(range(1, 5), por(5)))
 print("(Z_6 - {0}, x):", es_grupo(range(1, 6), por(6)))
 print("U(8):          ", es_grupo([a for a in range(8) if gcd(a, 8) == 1], por(8)))
 print("Subgrupos de Z_9:", subgrupos(range(9), mas(9), 0))
-print("Generadores de Z_6:", [a for a in range(6) if orden(a, mas(6), 0) == 6])
+print("Generadores de Z_8:", [a for a in range(8) if orden(a, mas(8), 0) == 8])
 
 S3 = list(permutations(range(3)))
 comp = lambda s, t: tuple(s[t[i]] for i in range(3))      # s o t: primero t

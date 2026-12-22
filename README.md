@@ -3,7 +3,7 @@
 **Descarga el libro en PDF:** [`pdf/Matematicas_Discretas_para_la_Computacion.pdf`](pdf/Matematicas_Discretas_para_la_Computacion.pdf)
 
 *Lógica, estructuras, grafos y álgebra con Python.* Manual del alumno
-Dr. Daniel Jiménez Alcantar · Versión 0.1 (diciembre de 2026)
+Dr. Daniel Jiménez Alcantar · Versión 0.2 (diciembre de 2026)
 
 ## Contenido
 
@@ -54,7 +54,7 @@ latexmk -pdf main.tex
 
 La selección de temas parte de los apuntes del Curso de Matemática Discreta de Germán Téllez Castillo
 (CIC-IPN) y de las diapositivas de teoría de grupos de Francisco Rodríguez. Los ejercicios [T] provienen
-de tareas del curso (2010–2012). Referencias completas en la bibliografía del libro.
+de hojas de tarea de 2010 a 2012. Referencias completas en la bibliografía del libro.
 
 ## Licencia
 

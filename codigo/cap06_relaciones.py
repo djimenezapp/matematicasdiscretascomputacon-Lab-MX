@@ -27,9 +27,8 @@ A = range(1, 10)
 divide = {(a, b) for a in A for b in A if b % a == 0}
 print("Divisibilidad en 1..9:", [p for p, v in propiedades(divide, A).items() if v])
 
-Z = range(-20, 28)             # intervalo simétrico respecto de 7/2
-siete = {(x, y) for x in Z for y in Z if x + y == 7}
-print("x + y = 7:", [p for p, v in propiedades(siete, Z).items() if v])
+cerca = {(x, y) for x in A for y in A if abs(x - y) <= 1}
+print("|x - y| <= 1:", [p for p, v in propiedades(cerca, A).items() if v])
 
 R = {(1, 2), (2, 3)}
 S = {(2, 5), (3, 6), (3, 7)}

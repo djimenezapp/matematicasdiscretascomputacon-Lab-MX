@@ -16,9 +16,9 @@
 
 \section*{Capítulo 10. Recurrencias}
 \begin{soluciones}
-\item[10.1] $t_n=2(H_n-1)$. Directo: $t_2=1$, $t_3=\frac53$, $t_4=\frac{13}6$. Fórmula: $2\bigl(\frac{25}{12}-1\bigr)=\frac{13}6$.
-\item[10.2] $T(n)=6n^{\log_27}-6n^2$. Directo: $T(2)=18$, $T(4)=7\cdot18+18\cdot4=198$. Fórmula: $6\cdot49-6\cdot16=198$.
-\item[10.3] $t_n=\frac{n(n-1)}2=\binom n2$: es el número de pares, y el de comparaciones del ordenamiento por selección.
+\item[10.1] La suma es telescópica: $t_n=\sum_{k=1}^n\bigl(\frac1k-\frac1{k+1}\bigr)=1-\frac1{n+1}=\frac n{n+1}$.
+\item[10.2] Con $n=2^k$, $s_k=3s_{k-1}+2^k$. Particular $B\,2^k$: $B=\frac32B+1$, $B=-2$; con $s_0=1$, $s_k=3\cdot3^k-2\cdot2^k$. Entonces $T(n)=3n^{\log_23}-2n$, con $\log_23\approx1.585$. $T(2)=5$ y $T(4)=3\cdot5+4=19=27-8$.
+\item[10.3] $b=1$ es raíz simple de $x-1$, y por eso el polinomio se multiplica por $n$. Al sustituir, $\alpha=\frac13$, $\beta=\frac12$, $\gamma=\frac16$: $t_n=\frac{n(n+1)(2n+1)}6$.
 \item[10.4] $A+C=1$, $A+B+3C=2$, $A+2B+9C=3$: $C=0$, $B=1$, $A=1$ y $t_n=n+1$. Un solo cambio, $t_2=3$ en lugar de 7, lleva de crecimiento exponencial a lineal, porque desaparece el término $3^n$.
 \item[10.5] $x^2-5x+6=(x-2)(x-3)$; $t_n=2\cdot3^n-2^n$.
 \item[10.6] $(x-2)^2$; $t_n=(1+2n)2^n$.
@@ -35,7 +35,7 @@
 \item[11.1] (a) Sí: un ciclo de 5 vértices con una cuerda. (b) No: tres vértices de grado 4 son adyacentes a todos los demás, así que los otros dos tendrían grado al menos 3. (c) Sí: $K_{3,3}$.
 \item[11.2] En el circuito $C$, quitar $e=uv$ deja un recorrido de $u$ a $v$ que no usa $e$, porque un circuito no repite aristas. Si un camino de $G$ usa $e$, se reemplaza por ese recorrido, así que dos vértices cualesquiera siguen conectados.
 \item[11.3] Verdadera. Un isomorfismo es $0\to z$, $1\to p$, $2\to B$, $3\to A$, $4\to q$, $5\to r$, $6\to D$, $7\to R$, $8\to L$, $9\to C$. Hay que comprobar las 15 aristas; por ejemplo, $01\to zp$, $12\to pB$ y $05\to zr$.
-\item[11.4] $\frac{(n-1)!}2$ para $n\ge3$. En $K_4$ son 3: 1-2-3-4-1, 1-2-4-3-1 y 1-3-2-4-1.
+\item[11.4] En $K_4$ son 3: 1-2-3-4-1, 1-2-4-3-1 y 1-3-2-4-1, y $\frac{3!}2=3$. Si el ciclo usa la arista $uv$, se recorre empezando por $u$, $v$; los otros $n-2$ vértices siguen en cualquier orden, y cada orden da un ciclo distinto: $(n-2)!$.
 \item[11.5] Falsa: una sola arista, o un camino, es un subgrafo de $K_n$ sin ciclos. Lo que sí es cierto es que $K_n$ contiene ciclos de todas las longitudes de 3 a $n$.
 \item[11.6] Dos vértices son adyacentes en el complemento si y sólo si están del mismo lado: es la unión ajena de $K_m$ y $K_n$. No es conexo.
 \item[11.7] Eulerianos: $K_n$ con $n\ge3$ impar; $C_n$ siempre; $W_n$ nunca, porque los vértices del borde tienen grado 3. Hamiltonianos: los tres, para $n\ge3$.
@@ -48,8 +48,8 @@
 
 \section*{Capítulo 12. Árboles, planaridad y coloración}
 \begin{soluciones}
-\item[12.1] \emph{Hojas}. Los $n$ grados suman $2(n-1)$ y todos son al menos 1. Si hubiera a lo más una hoja, la suma sería al menos $1+2(n-1)>2(n-1)$.
-\item[12.2] (a) Sí: el dibujo usual, con el centro y los radios, no tiene cruces. (b) No: los vértices 1, 2, 3, 5 y 6 son adyacentes por pares, excepto 2 y 5, que están unidos por el camino 2-4-5. Es una subdivisión de $K_5$. La cota no decide, porque $e=12=3\cdot6-6$. (c) No: ejemplo~\ref{ej:petersenplanar}.
+\item[12.1] Los $n$ grados suman $2(n-1)$ y todos son al menos 1. Si hubiera a lo más una hoja, la suma sería al menos $1+2(n-1)>2(n-1)$.
+\item[12.2] (a) Sí: el dibujo usual, con el centro y los radios, no tiene cruces. (b) No: los vértices 1, 2, 3, 5 y 6 son adyacentes por pares, excepto 2 y 5, que están unidos por el camino 2-4-5. Es una subdivisión de $K_5$. La cota no decide, porque $e=12=3\cdot6-6$. (c) Sí. Dibuja el ciclo $x_1y_1x_2y_2x_3y_3$ como hexágono; de las tres diagonales $x_1y_2$, $x_2y_3$, $x_3y_1$ falta una: se traza una por dentro y otra por fuera.
 \item[12.3] Tres: el camino $P_5$; la estrella $K_{1,4}$, y el que tiene un vértice de grado 3 (un camino de 4 vértices con una hoja más en un vértice interior).
 \item[12.4] Con $h$ hojas, $n=6+h$ y $4\cdot2+3+4+h=2(5+h)$; $h=5$.
 \item[12.5] Raíz $-$; a la izquierda $\times$, con $+$ (de $a$ y $b$) y $c$; a la derecha $\div$, con $d$ y $e$. Preorden: $-\times+abc\div de$. Inorden: $a+b\times c-d\div e$. Postorden: $ab+c\times de\div-$.

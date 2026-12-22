@@ -1,5 +1,5 @@
 Divisibilidad en 1..9: ['reflexiva', 'antisimétrica', 'transitiva']
-x + y = 7: ['irreflexiva', 'simétrica']
+|x - y| <= 1: ['reflexiva', 'simétrica']
 S o R = [(1, 5), (2, 6), (2, 7)]
 Clausura transitiva:
   [0, 1, 1, 1]

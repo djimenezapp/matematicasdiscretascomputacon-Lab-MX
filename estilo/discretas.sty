@@ -87,7 +87,7 @@
 }
 \newtcbtheorem[number within=chapter]{definicion}{Definición}{
   basecaja,colback=fondoazul,colframe=azul,coltitle=azulosc,
-  separator sign={.}}{def}
+  separator sign={.},terminator sign={.}}{def}
 \newtcbtheorem[number within=chapter]{ejemplo}{Ejemplo resuelto}{
   basecaja,colback=fondoaqua,colframe=aqua,coltitle=black!75!aqua,
   separator sign={.},attach title to upper={\par\smallskip}}{ej}
@@ -178,7 +178,7 @@
 
 \newtcbtheorem[number within=chapter]{teorema}{Teorema}{
   basecaja,colback=white,colframe=azulosc,coltitle=azulosc,
-  boxrule=0.5pt,leftrule=3pt,separator sign={.}}{teo}
+  boxrule=0.5pt,leftrule=3pt,separator sign={.},terminator sign={.}}{teo}
 
 % Razonamientos: premisas sobre la línea, conclusión debajo
 \newcommand{\razon}[2]{\begin{array}{l}#1\\\hline \therefore\ #2\end{array}}
@@ -211,16 +211,18 @@
   pto/.style={circle,draw=azulosc,fill=azulosc,inner sep=1.7pt},
   ar/.style={thick,azulosc}, arco/.style={-{Stealth[length=2.2mm]},thick,azulosc},
   pes/.style={midway,fill=white,inner sep=1.2pt,font=\sffamily\scriptsize\color{naranja}}}
+\RequirePackage{etoolbox}
 \newcommand{\secejercicios}{\section{Ejercicios}
   \noindent{\small\sffamily\color{texto2}[M] a mano\quad [D] demostración o
-  refutación\quad [P] programación\quad [T] tomado o adaptado de las tareas del
-  curso. Todas las soluciones están en el apéndice~A.}\par\medskip}
+  refutación\quad [P] programación\quad [T] tomado o adaptado de tareas
+  anteriores. Todas las soluciones están en el apéndice~A.}\par\nopagebreak\medskip}
+\preto\secejercicios{\needspace{9\baselineskip}}
 
 % ---------- Índice y páginas en blanco -------------------------------
 \makeatletter
 \renewcommand*\l@section{\@dottedtocline{1}{1.5em}{3em}}
 \renewcommand*\l@subsection{\@dottedtocline{2}{4.5em}{3.6em}}
 \makeatother
-\RequirePackage{emptypage,needspace}
-\tcbset{basecaja/.append style={before={\par\needspace{5\baselineskip}\vspace{10pt}\noindent}}}
+\RequirePackage{emptypage,needspace,etoolbox}
+\tcbset{basecaja/.append style={breakable=false,before={\par\needspace{5\baselineskip}\vspace{10pt}\noindent}}}
 \endinput

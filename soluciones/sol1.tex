@@ -62,5 +62,5 @@
 \item[4.8] Inducción estructural. Un nodo solo: 1 hoja, 0 internos. Si la raíz tiene subárboles con $i_1,i_2$ internos y $i_1+1,i_2+1$ hojas, el árbol tiene $i_1+i_2+1$ internos e $i_1+i_2+2$ hojas.
 \item[4.9] Invariante, al iniciar la vuelta $i$: $s=\sum_{j<i}a_j$. Con $i=0$, la suma vacía es 0. En la vuelta se agrega $a_i$, y queda $\sum_{j<i+1}a_j$. Al terminar, $i=n$.
 \item[4.10] Falta la base: $n=n+1$ no es verdadera para ningún $n$. El paso inductivo sí es correcto, y por eso no basta.
-\item[4.11] Se hacen $n$ llamadas (contando la última, con $b=0$): 5, 10 y 20. Cada división tiene cociente 1 y baja un solo lugar en la sucesión: los Fibonacci consecutivos son el peor caso del algoritmo. Como crecen de manera exponencial, el número de pasos es $O(\log b)$.
+\item[4.11] Se hacen $n$ llamadas (contando la última, con $b=0$): 5, 10 y 20. Cada división tiene cociente 1 y baja un solo lugar en la sucesión: los Fibonacci consecutivos son el peor caso del algoritmo. Como crecen de manera exponencial, el número de pasos es $O(\log b)$, en la notación del capítulo~\ref{cap:recurrencias}.
 \end{soluciones}

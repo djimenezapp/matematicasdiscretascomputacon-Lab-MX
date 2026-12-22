@@ -29,9 +29,8 @@ informe("Razonamiento del ejemplo",
          lambda v: not v["g"]],
         lambda v: not v["k"], "ghk")
 
-informe("Tarea, problema 11",
-        [lambda v: (not v["p"]) or v["t"],
-         lambda v: (v["r"] and v["t"]) == v["p"],
-         lambda v: si(v["q"], v["r"]),
-         lambda v: si(not v["r"], v["q"])],
-        lambda v: not v["p"], "pqrt")
+informe("Con cuatro átomos",
+        [lambda v: si(v["p"], v["q"] or v["r"]),
+         lambda v: si(v["q"], v["s"]),
+         lambda v: si(v["r"], v["s"])],
+        lambda v: v["s"], "pqrs")

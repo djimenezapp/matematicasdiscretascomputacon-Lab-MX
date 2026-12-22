@@ -19,10 +19,10 @@ def revisa(nombre, propiedad, k=3):
     print(f"{nombre}: sin contraejemplo en U = {{0,1,2}}")
 
 revisa("(A u B)^c = A^c n B^c", lambda A, B: U - (A | B) == (U - A) & (U - B), 2)
-revisa("A^c u B^c incluido en (A u B)^c",
-       lambda A, B: (U - A) | (U - B) <= U - (A | B), 2)
+revisa("A - (B - C) = (A - B) - C", lambda A, B, C: A - (B - C) == (A - B) - C)
 revisa("A - (B n C) = (A-B) u (A-C)", lambda A, B, C: A - (B & C) == (A - B) | (A - C))
-revisa("A x (B u C) = (A u B) x (A u C)",
-       lambda A, B, C: set(product(A, B | C)) == set(product(A | B, A | C)))
+revisa("(A x B)^c = A^c x B^c",
+       lambda A, B: set(product(U, U)) - set(product(A, B))
+                    == set(product(U - A, U - B)), 2)
 revisa("P(A u B) = P(A) u P(B)",
        lambda A, B: potencia(A | B) == potencia(A) | potencia(B), 2)

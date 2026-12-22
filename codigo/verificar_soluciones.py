@@ -146,7 +146,9 @@ def rec(paso, ini, n):
     t = list(ini)
     while len(t) < n: t.append(paso(t, len(t)))
     return t
-ok("10.1", sum(Fr(2, k) for k in range(2, 5)) == Fr(13, 6))
+ok("10.1", all(sum(Fr(1, k*(k+1)) for k in range(1, n+1)) == Fr(n, n+1) for n in range(1, 40)))
+ok("10.2", rec(lambda t, k: 3*t[-1] + 2**k, [1], 15) == [3**(k+1) - 2**(k+1) for k in range(15)])
+ok("10.3", rec(lambda t, n: t[-1] + n*n, [0], 30) == [n*(n+1)*(2*n+1)//6 for n in range(30)])
 ok("10.4", rec(lambda t, n: 5*t[-1] - 7*t[-2] + 3*t[-3], [1, 2, 3], 15) == [n + 1 for n in range(15)])
 ok("10.5", rec(lambda t, n: 5*t[-1] - 6*t[-2], [1, 4], 15) == [2*3**n - 2**n for n in range(15)])
 ok("10.6", rec(lambda t, n: 4*t[-1] - 4*t[-2], [1, 6], 15) == [(1 + 2*n)*2**n for n in range(15)])
@@ -167,6 +169,9 @@ def hamiltonianos(G):
     return sum(1 for p in permutations(V[1:]) if all(b in G[a] for a, b in zip((s,)+p, p+(s,)))) // 2
 K = lambda n: grafo(list(combinations(range(n), 2)))
 ok("11.4", [hamiltonianos(K(n)) for n in range(3, 8)] == [factorial(n-1)//2 for n in range(3, 8)])
+def con_arista(n):              # ciclos hamiltonianos de K_n que usan la arista 01
+    return sum(1 for p in permutations(range(1, n)) if 1 in (p[0], p[-1])) // 2
+ok("11.4 arista fija", [con_arista(n) for n in range(4, 8)] == [factorial(n-2) for n in range(4, 8)])
 bip = lambda m, n: grafo([(f"a{i}", f"b{j}") for i in range(m) for j in range(n)])
 ok("ej. K_mn", all((hamiltonianos(bip(m, n)) > 0) == (m == n) for m in range(2, 5) for n in range(2, 5)))
 # ---- Capítulo 12
@@ -187,7 +192,8 @@ ok("ej. horario", crom(grafo(["AB", "AC", "BC", "BD", "CD", "DE", "EF"])) == 3)
 # ---- Capítulo 13
 mas, por = (lambda n: lambda a, b: (a+b) % n), (lambda n: lambda a, b: a*b % n)
 ok("13.3", es_grupo(range(7), por(7)) == "sin inverso: [0]" and es_grupo(range(1, 7), por(7)) == "es grupo")
-ok("13.6", sorted(map(len, subgrupos(range(12), mas(12), 0))) == [1, 2, 3, 4, 6, 12])
+ok("13.6", sorted(map(len, subgrupos(range(12), mas(12), 0))) == [1, 2, 3, 4, 6, 12]
+   and subgrupos(range(8), mas(8), 0)[1:-1] == [(0, 4), (0, 2, 4, 6)])
 ok("13.7", [a for a in range(12) if gcd(a, 12) == 1] == [1, 5, 7, 11])
 def ciclo(c, n=5): 
     p = list(range(n + 1))

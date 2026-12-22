@@ -98,7 +98,7 @@ Con $p=2$ y $k=8$, cada elemento de $GF(256)$ es un byte. En ese campo trabajan 
 
 \section{RSA: grupos, campos y primos en acción}
 
-En 1977, Rivest, Shamir y Adleman publicaron un sistema en el que la clave para cifrar puede ser pública. Se construye así:
+En 1977, Rivest, Shamir y Adleman idearon un sistema en el que la clave para cifrar puede ser pública \cite{rsa}. Se construye así:
 \begin{enumerate}
 \item Se eligen dos primos distintos $p$ y $q$, y se calcula $n=pq$ y $\phi(n)=(p-1)(q-1)$.
 \item Se elige $e$ con $\mcd(e,\phi(n))=1$ y se calcula $d=e^{-1}$ módulo $\phi(n)$ con Euclides extendido.
@@ -128,7 +128,7 @@ Este RSA ``de libro'' es didáctico y no es seguro: cifra igual dos mensajes igu
 \resultado{cap14_campos.txt}
 
 \begin{enclase}
-\textbf{Mensajes con RSA} (30 min, equipos.) Cada equipo elige dos primos de dos cifras, calcula sus claves y escribe $(n,e)$ en el pizarrón. Después envía a otro equipo un número cifrado con la clave pública de éste. Los demás intentan romperlo factorizando $n$. ¿Cuánto tardan? ¿Qué cambia si $n$ tiene 600 dígitos?
+\textbf{Mensajes con RSA} (30 min, equipos.) Cada equipo elige dos primos de dos cifras, calcula sus claves y escribe $(n,e)$ en el pizarrón. Después envía a otro equipo un número, menor que la $n$ de éste, cifrado con la clave pública de éste. Los demás intentan romperlo factorizando $n$. ¿Cuánto tardan? ¿Qué cambia si $n$ tiene 600 dígitos?
 \end{enclase}
 
 \begin{resumen}

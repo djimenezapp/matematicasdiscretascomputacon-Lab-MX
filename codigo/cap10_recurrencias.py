@@ -18,7 +18,7 @@ def lineal(coef, iniciales, n):
         t.append(sum(c * t[-i - 1] for i, c in enumerate(coef)))
     return t
 
-print("Problema 1.4:", lineal([5, -7, 3], [1, 2, 7], 8))
+print("Raíz doble:  ", lineal([5, -7, 3], [1, 2, 7], 8))
 print("3^n - n:     ", [3**n - n for n in range(8)])
 
 fi = (1 + sqrt(5)) / 2
